@@ -2,7 +2,7 @@
 
 将 **Chromium 158.0.8116.0** 移植到 **OHOS / HarmonyOS arm64** 的社区项目，面向平板与 2in1 设备，当前使用 **API 26** SDK 构建。
 
-本仓库保存内核及依赖的适配补丁、构建工具和验证记录；配套应用工程位于 [chromium-desktop-ohos](https://github.com/nimmi114514/chromium-desktop-ohos)。完整 Chromium 源码与第三方依赖按固定版本另行获取。
+本 fork 基于 [nimmi114514/chromium-ohos](https://github.com/nimmi114514/chromium-ohos)。仓库保存 Chromium 内核、依赖和配套应用的适配补丁，以及构建工具和验证记录。完整 Chromium 源码与第三方依赖按固定版本另行获取。
 
 当前本地交付与修复范围见 [2026-10-28交付记录](docs/delivery-2026-10-28.md)。
 
@@ -10,7 +10,7 @@
 
 | 仓库 | 职责 |
 | --- | --- |
-| [chromium-ohos](https://github.com/nimmi114514/chromium-ohos)（本仓库） | Chromium C++、OHOS 适配层、依赖补丁、原生编译和打包校验 |
+| [jtaizhang/chromium-ohos](https://github.com/jtaizhang/chromium-ohos)（本仓库） | Chromium C++、OHOS 适配层、依赖和配套应用补丁、原生编译和打包校验 |
 | [chromium-desktop-ohos](https://github.com/nimmi114514/chromium-desktop-ohos) | ArkTS 应用壳、系统接口桥接、应用配置和 HAP 工程 |
 
 构建流程为：**固定版本 Chromium 源码 → 应用 OHOS 补丁 → 编译原生库与资源 → 同步至 HAP 工程 → 签名打包**。
@@ -40,8 +40,11 @@
 | 方向 | 当前状态 |
 | --- | --- |
 | 桌面界面与中文资源 | 已接入桌面界面、横向/纵向标签页及语言资源；此前有设备验证记录 |
+| 固定垂直标签栏 | 点击固定展开时，网页随标签栏一起缩窄；悬停预览仍覆盖网页。模拟器上覆盖收起、悬停、固定、拖宽及与侧面板并用的 7 项布局检查通过。 |
+| 个人资料与历史记录 | 增加跨进程资料目录锁。真机上关闭最后一个窗口并立即重开，三轮均能重新选择原资料。另两次启动都能显示和搜索原有历史。 |
 | USB HID / WebHID | 部分适配：已加入 OHOS USB HID 枚举、授权、报告描述符及输入/输出报告通道；蓝牙 HID 尚未支持，手柄震动尚未验证成功，设备兼容性仍有限 |
 | AVC / HEVC 硬件解码 | 已接入 OHOS 解码器，此前验证过实际出帧、跳转和后台恢复；支持范围取决于设备 |
+| B 站 4K 播放 | 在一台提供 HEVC 硬解、仅提供 AV1 软解的鸿蒙 PC 上，播放同一段 2160p30 视频各 95 秒，AV1 软件解码丢帧 17.05%，HEVC 硬件解码丢帧 0.07%，重启复测为 0.77%。在播放器的「播放策略」中选 HEVC 后刷新页面使其生效。该选项只作用于 B 站，其他站点仍可使用 AV1。 |
 | HDR | 已接入 HEVC PQ/HLG 元数据、10bit EGL 与显示能力；本地样本验证过，网站 HDR 选流和面板绝对亮度/色准尚未完整验收 |
 | GPU 进程 | 2in1 保留独立进程路径；平板 API 14 起启用 Native GPU 子进程，旧系统保留进程内 GPU。API 26 平板的电脑/平板模式已验证绘制、视频、WebGPU 和 GPU 崩溃恢复；其他固件仍需验证 |
 | DrDc | 独立 GPU 合成线程，使用 NativeBuffer/fence 共享与同步 |
@@ -51,7 +54,7 @@
 | 系统截屏 | 已修正受保护媒体结束后窗口隐私状态未释放的路径；最新修改通过主机生命周期检查 |
 | DRM | 受保护内容端到端播放尚未完成，不作为当前已支持功能；相关工作暂停 |
 
-应用版本为 `1.0.4`，Chromium 内核版本为 `158.0.8116.0`。BGRA/高位深画布呈现及不支持共享的驱动保留兼容拷贝路径；普通网页图块仍为 One-copy。
+配套应用基于 `1.0.6`，Chromium 内核版本为 `158.0.8116.0`。BGRA/高位深画布呈现及不支持共享的驱动保留兼容拷贝路径；普通网页图块仍为 One-copy。
 
 JIT保留132的系统权限与安全模式门控；满足条件时使用V8 JIT，OHOS启动路径跳过内嵌builtins页重映射优化。未引入JITFort依赖，也不承诺任意固件、签名或系统安全配置下均可启用JIT。
 
@@ -92,8 +95,8 @@ V8、Dawn、Skia等上游依赖通过Chromium固定版本的 **DEPS / gclient** 
 ```sh
 mkdir -p /mnt/d/chromium
 cd /mnt/d/chromium
-git clone https://github.com/nimmi114514/chromium-ohos.git chromium158-ohos
-git clone https://github.com/nimmi114514/chromium-desktop-ohos.git chromium-2in1-hap
+git clone https://github.com/jtaizhang/chromium-ohos.git chromium158-ohos
+git clone --branch v1.0.6 https://github.com/nimmi114514/chromium-desktop-ohos.git chromium-2in1-hap
 cd chromium158-ohos
 mkdir -p logs reports artifacts toolchain-resources
 mkdir -p "$HOME/chromium-build/158.0.8116.0"
@@ -134,7 +137,16 @@ python3 scripts/apply_port.py
 补丁基线固定为 `566635fe3ce2912169a6ca76a00a7ee1d8e400e9`，依赖基线见 `dependency-patches/series.json`。
 检查不通过应停止，不要跳过失败的补丁继续编译。已完整应用时脚本会识别并跳过。
 **应用补丁后不要再次执行gclient sync覆盖依赖改动**；日常增量编译从第4步继续。
-直接克隆HAP仓库即可获得应用源码，不需要再对它应用 `hap-patches/`（后者仅作132改动追溯）。
+配套应用的上游 v1.0.6（`664d14fc18816aa30ad481022ad2c6a6d09f0f19`）已包含截至 0040 的外壳改动。该版本还需应用本 fork 的 0041 补丁，以配合原生适配层的资料目录锁。在本仓库根目录执行以下命令一次。
+
+```sh
+git -C ../chromium-2in1-hap apply --check "$PWD/hap-patches/0041-guard-profile-startup-and-preserve-pending-requests.patch"
+git -C ../chromium-2in1-hap apply "$PWD/hap-patches/0041-guard-profile-startup-and-preserve-pending-requests.patch"
+```
+
+上一个进程仍在使用资料目录时，新窗口会保留启动请求，等它释放锁后再打开资料。首次从上游版本升级前应正常退出浏览器，因为旧版进程尚未使用这把锁。如果希望在关闭最后一个窗口后尽快切换进程，可在 Chromium 系统设置中关闭“关闭 Chromium 后继续运行后台应用”。
+
+在 Linux 或 WSL 安装 Git、Python 3 和 C++20 编译器后，运行 `python3 tests/profile_guard/run.py` 可单独验证资料锁。测试从 0006 提取实际适配代码，在临时目录中检查进程争用、锁释放和并发启动。
 
 ### 4. 导入API26 SDK并编译原生内核
 
