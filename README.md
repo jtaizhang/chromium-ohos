@@ -4,7 +4,7 @@
 
 本 fork 基于 [nimmi114514/chromium-ohos](https://github.com/nimmi114514/chromium-ohos)。仓库保存 Chromium 内核、依赖和配套应用的适配补丁，以及构建工具和验证记录。完整 Chromium 源码与第三方依赖按固定版本另行获取。
 
-2026 年 10 月的交付与实测范围见 [历史交付记录](docs/delivery-2026-10-28.md)。
+2026 年 12 月 3 日已从 `158.0.8127.107` 全量编译鸿蒙 ARM64 内核。主库 `libchrome_main_web.so` 的 Build ID 为 `13bb3836af61eecc1f7fad8fb03a320e09d48ff3`，适配库为 `0ff2034f80640d7f62f6c0a02a21d58353aa4310`。228 个运行目标全部生成，其中含 220 个语言包。2026 年 10 月的实测范围见 [历史交付记录](docs/delivery-2026-10-28.md)。
 
 ## 两个仓库如何配合
 

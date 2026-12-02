@@ -495,7 +495,7 @@ index 6f068f9b51..0a27018f09 100644
        Secure connections
      </message>
 diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
-index 0732604d7e..0a44b1f9a8 100644
+index f0f529901a..c1637f8cc1 100644
 --- a/chrome/browser/BUILD.gn
 +++ b/chrome/browser/BUILD.gn
 @@ -103,9 +103,11 @@ buildflag_header("buildflags") {
@@ -513,7 +513,7 @@ index 0732604d7e..0a44b1f9a8 100644
      flags += [ "ENABLE_PROCESS_SINGLETON=false" ]
    } else {
      flags += [ "ENABLE_PROCESS_SINGLETON=true" ]
-@@ -644,17 +646,20 @@ if (!is_android) {
+@@ -645,17 +647,20 @@ if (!is_android) {
          "//chrome/browser/ui/webui/app_home",
          "//chrome/browser/ui/webui/app_home:mojo_bindings",
          "//chrome/browser/ui/webui/app_settings",
@@ -539,7 +539,7 @@ index 0732604d7e..0a44b1f9a8 100644
      if (is_win) {
        deps +=
            [ "//chrome/browser/ui/webui/default_browser:visual_guided_setter" ]
-@@ -670,6 +675,7 @@ if (!is_android) {
+@@ -671,6 +676,7 @@ if (!is_android) {
          "//chrome/browser/default_browser",
          "//chrome/browser/ui/webui/default_browser:default_browser_modal",
          "//chrome/browser/ui/webui/default_browser:modal_mojo_bindings",
@@ -547,7 +547,7 @@ index 0732604d7e..0a44b1f9a8 100644
        ]
      }
      if (!is_official_build) {
-@@ -2171,6 +2177,38 @@ source_set("core") {
+@@ -2167,6 +2173,38 @@ source_set("core") {
      }
    }
  
@@ -586,7 +586,7 @@ index 0732604d7e..0a44b1f9a8 100644
    if (is_posix) {
      sources += [
        "shutdown_signal_handlers_posix.cc",
-@@ -2205,6 +2243,22 @@ source_set("core") {
+@@ -2201,6 +2239,23 @@ source_set("core") {
    if (enable_webui_tabstrip_ntb) {
      deps += [ "//chrome/browser/ui/webui/tabstrip_ntb" ]
    }
@@ -595,6 +595,7 @@ index 0732604d7e..0a44b1f9a8 100644
 +    sources += [
 +      "fullscreen_ohos.cc",
 +      "icon_loader_ohos.cc",
++      "platform_util.cc",
 +      "platform_util_ohos.cc",
 +      "shell_integration_ohos.cc",
 +    ]
@@ -609,7 +610,7 @@ index 0732604d7e..0a44b1f9a8 100644
  }
  
  # This target no longer has any sources of its own; it only aggregates
-@@ -4232,7 +4286,7 @@ source_set("browser") {
+@@ -4220,7 +4275,7 @@ source_set("browser") {
        "//chrome/browser/ui/views:create_application_shortcut_view",
      ]
    }
@@ -618,7 +619,7 @@ index 0732604d7e..0a44b1f9a8 100644
      deps += [
        "//chrome/browser/ui/views:native_widget_factory",
        "//chrome/browser/ui/views/frame:browser_frame_view_factory_views",
-@@ -4240,6 +4294,16 @@ source_set("browser") {
+@@ -4228,6 +4283,16 @@ source_set("browser") {
        "//chrome/browser/ui/views/frame:browser_native_widget_aura_impl",
      ]
    }
@@ -635,7 +636,7 @@ index 0732604d7e..0a44b1f9a8 100644
    if (toolkit_views) {
      deps += [
        ":resources",
-@@ -4672,6 +4736,60 @@ source_set("browser") {
+@@ -4656,6 +4721,60 @@ source_set("browser") {
    # properly-scoped target. Kept last so an accidental `sources += [...]`
    # above is reset to empty and is easy to catch in review.
    sources = []
@@ -4597,10 +4598,10 @@ index 0000000000..2020ad3017
 +#endif  // CHROME_BROWSER_MEDIA_OHOS_CDM_MEDIA_DRM_ORIGIN_ID_MANAGER_FACTORY_H_
 diff --git a/chrome/browser/media/ohos/cdm/media_drm_storage_factory.cc b/chrome/browser/media/ohos/cdm/media_drm_storage_factory.cc
 new file mode 100644
-index 0000000000..d71f11b626
+index 0000000000..c4d479084a
 --- /dev/null
 +++ b/chrome/browser/media/ohos/cdm/media_drm_storage_factory.cc
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,83 @@
 +// Copyright (c) 2025 Huawei Device Co., Ltd. All rights reserved.
 +// Use of this source code is governed by a BSD-style license that can be
 +// found in the LICENSE file.
@@ -4612,6 +4613,7 @@ index 0000000000..d71f11b626
 +#include "base/functional/bind.h"
 +#include "base/functional/callback.h"
 +#include "base/logging.h"
++#include "base/memory/self_deleting.h"
 +#include "base/metrics/histogram_functions.h"
 +#include "chrome/browser/profiles/profile.h"
 +#include "components/cdm/browser/media_drm_storage_impl.h"
@@ -4656,7 +4658,7 @@ index 0000000000..d71f11b626
 +    mojo::PendingReceiver<media::mojom::MediaDrmStorage> receiver) {
 +  LOG(INFO) << __FUNCTION__
 +            << " [WiseplayDRM] Create Media DRM Storage service.";
-+  DCHECK_CURRENTLY_ON(content::BrowserThread::UI);
++  CHECK_CURRENTLY_ON(content::BrowserThread::UI, base::NotFatalUntil::M161);
 +  CHECK(render_frame_host);
 +
 +  content::BrowserContext* browser_context =
@@ -4665,6 +4667,10 @@ index 0000000000..d71f11b626
 +
 +  Profile* profile = Profile::FromBrowserContext(browser_context);
 +  DCHECK(profile) << "Profile not available.";
++  if (profile->IsOffTheRecord()) {
++    DVLOG(1) << __func__ << ": MediaDrm storage not available off the record.";
++    return;
++  }
 +
 +  PrefService* pref_service = profile->GetPrefs();
 +  DCHECK(pref_service) << "PrefService not available.";
@@ -4676,9 +4682,8 @@ index 0000000000..d71f11b626
 +  auto get_origin_id_cb = base::BindRepeating(&CreateOriginId);
 +  // The object will be deleted on connection error, or when the frame navigates
 +  // away. See DocumentService for details.
-+  new cdm::MediaDrmStorageImpl(
-+      *render_frame_host, pref_service, get_origin_id_cb,
-+      std::move(receiver));
++  base::MakeSelfDeleting<cdm::MediaDrmStorageImpl>(
++      *render_frame_host, pref_service, get_origin_id_cb, std::move(receiver));
 +}
 diff --git a/chrome/browser/media/ohos/cdm/media_drm_storage_factory.h b/chrome/browser/media/ohos/cdm/media_drm_storage_factory.h
 new file mode 100644
@@ -9167,7 +9172,7 @@ index 0000000000..05f646043e
 +#endif  // CHROME_BROWSER_UI_BROWSER_LIST_OBSERVER_OHOS_H_
 diff --git a/chrome/browser/ui/ohos/execute_command_singleton.cc b/chrome/browser/ui/ohos/execute_command_singleton.cc
 new file mode 100644
-index 0000000000..9beb381c21
+index 0000000000..244f6cd045
 --- /dev/null
 +++ b/chrome/browser/ui/ohos/execute_command_singleton.cc
 @@ -0,0 +1,191 @@
@@ -9246,7 +9251,7 @@ index 0000000000..9beb381c21
 +    LOG(INFO) << "[ohoswindow] ExecuteCommandSingleton::CreateNewWindow, url is empty, "
 +              << "execute command with disposition";
 +    BrowserCommandController::From(browser)->ExecuteCommandWithDisposition(
-+        IDC_NEW_WINDOW, WindowOpenDisposition::NEW_WINDOW,
++        IDC_NEW_WINDOW, WindowOpenDisposition::kNewWindow,
 +        std::nullopt, base::TimeTicks::Now());
 +  } else if (is_webapp) {
 +    std::vector<std::string> args = {"chrome", url};
@@ -9298,7 +9303,7 @@ index 0000000000..9beb381c21
 +          const GURL url(param.url);
 +          if (url.is_valid() && url.SchemeIsHTTPOrHTTPS()) {
 +            NavigateParams navigation(browser, url, ui::PAGE_TRANSITION_LINK);
-+            navigation.disposition = WindowOpenDisposition::NEW_WINDOW;
++            navigation.disposition = WindowOpenDisposition::kNewWindow;
 +            Navigate(&navigation);
 +            result->ret_code = 0;
 +          }
@@ -13140,7 +13145,7 @@ index 3f5a2e9c34..6bffff3823 100644
      const bool can_fullscreen = ExclusiveAccessManager::From(menu()->browser_)
 diff --git a/chrome/browser/ui/views/toolbar/history_bookmarks_bubble_view.cc b/chrome/browser/ui/views/toolbar/history_bookmarks_bubble_view.cc
 new file mode 100644
-index 0000000000..2a2f260429
+index 0000000000..7a7270c8e4
 --- /dev/null
 +++ b/chrome/browser/ui/views/toolbar/history_bookmarks_bubble_view.cc
 @@ -0,0 +1,854 @@
@@ -13849,7 +13854,7 @@ index 0000000000..2a2f260429
 +    DetachModelAndTasks();
 +    GetWidget()->Close();
 +    if (browser) {
-+      browser->OpenGURL(target, WindowOpenDisposition::CURRENT_TAB);
++      browser->OpenGURL(target, WindowOpenDisposition::kCurrentTab);
 +    }
 +  }
 +
@@ -13864,7 +13869,7 @@ index 0000000000..2a2f260429
 +    DetachModelAndTasks();
 +    GetWidget()->Close();
 +    if (browser) {
-+      browser->OpenGURL(url, WindowOpenDisposition::NEW_FOREGROUND_TAB);
++      browser->OpenGURL(url, WindowOpenDisposition::kNewForegroundTab);
 +    }
 +  }
 +
