@@ -4902,3 +4902,18 @@ index 3d83451f3a..7a90ef46d7 100644
  #else
    return "Unknown";
  #endif
+diff --git a/base/allocator/partition_allocator/src/partition_alloc/partition_tls.h b/base/allocator/partition_allocator/src/partition_alloc/partition_tls.h
+index 0093fad69b..67207f1dcc 100644
+--- a/base/allocator/partition_allocator/src/partition_alloc/partition_tls.h
++++ b/base/allocator/partition_allocator/src/partition_alloc/partition_tls.h
+@@ -67,7 +67,9 @@ constexpr inline uintptr_t kTombstoneMask = ~kTombstone;
+ 
+ #if PA_BUILDFLAG(HAS_64_BIT_POINTERS)
+ constexpr inline size_t kThreadCacheStorageSize =
+-    1512 + (PA_CONFIG(THREAD_CACHE_ALLOC_STATS) ? 896 : 0) +
++    // The OHOS pthread-backed quarantine lock needs a larger TLS slot.
++    (PA_BUILDFLAG(IS_OHOS) ? 1520 : 1512) +
++    (PA_CONFIG(THREAD_CACHE_ALLOC_STATS) ? 896 : 0) +
+     ((PA_BUILDFLAG(DCHECKS_ARE_ON) ||
+       PA_BUILDFLAG(ENABLE_PARTITION_LOCK_REENTRANCY_CHECK))
+          ? 8

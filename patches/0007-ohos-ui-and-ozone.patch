@@ -1376,12 +1376,12 @@ index 0fdfbe617f..c66c9bdbc8 100644
   private:
    explicit TestScreen(const gfx::Rect& screen_bounds);
 diff --git a/ui/aura/window_tree_host.cc b/ui/aura/window_tree_host.cc
-index 9596b0ed52..5836a76aee 100644
+index 57f335dd44..b5445a4385 100644
 --- a/ui/aura/window_tree_host.cc
 +++ b/ui/aura/window_tree_host.cc
-@@ -554,6 +554,11 @@ void WindowTreeHost::CreateCompositor(bool force_software_compositor,
-       use_external_begin_frame_control, force_software_compositor,
-       enable_compositing_based_throttling, memory_limit_when_visible_mb);
+@@ -553,6 +553,11 @@ void WindowTreeHost::CreateCompositor(bool use_external_begin_frame_control,
+       use_external_begin_frame_control, enable_compositing_based_throttling,
+       memory_limit_when_visible_mb);
    compositor_->AddObserver(this);
 +
 +#if BUILDFLAG(IS_OHOS)
@@ -9065,10 +9065,10 @@ index 6b32843fe3..7e08fbb57f 100644
   private:
    struct SwapInfo {
 diff --git a/ui/gl/gl_surface_presentation_helper.cc b/ui/gl/gl_surface_presentation_helper.cc
-index 45c4da55f1..b48a2df730 100644
+index 7774dca076..550ec2f139 100644
 --- a/ui/gl/gl_surface_presentation_helper.cc
 +++ b/ui/gl/gl_surface_presentation_helper.cc
-@@ -96,7 +96,11 @@ bool GLSurfacePresentationHelper::GetFrameTimestampInfoIfAvailable(
+@@ -96,6 +96,9 @@ bool GLSurfacePresentationHelper::GetFrameTimestampInfoIfAvailable(
      int64_t start = 0;
      int64_t end = 0;
      frame.timer->GetStartEndTimestamps(&start, &end);
@@ -9076,6 +9076,12 @@ index 45c4da55f1..b48a2df730 100644
 +    *timestamp = base::TimeTicks::Now();
 +#else
      *timestamp = base::TimeTicks() + base::Microseconds(start);
+     // GPUTiming converts GPU timestamps to CPU time using an offset computed
+     // from glGetInteger64v(GL_TIMESTAMP). Some drivers don't return a value in
+@@ -111,6 +114,7 @@ bool GLSurfacePresentationHelper::GetFrameTimestampInfoIfAvailable(
+     if (*timestamp < frame.timer_issue_time || *timestamp > now) {
+       *timestamp = now;
+     }
 +#endif
    } else {
      if (!frame.fence->HasCompleted())
@@ -21659,10 +21665,10 @@ index 7bd6a4ba3a..fa869e0f93 100644
               backups. We try to use the system font if possible. -->
          <message name="IDS_WEB_FONT_FAMILY" use_name_for_id="true">
 diff --git a/ui/views/BUILD.gn b/ui/views/BUILD.gn
-index 86668cf470..a335610037 100644
+index a07afd253b..28ac1fea61 100644
 --- a/ui/views/BUILD.gn
 +++ b/ui/views/BUILD.gn
-@@ -719,6 +719,16 @@ component("views") {
+@@ -723,6 +723,16 @@ component("views") {
      ]
    }
  
@@ -21679,7 +21685,7 @@ index 86668cf470..a335610037 100644
    if (is_chromeos) {
      public += [ "controls/views_text_services_context_menu_chromeos.h" ]
      sources += [
-@@ -982,7 +992,16 @@ component("views") {
+@@ -986,7 +996,16 @@ component("views") {
            "//ui/base:ozone_buildflags",
          ]
        }
@@ -21697,7 +21703,7 @@ index 86668cf470..a335610037 100644
          public += [
            "widget/desktop_aura/desktop_drag_drop_client_ozone.h",
            "widget/desktop_aura/desktop_window_tree_host_platform.h",
-@@ -1037,6 +1056,13 @@ component("views") {
+@@ -1041,6 +1060,13 @@ component("views") {
          "accessibility/view_ax_platform_node_delegate_win.h",
        ]
      }
@@ -21711,8 +21717,8 @@ index 86668cf470..a335610037 100644
    }
  
    if (is_fuchsia) {
-@@ -1049,7 +1075,7 @@ component("views") {
-   check_includes_strict = CHECK_INCLUDES_STRICT_PUBLIC_INCLUDES_PRIVATE
+@@ -1052,7 +1078,7 @@ component("views") {
+   }
  }
  
 -if (is_win || is_mac || is_linux || is_chromeos) {
@@ -21720,7 +21726,7 @@ index 86668cf470..a335610037 100644
    static_library("view_pixel_diff_test_support") {
      testonly = true
      sources = [
-@@ -1663,7 +1689,7 @@ test("views_unittests") {
+@@ -1667,7 +1693,7 @@ test("views_unittests") {
      ]
    }
  
@@ -23313,7 +23319,7 @@ index eb2f39791d..ac4c452014 100644
  
  #if BUILDFLAG(IS_OZONE)
 diff --git a/ui/views/widget/widget.h b/ui/views/widget/widget.h
-index 2de787c406..602d50dad4 100644
+index 30114c58ff..e1e9ecbc94 100644
 --- a/ui/views/widget/widget.h
 +++ b/ui/views/widget/widget.h
 @@ -54,6 +54,12 @@ namespace base {
@@ -23329,9 +23335,9 @@ index 2de787c406..602d50dad4 100644
  namespace gfx {
  class Insets;
  class Point;
-@@ -516,6 +522,15 @@ class VIEWS_EXPORT Widget : public internal::NativeWidgetDelegate,
-     // If true then the widget uses software compositing.
-     bool force_software_compositing = false;
+@@ -513,6 +519,15 @@ class VIEWS_EXPORT Widget : public internal::NativeWidgetDelegate,
+     std::string startup_id;
+ #endif  // BUILDFLAG(IS_LINUX)
  
 +#if BUILDFLAG(IS_OHOS)
 +    raw_ptr<content::VideoPictureInPictureWindowController> pip_controller = nullptr;

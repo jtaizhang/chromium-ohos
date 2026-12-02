@@ -98,7 +98,7 @@ index acb291d4db..ce4af22d97 100644
      crash_reporter::InitializeCrashpad(process_type.empty(), process_type);
      crash_reporter::SetFirstChanceExceptionHandler(
 diff --git a/chrome/app/chromium_strings.grd b/chrome/app/chromium_strings.grd
-index 9c7e462229..816ffe7578 100644
+index dea90cda0b..f77118b0e7 100644
 --- a/chrome/app/chromium_strings.grd
 +++ b/chrome/app/chromium_strings.grd
 @@ -318,12 +318,12 @@ If you update this file, be sure also to update google_chrome_strings.grd. -->
@@ -116,8 +116,8 @@ index 9c7e462229..816ffe7578 100644
          <message name="IDS_TERMS_DIALOG_ACCEPT" desc="The button label to accept the terms of service">
            Accept
          </message>
-@@ -570,7 +570,7 @@ New bookmarks can’t be saved in your account until you delete some. If you sig
-                     To get future Chromium updates, you'll need Windows 10 or later. This computer is using Windows 8.1.
+@@ -575,7 +575,7 @@ New bookmarks can’t be saved in your account until you delete some. If you sig
+           To get future Chromium updates, you'll need Windows 10 version 1809 or later. This computer is using an older version of Windows 10.
          </message>
        </if>
 -      <if expr="is_linux">
@@ -125,7 +125,7 @@ index 9c7e462229..816ffe7578 100644
          <message name="IDS_LINUX_OBSOLETE" desc="A message displayed on an at-launch infobar and about:help warning the user that the OS version they are using is no longer supported.">
            Chromium may not function correctly because it is no longer supported on this Linux distribution
          </message>
-@@ -676,7 +676,7 @@ Your preferences file is corrupt or invalid.
+@@ -681,7 +681,7 @@ Your preferences file is corrupt or invalid.
  Chromium is unable to recover your settings.
        </message>
  
@@ -134,7 +134,7 @@ index 9c7e462229..816ffe7578 100644
          <message name="IDS_DESKTOP_SHORTCUT_COMMENT" desc="Description of the desktop shortcut file which will open a Chrome tab at a given url.">
            Open <ph name="URL">$1<ex>https://www.example-url.com/</ex></ph> in a new tab in Chromium.
          </message>
-@@ -698,7 +698,7 @@ Chromium is unable to recover your settings.
+@@ -703,7 +703,7 @@ Chromium is unable to recover your settings.
        <message name="IDS_PASSWORD_MANAGER_UPDATE_PASSWORD_SIGNED_OUT_MESSAGE_DESCRIPTION" desc="The description of the Password Manager's update password message when the user is signed out.">
          In Password Manager on this device
        </message>
@@ -143,7 +143,7 @@ index 9c7e462229..816ffe7578 100644
        <message name="IDS_PASSWORDS_AUTHENTICATION_PROMPT_PREFIX" desc="Text shown in the beginning of the OS-level user authentication prompt before performing a seneitive operation such as show passwords in plain text.">
            Chromium is trying to <ph name="AUTHENTICATION_PURPOSE">$1<ex>show passwords</ex></ph>
          </message>
-@@ -1897,7 +1897,7 @@ Chromium is unable to recover your settings.
+@@ -1902,7 +1902,7 @@ Chromium is unable to recover your settings.
          </message>
        </if>
  
@@ -152,7 +152,7 @@ index 9c7e462229..816ffe7578 100644
          <message name="IDS_UPDATE_RECOMMENDED_DIALOG_TITLE_ALT" desc="Alternate window title for the Update Recommended dialog." translateable="false">
            Not used in Chromium. Placeholder to keep resource maps in sync.
          </message>
-@@ -3299,7 +3299,7 @@ Chromium is unable to recover your settings.
+@@ -3400,7 +3400,7 @@ Chromium is unable to recover your settings.
            Show Gemini in Chromium in Mac menu bar
          </message>
        </if>
@@ -161,7 +161,7 @@ index 9c7e462229..816ffe7578 100644
          <message name="IDS_SETTINGS_GLIC_OS_WIDGET_TOGGLE" desc="Name of the toggle that controls whether the Gemini icon is shown in the system tray (on ChromeOS, Windows and Linux).">
            Show Gemini in Chromium in system tray and turn on keyboard shortcut
          </message>
-@@ -3351,7 +3351,7 @@ Chromium is unable to recover your settings.
+@@ -3452,7 +3452,7 @@ Chromium is unable to recover your settings.
            Show search with Chromium in Mac menu bar and turn on keyboard shortcut
          </message>
        </if>
@@ -326,7 +326,7 @@ index 8a2eb998be..cecadb1e61 100644
        Settings
      </message>
 diff --git a/chrome/app/google_chrome_strings.grd b/chrome/app/google_chrome_strings.grd
-index e325d8df8f..5cd63d9f0e 100644
+index 72ec8ab54e..ed0ad43252 100644
 --- a/chrome/app/google_chrome_strings.grd
 +++ b/chrome/app/google_chrome_strings.grd
 @@ -284,7 +284,7 @@ chromium_strings.grd. -->
@@ -353,8 +353,8 @@ index e325d8df8f..5cd63d9f0e 100644
          <message name="IDS_TERMS_DIALOG_ACCEPT" desc="The button label to accept the terms of service">
            Accept
          </message>
-@@ -543,7 +543,7 @@ New bookmarks can’t be saved in your account until you delete some. If you sig
-                     To get future Google Chrome updates, you'll need Windows 10 or later. This computer is using Windows 8.1.
+@@ -548,7 +548,7 @@ New bookmarks can’t be saved in your account until you delete some. If you sig
+           To get future Google Chrome updates, you'll need Windows 10 version 1809 or later. This computer is using an older version of Windows 10.
          </message>
        </if>
 -      <if expr="is_linux">
@@ -362,7 +362,7 @@ index e325d8df8f..5cd63d9f0e 100644
          <message name="IDS_LINUX_OBSOLETE" desc="A message displayed on an at-launch infobar and about:help warning the user that the OS version they are using is no longer supported.">
            Google Chrome may not function correctly because it is no longer supported on this Linux distribution
          </message>
-@@ -656,7 +656,7 @@ Your preferences file is corrupt or invalid.
+@@ -661,7 +661,7 @@ Your preferences file is corrupt or invalid.
  Google Chrome is unable to recover your settings.
        </message>
  
@@ -371,7 +371,7 @@ index e325d8df8f..5cd63d9f0e 100644
          <message name="IDS_DESKTOP_SHORTCUT_COMMENT" desc="Description of the desktop shortcut file which will open a Chrome tab at a given url.">
            Open <ph name="URL">$1<ex>https://www.example-url.com/</ex></ph> in a new tab in Google Chrome.
          </message>
-@@ -678,7 +678,7 @@ Google Chrome is unable to recover your settings.
+@@ -683,7 +683,7 @@ Google Chrome is unable to recover your settings.
        <message name="IDS_PASSWORD_MANAGER_UPDATE_PASSWORD_SIGNED_OUT_MESSAGE_DESCRIPTION" desc="The description of the Google Password Manager's update password message when the user is signed out.">
          In Google Password Manager on this device
        </message>
@@ -380,7 +380,7 @@ index e325d8df8f..5cd63d9f0e 100644
          <message name="IDS_PASSWORDS_AUTHENTICATION_PROMPT_PREFIX" desc="Text shown in the beginning of the OS-level user authentication prompt before performing a seneitive operation such as show passwords in plain text.">
            Google Chrome is trying to <ph name="AUTHENTICATION_PURPOSE">$1<ex>show passwords</ex></ph>
          </message>
-@@ -1899,7 +1899,7 @@ Google Chrome is unable to recover your settings.
+@@ -1904,7 +1904,7 @@ Google Chrome is unable to recover your settings.
          </message>
        </if>
  
@@ -389,7 +389,7 @@ index e325d8df8f..5cd63d9f0e 100644
          <message name="IDS_UPDATE_RECOMMENDED_DIALOG_TITLE_ALT" desc="Alternate window title for the Update Recommended dialog.">
            Relaunch to finish Chrome update
          </message>
-@@ -3348,7 +3348,7 @@ Google Chrome is unable to recover your settings.
+@@ -3449,7 +3449,7 @@ Google Chrome is unable to recover your settings.
            Show Gemini in Chrome in Mac menu bar
          </message>
        </if>
@@ -398,7 +398,7 @@ index e325d8df8f..5cd63d9f0e 100644
          <message name="IDS_SETTINGS_GLIC_OS_WIDGET_TOGGLE" desc="Name of the toggle that controls whether the Gemini icon is shown in the system tray (on ChromeOS, Windows and Linux).">
            Show Gemini in Chrome in system tray and turn on keyboard shortcut
          </message>
-@@ -3400,7 +3400,7 @@ Google Chrome is unable to recover your settings.
+@@ -3501,7 +3501,7 @@ Google Chrome is unable to recover your settings.
            Show search with Chrome in Mac menu bar and turn on keyboard shortcut
          </message>
        </if>
@@ -3523,7 +3523,7 @@ index 0000000000..1f14ec9879
 +  return fullscreen;
 +}
 diff --git a/chrome/browser/global_features.cc b/chrome/browser/global_features.cc
-index 644a1e6582..0d3235a116 100644
+index 5421a2ec04..22912c8e1a 100644
 --- a/chrome/browser/global_features.cc
 +++ b/chrome/browser/global_features.cc
 @@ -4,6 +4,10 @@
@@ -3537,27 +3537,21 @@ index 644a1e6582..0d3235a116 100644
  #include <memory>
  #include <utility>
  
-@@ -46,22 +50,25 @@
+@@ -44,9 +48,12 @@
  #include "chrome/browser/ui/tabs/tab_drag_api/desktop_tab_drag_impl/tab_drag_session_desktop_injector.h"
  #endif
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_OHOS)
- // This causes a gn error on Android builds, because gn does not understand
- // buildflags, so we include it only on platforms where it is used.
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_OHOS))
  #include "chrome/browser/default_browser/default_browser_manager.h"
  #include "chrome/browser/ui/startup/default_browser_prompt/default_browser_prompt_manager.h"
--#include "chrome/browser/ui/webui/whats_new/whats_new_registrar.h"
- #include "components/user_education/common/user_education_features.h"  // nogncheck
- #endif
- 
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#include "chrome/browser/ui/webui/whats_new/whats_new_registrar.h"
 +#endif
 +
- #if BUILDFLAG(IS_WIN) && BUILDFLAG(GOOGLE_CHROME_BRANDING)
- #include "chrome/browser/metrics/chrome_metrics_service_accessor.h"
- #include "chrome/browser/win/installer_downloader/installer_downloader_controller.h"
++#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+ #include "chrome/browser/ui/webui/whats_new/whats_new_registrar.h"
+ #endif
+ 
+@@ -56,7 +63,7 @@
  #include "chrome/browser/win/installer_downloader/installer_downloader_infobar_delegate.h"
  #endif
  
@@ -3566,7 +3560,7 @@ index 644a1e6582..0d3235a116 100644
  #include "chrome/browser/lifetime/scheduled_restart_manager.h"
  #endif
  
-@@ -73,7 +80,7 @@
+@@ -68,7 +75,7 @@
  #include "chrome/common/chrome_features.h"
  #endif  // !BUILDFLAG(IS_ANDROID)
  
@@ -3575,7 +3569,7 @@ index 644a1e6582..0d3235a116 100644
  #include "chrome/browser/lifetime/scheduled_restart_manager.h"
  #include "chrome/browser/ui/views/scheduled_restart/scheduled_restart_bubble_controller.h"
  #endif
-@@ -196,7 +203,7 @@ void GlobalFeatures::PostBrowserProcessInit() {
+@@ -191,7 +198,7 @@ void GlobalFeatures::PostBrowserProcessInit() {
    }
  #endif  // !BUILDFLAG(IS_ANDROID)
  
@@ -3584,7 +3578,7 @@ index 644a1e6582..0d3235a116 100644
    default_browser_manager_ =
        GetUserDataFactory()
            .CreateInstance<default_browser::DefaultBrowserManager>(
-@@ -276,6 +283,9 @@ void GlobalFeatures::PostBrowserProcessInitCore() {
+@@ -271,6 +278,9 @@ void GlobalFeatures::PostBrowserProcessInitCore() {
  
  void GlobalFeatures::Init() {
    global_browser_collection_ = CreateGlobalBrowserCollection();
@@ -3594,7 +3588,7 @@ index 644a1e6582..0d3235a116 100644
  }
  
  void GlobalFeatures::PreMainMessageLoopRun() {
-@@ -303,7 +313,7 @@ void GlobalFeatures::PostMainMessageLoopRun() {
+@@ -298,7 +308,7 @@ void GlobalFeatures::PostMainMessageLoopRun() {
    profile_launch_observer_.reset();
  #endif  // !BUILDFLAG(IS_ANDROID)
  
@@ -3603,7 +3597,7 @@ index 644a1e6582..0d3235a116 100644
    scheduled_restart_bubble_controller_.reset();
    scheduled_restart_manager_.reset();
  #endif
-@@ -335,7 +345,7 @@ void GlobalFeatures::PostMainMessageLoopRun() {
+@@ -330,7 +340,7 @@ void GlobalFeatures::PostMainMessageLoopRun() {
  #endif
  #endif
  
@@ -3612,7 +3606,7 @@ index 644a1e6582..0d3235a116 100644
    DefaultBrowserPromptManager::GetInstance()->CloseAllPrompts(
        DefaultBrowserPromptManager::CloseReason::kDismiss);
    default_browser_manager_.reset();
-@@ -367,7 +377,7 @@ GlobalFeatures::CreateGlobalBrowserCollection() {
+@@ -362,7 +372,7 @@ GlobalFeatures::CreateGlobalBrowserCollection() {
    return std::make_unique<GlobalBrowserCollection>();
  }
  
@@ -6413,7 +6407,7 @@ index 66f9c0d285..ca3e3a122c 100644
      deps += [
        "//chrome/browser/indigo",
 diff --git a/chrome/browser/prefs/browser_prefs.cc b/chrome/browser/prefs/browser_prefs.cc
-index 9643a3f163..1b8b9e2448 100644
+index fdd05fad32..631d1b43d3 100644
 --- a/chrome/browser/prefs/browser_prefs.cc
 +++ b/chrome/browser/prefs/browser_prefs.cc
 @@ -18,6 +18,10 @@
@@ -6427,10 +6421,10 @@ index 9643a3f163..1b8b9e2448 100644
  #include "chrome/browser/about_flags.h"
  #include "chrome/browser/accessibility/accessibility_labels_service.h"
  #include "chrome/browser/accessibility/invert_bubble_prefs.h"
-@@ -297,7 +301,6 @@
+@@ -298,7 +302,6 @@
+ #include "chrome/browser/partnerbookmarks/partner_bookmarks_shim.h"
  #include "chrome/browser/readaloud/android/prefs.h"
  #include "chrome/browser/ssl/known_interception_disclosure_infobar_delegate.h"
- #include "chrome/browser/ui/android/enterprise_signals_disclaimer/acknowledgment_manager.h"
 -#include "components/cdm/browser/media_drm_storage_impl.h"  // nogncheck crbug.com/40147906
  #include "components/feed/core/common/pref_names.h"        // nogncheck
  #include "components/feed/core/shared_prefs/pref_names.h"  // nogncheck
@@ -6446,7 +6440,7 @@ index 9643a3f163..1b8b9e2448 100644
  #include "chrome/browser/lifetime/scheduled_restart_manager.h"
  #endif
  
-@@ -1792,8 +1799,12 @@ void RegisterLocalState(PrefRegistrySimple* registry) {
+@@ -1849,8 +1856,12 @@ void RegisterLocalState(PrefRegistrySimple* registry) {
    on_device_translation::RegisterLocalStatePrefs(registry);
  #endif  // BUILDFLAG(ENABLE_ON_DEVICE_TRANSLATION)
  
@@ -6460,7 +6454,7 @@ index 9643a3f163..1b8b9e2448 100644
    WhatsNewUI::RegisterLocalStatePrefs(registry);
  #endif
  
-@@ -2219,12 +2230,15 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry,
+@@ -2278,12 +2289,15 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry,
    registry->RegisterBooleanPref(ntp_prefs::kNtpShortcutsVisible, true);
  #endif  // BUILDFLAG(ENABLE_WEBUI_NTP)
  
@@ -6893,12 +6887,12 @@ index 38c384ed53..ceb093e0f1 100644
  build_webui("build") {
    grd_prefix = "on_device_translation_internals"
 diff --git a/chrome/browser/resources/password_manager/settings_section.html b/chrome/browser/resources/password_manager/settings_section.html
-index 4979614a86..6a1d593c3a 100644
+index 2579683903..49d271e7dd 100644
 --- a/chrome/browser/resources/password_manager/settings_section.html
 +++ b/chrome/browser/resources/password_manager/settings_section.html
 @@ -75,7 +75,7 @@
        sub-label="$i18n{autosigninDescription}"
-       pref="{{prefs.credentials_enable_autosignin}}">
+       pref-key="credentials_enable_autosignin">
    </pref-toggle-button>
 -  <if expr="is_win or is_macosx or is_chromeos">
 +  <if expr="is_win or is_macosx or is_chromeos or is_ohos">
@@ -7905,19 +7899,6 @@ index 0000000000..0e25f7c6ed
 +};
 +
 +#endif  // CHROME_BROWSER_THEMES_THEME_SERVICE_OHOS_H_
-diff --git a/chrome/browser/ttc/resources/BUILD.gn b/chrome/browser/ttc/resources/BUILD.gn
-index b0b073a54c..e158298542 100644
---- a/chrome/browser/ttc/resources/BUILD.gn
-+++ b/chrome/browser/ttc/resources/BUILD.gn
-@@ -6,7 +6,7 @@ import("//build/config/chrome_build.gni")
- import("//chrome/browser/ttc/core/buildflags.gni")
- import("//ui/webui/resources/tools/build_webui.gni")
- 
--assert(is_win || is_mac || is_linux || is_chromeos || is_desktop_android)
-+assert(is_win || is_mac || is_linux || is_chromeos || is_desktop_android || is_ohos)
- 
- build_webui("build") {
-   grd_prefix = "ai_overlay_dialog_untrusted"
 diff --git a/chrome/browser/ui/ai_overlay_dialog/BUILD.gn b/chrome/browser/ui/ai_overlay_dialog/BUILD.gn
 index f6fc80ab4a..a3e310e89c 100644
 --- a/chrome/browser/ui/ai_overlay_dialog/BUILD.gn
@@ -10165,10 +10146,10 @@ index bdfbb57337..dd1195dc3c 100644
  import("//chrome/common/features.gni")
  
 diff --git a/chrome/browser/ui/tabs/tab_features.cc b/chrome/browser/ui/tabs/tab_features.cc
-index ff401cb30c..d4ea106bad 100644
+index 5b0269fbf6..a77ce217f4 100644
 --- a/chrome/browser/ui/tabs/tab_features.cc
 +++ b/chrome/browser/ui/tabs/tab_features.cc
-@@ -213,11 +213,11 @@
+@@ -215,11 +215,11 @@
  #include "components/skills/features.h"
  #include "components/zoom/zoom_controller.h"
  #include "content/public/browser/navigation_controller.h"
@@ -10182,7 +10163,7 @@ index ff401cb30c..d4ea106bad 100644
      BUILDFLAG(IS_CHROMEOS)
  #include "chrome/browser/contextual_tasks/contextual_tasks_tab_navigation_observer.h"
  #include "chrome/browser/contextual_tasks/contextual_tasks_tab_visit_tracker.h"
-@@ -308,7 +308,7 @@
+@@ -309,7 +309,7 @@
  #include "chromeos/ash/experiences/isolated_web_app/cros_isolated_web_app_enabler.h"
  #endif
  
@@ -10191,7 +10172,7 @@ index ff401cb30c..d4ea106bad 100644
      BUILDFLAG(IS_CHROMEOS)
  #include "chrome/browser/ui/hats/hats_helper.h"
  #include "chrome/browser/ui/performance_controls/performance_controls_hats_service_factory.h"
-@@ -901,12 +901,12 @@ void TabFeatures::Init(TabInterface& tab, Profile* profile) {
+@@ -890,12 +890,12 @@ void TabFeatures::Init(TabInterface& tab, Profile* profile) {
  
    task_manager::WebContentsTags::CreateForTabContents(tab.GetContents());
  
@@ -10206,8 +10187,8 @@ index ff401cb30c..d4ea106bad 100644
      BUILDFLAG(IS_CHROMEOS)
    inactive_window_mouse_event_controller_ =
        std::make_unique<InactiveWindowMouseEventController>();
-@@ -1047,7 +1047,7 @@ void TabFeatures::Init(TabInterface& tab, Profile* profile) {
-             .CreateInstance<back_to_opener::BackToOpenerController>(tab, tab);
+@@ -1039,7 +1039,7 @@ void TabFeatures::Init(TabInterface& tab, Profile* profile) {
+         std::make_unique<dictation::DictationIphController>(tab);
    }
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
@@ -10215,7 +10196,7 @@ index ff401cb30c..d4ea106bad 100644
      BUILDFLAG(IS_CHROMEOS)
    if (base::FeatureList::IsEnabled(enterprise_reporting::kSaasUsageReporting)) {
      saas_usage_navigation_observer_ =
-@@ -1065,7 +1065,7 @@ void TabFeatures::Init(TabInterface& tab, Profile* profile) {
+@@ -1057,7 +1057,7 @@ void TabFeatures::Init(TabInterface& tab, Profile* profile) {
        std::make_unique<SharedHighlightingPromo>(tab.GetContents());
  #endif
  
@@ -10224,7 +10205,7 @@ index ff401cb30c..d4ea106bad 100644
      BUILDFLAG(IS_CHROMEOS)
    if (base::FeatureList::IsEnabled(multistep_filter::kMultistepFilter)) {
      filter_ui_controller_ =
-@@ -1768,7 +1768,7 @@ void TabFeatures::WillDiscardContents(tabs::TabInterface* tab,
+@@ -1756,7 +1756,7 @@ void TabFeatures::WillDiscardContents(tabs::TabInterface* tab,
        std::make_unique<web_app::WindowManagementContentSettingObserver>(
            new_contents);
  
@@ -10233,7 +10214,7 @@ index ff401cb30c..d4ea106bad 100644
      BUILDFLAG(IS_CHROMEOS)
    if (saas_usage_navigation_observer_) {
      saas_usage_navigation_observer_ =
-@@ -1787,7 +1787,7 @@ void TabFeatures::WillDiscardContents(tabs::TabInterface* tab,
+@@ -1775,7 +1775,7 @@ void TabFeatures::WillDiscardContents(tabs::TabInterface* tab,
        std::make_unique<FontPrewarmerTabHelper>(new_contents);
  #endif
  
@@ -11137,7 +11118,7 @@ index 0000000000..d06f56b383
 +      params, delegate);
 +}
 diff --git a/chrome/browser/ui/views/contextual_tasks/BUILD.gn b/chrome/browser/ui/views/contextual_tasks/BUILD.gn
-index ed788f60a1..04767fe831 100644
+index 0c62a56eaa..d644711d59 100644
 --- a/chrome/browser/ui/views/contextual_tasks/BUILD.gn
 +++ b/chrome/browser/ui/views/contextual_tasks/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -11147,7 +11128,7 @@ index ed788f60a1..04767fe831 100644
 -assert(is_win || is_mac || is_linux || is_chromeos)
 +assert(is_win || is_mac || is_linux || is_chromeos || is_ohos)
  
- source_set("contextual_tasks") {
+ source_set("onboarding_bubble") {
    sources = [
 diff --git a/chrome/browser/ui/views/data_sharing/BUILD.gn b/chrome/browser/ui/views/data_sharing/BUILD.gn
 index 31a8f4b088..dc12bb3838 100644
@@ -12037,10 +12018,10 @@ index d3eafb8923..afe2d7ec61 100644
        is_rtl ? std::min(tab_strip_bounds.x(),
                          region_bounds.x() + trailing_reserved_width)
 diff --git a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
-index fd90fbd1dc..8140c9e065 100644
+index b1ea4a69f4..10eafeb0bb 100644
 --- a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
 +++ b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
-@@ -55,6 +55,7 @@
+@@ -56,6 +56,7 @@
  #include "ui/gfx/geometry/size.h"
  #include "ui/gfx/geometry/size_conversions.h"
  #include "ui/views/controls/separator.h"
@@ -12048,7 +12029,7 @@ index fd90fbd1dc..8140c9e065 100644
  #include "ui/views/view.h"
  #include "ui/views/view_class_properties.h"
  #include "ui/views/view_utils.h"
-@@ -226,12 +227,31 @@ struct BrowserViewTabbedLayoutImpl::TransientLayoutData {
+@@ -232,12 +233,31 @@ struct BrowserViewTabbedLayoutImpl::TransientLayoutData {
    SeparatorInfo separator_info;
    SidePanelContentAnimation side_panel_content_animation;
  
@@ -12080,7 +12061,7 @@ index fd90fbd1dc..8140c9e065 100644
      return top_corner;
    }
  
-@@ -241,6 +261,12 @@ struct BrowserViewTabbedLayoutImpl::TransientLayoutData {
+@@ -247,6 +267,12 @@ struct BrowserViewTabbedLayoutImpl::TransientLayoutData {
        bottom_corner =
            std::min(bottom_corner, organizer_panel_animation.tab_strip_corners);
      }
@@ -12093,7 +12074,7 @@ index fd90fbd1dc..8140c9e065 100644
      return bottom_corner;
    }
  
-@@ -1647,6 +1673,14 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1650,6 +1676,14 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
      } else {
        vertical_tabs_background->SetPrimaryColor(frame_color);
      }
@@ -12108,7 +12089,7 @@ index fd90fbd1dc..8140c9e065 100644
  
      // Ensure that corners of the window remain rounded.
      CustomCornersBackground::Corners vertical_tabs_corners;
-@@ -1659,17 +1693,30 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1662,17 +1696,30 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
            vertical_tabs_background->GetWindowCorner(/*upper=*/false);
      }
  
@@ -12141,7 +12122,7 @@ index fd90fbd1dc..8140c9e065 100644
      }
  
      // When the vertical tabs are expanded for hover, it may have a concave
-@@ -1682,7 +1729,7 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1685,7 +1732,7 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
        vertical_tabs_corners[CornerOrientation::kBottomTrailing].type =
            CustomCornersBackground::CornerType::kRounded;
        vertical_tabs_bottom_corner_size =
@@ -12150,7 +12131,7 @@ index fd90fbd1dc..8140c9e065 100644
                             vertical_tabs_bottom_corner_amount);
        vertical_tabs_corners[CornerOrientation::kBottomTrailing].radius =
            vertical_tabs_bottom_corner_size;
-@@ -1693,9 +1740,13 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1696,9 +1743,13 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
      // Apply shadow for expand-on-hover.
      auto* const shadow_frame =
          views().vertical_tab_strip_region_view->shadow_frame();
@@ -12166,7 +12147,7 @@ index fd90fbd1dc..8140c9e065 100644
        shadow_frame->SetShadowVisible(true);
      } else {
        shadow_frame->SetShadowVisible(false);
-@@ -1720,7 +1771,8 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1723,7 +1774,8 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
          (top_corner == 0.0 && !params.leading_exclusion.IsEmpty())) {
        vertical_tabs_outline.top = true;
      }
@@ -12176,7 +12157,7 @@ index fd90fbd1dc..8140c9e065 100644
        vertical_tabs_outline.bottom = true;
      }
      vertical_tabs_background->SetOutline(vertical_tabs_outline);
-@@ -1766,6 +1818,20 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1769,6 +1821,20 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
        }
      }
  
@@ -12194,10 +12175,10 @@ index fd90fbd1dc..8140c9e065 100644
 +    }
 +    panel_layer->SetBackgroundBlur(16.0f * overlay);
 +#endif
-     views().vertical_tab_strip_region_view->UpdatePanelClips();
+     views().vertical_tab_strip_region_view->UpdatePanelClipAndOpacity();
  
    } else if (layout_data_->tab_strip_type == TabStripType::kHorizontal &&
-@@ -1886,6 +1952,21 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1889,6 +1955,21 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
        // happen.
        break;
    }
@@ -12219,7 +12200,7 @@ index fd90fbd1dc..8140c9e065 100644
    toolbar_background->SetCorners(toolbar_corners);
  
    auto* const top_container_background =
-@@ -2015,6 +2096,19 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -2018,6 +2099,19 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
            main_background->GetWindowCorner(/*upper=*/false);
      }
  
@@ -13023,142 +13004,6 @@ index a962420a7f..b657576169 100644
    // Used to track the view that had focus in the window containing
    // `source_view_`. This is saved so that focus can be restored properly when
    // a drag begins and ends within this same window.
-diff --git a/chrome/browser/ui/views/tabs/tab_container_impl.cc b/chrome/browser/ui/views/tabs/tab_container_impl.cc
-index bad8d11ed3..e77d0bc9f8 100644
---- a/chrome/browser/ui/views/tabs/tab_container_impl.cc
-+++ b/chrome/browser/ui/views/tabs/tab_container_impl.cc
-@@ -7,6 +7,7 @@
- #include <algorithm>
- #include <memory>
- 
-+#include "base/logging.h"
- #include "base/check.h"
- #include "base/i18n/rtl.h"
- #include "chrome/browser/ui/layout_constants.h"
-@@ -154,7 +155,9 @@ std::vector<Tab*> TabContainerImpl::AddTabs(
-     for (auto& param : tabs_params) {
-       StartInsertTabAnimation(param.model_index);
-     }
--  } else if (GetWidget() && !GetWidget()->IsVisible() && !IsAnimating()) {
-+  }
-+#if !BUILDFLAG(IS_OHOS)
-+else if (GetWidget() && !GetWidget()->IsVisible() && !IsAnimating()) {
-     // Nothing can be seen until the widget is shown, and Layout() then does
-     // what CompleteAnimationAndLayout() would do now (ideal bounds, snap, slot
-     // visibility), so a single layout at that point gives the same result.
-@@ -165,7 +168,9 @@ std::vector<Tab*> TabContainerImpl::AddTabs(
-     // completed right away as before, so the strip never waits in a
-     // half-animated state.
-     InvalidateLayout();
--  } else {
-+  }
-+#endif
-+  else {
-     CompleteAnimationAndLayout();
-   }
- 
-@@ -695,6 +700,11 @@ void TabContainerImpl::CancelAnimation() {
- }
- 
- void TabContainerImpl::CompleteAnimationAndLayout() {
-+#if BUILDFLAG(IS_OHOS)
-+  last_available_width_ = GetAvailableWidthForTabContainer();
-+  last_layout_size_ = size();
-+#endif
-+
-   CancelAnimation();
- 
-   UpdateIdealBounds();
-@@ -862,6 +872,23 @@ gfx::Rect TabContainerImpl::GetIdealBounds(tab_groups::TabGroupId group) const {
- }
- 
- void TabContainerImpl::Layout(PassKey) {
-+#if BUILDFLAG(IS_OHOS)
-+  if (controller_->IsAnimatingInTabStrip()) {
-+    // Hide tabs that have animated at least partially out of the clip region.
-+    SetTabSlotVisibility();
-+    return;
-+  }
-+
-+  // Only do a layout if our size or the available width changed.
-+  const int available_width = GetAvailableWidthForTabContainer();
-+  if (last_layout_size_ == size() && last_available_width_ == available_width) {
-+    return;
-+  }
-+  if (IsDragSessionActive()) {
-+    return;
-+  }
-+  CompleteAnimationAndLayout();
-+#else
-   UpdateIdealBounds();
- 
-   // If the tab strip is not currently animating, directly snap all tabs and
-@@ -873,9 +900,32 @@ void TabContainerImpl::Layout(PassKey) {
- 
-   SetTabSlotVisibility();
-   UpdateAccessibleTabIndicesIfNeeded();
-+#endif
- }
- 
- void TabContainerImpl::PaintChildren(const views::PaintInfo& paint_info) {
-+#if BUILDFLAG(IS_OHOS)
-+  // N.B. We override PaintChildren only to define paint order for our children.
-+  // We do this instead of GetChildrenInZOrder because GetChildrenInZOrder is
-+  // called in many more contexts for many more reasons, e.g. whenever views are
-+  // added or removed, and in particular can be called while we are partway
-+  // through creating a tab group and are not in a self-consistent state.
-+
-+  std::vector<ZOrderableTabContainerElement> orderable_children;
-+  for (views::View* child : children()) {
-+    if (!ZOrderableTabContainerElement::CanOrderView(child)) {
-+      continue;
-+    }
-+    orderable_children.emplace_back(child);
-+  }
-+
-+  // Sort in ascending order by z-value. Stable sort breaks ties by child index.
-+  std::stable_sort(orderable_children.begin(), orderable_children.end());
-+
-+  for (const ZOrderableTabContainerElement& child : orderable_children) {
-+    child.view()->Paint(paint_info);
-+  }
-+#else
-   // N.B. We override PaintChildren only to define paint order for our children.
-   // We do this instead of GetChildrenInZOrder because GetChildrenInZOrder is
-   // called in many more contexts for many more reasons, e.g. whenever views are
-@@ -889,6 +939,7 @@ void TabContainerImpl::PaintChildren(const views::PaintInfo& paint_info) {
-       child.view()->Paint(paint_info);
-     }
-   }
-+#endif
- }
- 
- gfx::Size TabContainerImpl::GetMinimumSize() const {
-diff --git a/chrome/browser/ui/views/tabs/tab_container_impl.h b/chrome/browser/ui/views/tabs/tab_container_impl.h
-index da1b7607d2..c60ee78288 100644
---- a/chrome/browser/ui/views/tabs/tab_container_impl.h
-+++ b/chrome/browser/ui/views/tabs/tab_container_impl.h
-@@ -7,6 +7,7 @@
- 
- #include <memory>
- 
-+#include "build/build_config.h"
- #include "base/gtest_prod_util.h"
- #include "base/memory/raw_ptr.h"
- #include "base/memory/raw_ref.h"
-@@ -177,6 +178,12 @@ class TabContainerImpl : public TabContainer,
-   void UpdateZOrderCacheForTesting();
- 
-  private:
-+#if BUILDFLAG(IS_OHOS)
-+  // Original Chromium 132 tab-container layout state.
-+  gfx::Size last_layout_size_;
-+  int last_available_width_ = 0;
-+#endif
-+
-   FRIEND_TEST_ALL_PREFIXES(TabContainerTest, GetChildIndexForSlotView);
-   FRIEND_TEST_ALL_PREFIXES(TabContainerTest,
-                            GetChildIndexForSlotViewWithGroups);
 diff --git a/chrome/browser/ui/views/tabs/tab_strip.cc b/chrome/browser/ui/views/tabs/tab_strip.cc
 index 0ac761e551..8fa90387d6 100644
 --- a/chrome/browser/ui/views/tabs/tab_strip.cc
@@ -13172,7 +13017,7 @@ index 0ac761e551..8fa90387d6 100644
  #include "base/functional/bind.h"
  #include "base/functional/callback.h"
 diff --git a/chrome/browser/ui/views/toolbar/BUILD.gn b/chrome/browser/ui/views/toolbar/BUILD.gn
-index 2c74a6f210..56f3b805fd 100644
+index fcc7a53051..389399f61b 100644
 --- a/chrome/browser/ui/views/toolbar/BUILD.gn
 +++ b/chrome/browser/ui/views/toolbar/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -13201,19 +13046,19 @@ index 2c74a6f210..56f3b805fd 100644
      "//chrome/browser:primitives",
      "//chrome/browser:resources",
      "//chrome/browser/bookmarks",
-@@ -344,6 +347,7 @@ source_set("impl") {
-     "//chrome/common:constants",
+@@ -346,6 +349,7 @@ source_set("impl") {
      "//components/autofill/core/common:features",
+     "//components/contextual_tasks/public",
      "//components/feature_engagement/public",
 +    "//components/history/core/browser",
      "//components/omnibox/browser",
      "//components/password_manager/content/common",
      "//components/performance_manager",
 diff --git a/chrome/browser/ui/views/toolbar/app_menu.cc b/chrome/browser/ui/views/toolbar/app_menu.cc
-index 929df972ee..70b0b36d0b 100644
+index 3f5a2e9c34..6bffff3823 100644
 --- a/chrome/browser/ui/views/toolbar/app_menu.cc
 +++ b/chrome/browser/ui/views/toolbar/app_menu.cc
-@@ -124,6 +124,10 @@
+@@ -125,6 +125,10 @@
  #include "ui/views/view_utils.h"
  #include "ui/views/widget/widget.h"
  
@@ -13224,7 +13069,7 @@ index 929df972ee..70b0b36d0b 100644
  using base::UserMetricsAction;
  using content::WebContents;
  using ui::ButtonMenuItemModel;
-@@ -776,6 +780,10 @@ class AppMenu::ZoomView : public AppMenuView, public views::WidgetObserver {
+@@ -775,6 +779,10 @@ class AppMenu::ZoomView : public AppMenuView, public views::WidgetObserver {
          features::IsRoundedIconsEnabled() ? kAddIcon
                                            : kZoomPlusMenuRefreshOldIcon);
  
@@ -13235,7 +13080,7 @@ index 929df972ee..70b0b36d0b 100644
      auto fullscreen_button = std::make_unique<FullscreenButton>(
          base::BindRepeating(
              [](AppMenu* menu, ButtonMenuItemModel* menu_model, size_t index) {
-@@ -803,6 +811,10 @@ class AppMenu::ZoomView : public AppMenuView, public views::WidgetObserver {
+@@ -802,6 +810,10 @@ class AppMenu::ZoomView : public AppMenuView, public views::WidgetObserver {
            base::NotFatalUntil::M162);
      fullscreen_button_ = AddChildView(std::move(fullscreen_button));
  
@@ -13246,7 +13091,7 @@ index 929df972ee..70b0b36d0b 100644
      // The max width for `zoom_label_` should not be valid until the calls into
      // UpdateZoomControls().
      CHECK(!zoom_label_max_width_.has_value(), base::NotFatalUntil::M162);
-@@ -819,8 +831,13 @@ class AppMenu::ZoomView : public AppMenuView, public views::WidgetObserver {
+@@ -818,8 +830,13 @@ class AppMenu::ZoomView : public AppMenuView, public views::WidgetObserver {
      // The increment/decrement button are forced to the same width.
      int button_width = std::max(increment_button_->GetPreferredSize().width(),
                                  decrement_button_->GetPreferredSize().width());
@@ -13262,7 +13107,7 @@ index 929df972ee..70b0b36d0b 100644
      // Returned height doesn't matter as MenuItemView forces everything to the
      // height of the menuitemview. Note that we have overridden the height when
      // constructing the menu.
-@@ -847,11 +864,13 @@ class AppMenu::ZoomView : public AppMenuView, public views::WidgetObserver {
+@@ -846,11 +863,13 @@ class AppMenu::ZoomView : public AppMenuView, public views::WidgetObserver {
      bounds.set_width(button_width);
      increment_button_->SetBoundsRect(bounds);
  
@@ -13281,10 +13126,10 @@ index 929df972ee..70b0b36d0b 100644
    }
  
    // views::WidgetObserver
-@@ -900,6 +919,11 @@ class AppMenu::ZoomView : public AppMenuView, public views::WidgetObserver {
-   }
- 
-   void UpdateFullScreenButton() {
+@@ -909,6 +928,11 @@ class AppMenu::ZoomView : public AppMenuView, public views::WidgetObserver {
+     if (!menu()) {
+       return;
+     }
 +    // OHOS omits this control in tablet mode. Use the actual child lifetime
 +    // here and in layout: the system mode can also change while a menu exists.
 +    if (!fullscreen_button_) {
@@ -14319,12 +14164,12 @@ index 86237fc108..1b6548042e 100644
      action->InvokeAction(
          actions::ActionInvocationContext::Builder()
 diff --git a/chrome/browser/ui/views/user_education/browser_user_education_service.cc b/chrome/browser/ui/views/user_education/browser_user_education_service.cc
-index 8171c8ed67..1a086ff638 100644
+index d1e1e98398..8dc2e03e07 100644
 --- a/chrome/browser/ui/views/user_education/browser_user_education_service.cc
 +++ b/chrome/browser/ui/views/user_education/browser_user_education_service.cc
-@@ -2909,7 +2909,8 @@ void MaybeRegisterChromeNewBadges(user_education::NewBadgeRegistry& registry) {
-       user_education::Metadata(158, "jbroman@chromium.org",
-                                "Shown on the Try it on context menu item.")));
+@@ -3039,7 +3039,8 @@ void MaybeRegisterChromeNewBadges(user_education::NewBadgeRegistry& registry) {
+                                "Shown on the Focus on group item in the "
+                                "tab context menu.")));
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -14431,7 +14276,7 @@ index 0ca4d0320c..654f63f294 100644
  
  #if BUILDFLAG(IS_CHROMEOS)
 diff --git a/chrome/browser/ui/webui/BUILD.gn b/chrome/browser/ui/webui/BUILD.gn
-index 2918a7fe40..698f6b45cd 100644
+index 867d0cee38..7aa9ef340b 100644
 --- a/chrome/browser/ui/webui/BUILD.gn
 +++ b/chrome/browser/ui/webui/BUILD.gn
 @@ -184,7 +184,7 @@ source_set("configs") {
@@ -14475,10 +14320,10 @@ index 2918a7fe40..698f6b45cd 100644
      # the util target itself is desktop-only.
 -    if (is_win || is_mac || is_linux || is_chromeos) {
 +    if (is_win || is_mac || is_linux || is_chromeos || is_ohos) {
-       deps += [ "//chrome/browser/ui/webui/util" ]
-     }
- 
-@@ -659,7 +661,7 @@ source_set("chrome_web_ui_controller_factory") {
+       deps += [
+         "//chrome/browser/ui/webui/top_chrome",
+         "//chrome/browser/ui/webui/util",
+@@ -673,7 +675,7 @@ source_set("chrome_web_ui_controller_factory") {
      deps += [ "//chrome/browser/ui/webui/sandbox" ]
    }
  
@@ -14487,7 +14332,7 @@ index 2918a7fe40..698f6b45cd 100644
      deps += [ "//chrome/browser/ui/webui/whats_new" ]
    }
  
-@@ -713,7 +715,7 @@ if (enable_extensions_core) {
+@@ -727,7 +729,7 @@ if (enable_extensions_core) {
    }
  }
  
@@ -14496,7 +14341,7 @@ index 2918a7fe40..698f6b45cd 100644
    source_set("profile_helper") {
      sources = [ "profile_helper.cc" ]
      public = [ "profile_helper.h" ]
-@@ -1004,7 +1006,7 @@ if (!is_android) {
+@@ -1019,7 +1021,7 @@ if (!is_android) {
        "//url",
      ]
  
@@ -16322,7 +16167,7 @@ index 4630b4bb1d..7f4218ba46 100644
  #endif
  
 diff --git a/chrome/common/chrome_features.h b/chrome/common/chrome_features.h
-index b91f7d4c94..b0f957894b 100644
+index 0474e08155..ef19e75262 100644
 --- a/chrome/common/chrome_features.h
 +++ b/chrome/common/chrome_features.h
 @@ -22,6 +22,11 @@
@@ -16346,16 +16191,16 @@ index b91f7d4c94..b0f957894b 100644
      BUILDFLAG(IS_CHROMEOS)
  COMPONENT_EXPORT(CHROME_FEATURES) BASE_DECLARE_FEATURE(kAutofillAddressSurvey);
  COMPONENT_EXPORT(CHROME_FEATURES) BASE_DECLARE_FEATURE(kAutofillCardSurvey);
-@@ -166,7 +171,7 @@ extern const base::FeatureParam<std::string> kRemoteActorOAuthClientId;
+@@ -143,7 +148,7 @@ BASE_DECLARE_FEATURE(kDesktopPWAsWindowControlsOverlayWithNoToggle);
  COMPONENT_EXPORT(CHROME_FEATURES)
- bool RemoteActorCredentialSharingEnabled();
+ BASE_DECLARE_FEATURE(kDocumentPipStandaloneWindow);
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_OHOS))
  COMPONENT_EXPORT(CHROME_FEATURES) BASE_DECLARE_FEATURE(kChromeAppsDeprecation);
  #endif
  
-@@ -973,7 +978,7 @@ COMPONENT_EXPORT(CHROME_FEATURES)
+@@ -953,7 +958,7 @@ COMPONENT_EXPORT(CHROME_FEATURES)
  BASE_DECLARE_FEATURE(kIsolatedWebAppBundleCache);
  #endif
  
@@ -16364,7 +16209,7 @@ index b91f7d4c94..b0f957894b 100644
  COMPONENT_EXPORT(CHROME_FEATURES)
  BASE_DECLARE_FEATURE(kLinuxLogindShutdownInhibitor);
  COMPONENT_EXPORT(CHROME_FEATURES) BASE_DECLARE_FEATURE(kLinuxLowMemoryMonitor);
-@@ -981,9 +986,9 @@ COMPONENT_EXPORT(CHROME_FEATURES)
+@@ -961,9 +966,9 @@ COMPONENT_EXPORT(CHROME_FEATURES)
  extern const base::FeatureParam<int> kLinuxLowMemoryMonitorModerateLevel;
  COMPONENT_EXPORT(CHROME_FEATURES)
  extern const base::FeatureParam<int> kLinuxLowMemoryMonitorCriticalLevel;
@@ -16562,7 +16407,7 @@ index e060ba3ace..8dfcb59de7 100644
    "bookmarks": [{
      "dependencies": ["permission:bookmarks"],
 diff --git a/chrome/common/extensions/api/_permission_features.json b/chrome/common/extensions/api/_permission_features.json
-index ac4d30fd91..5b96994f7d 100644
+index d897655aac..539a4ff21c 100644
 --- a/chrome/common/extensions/api/_permission_features.json
 +++ b/chrome/common/extensions/api/_permission_features.json
 @@ -15,13 +15,13 @@
@@ -16644,7 +16489,7 @@ index ac4d30fd91..5b96994f7d 100644
    }],
    "notifications": [{
      // The chrome.notifications functionality listed in notifications.webidl
-@@ -770,13 +770,13 @@
+@@ -764,13 +764,13 @@
      "extension_types": ["extension", "platform_app"],
      "location": "component",
      // "desktop_android" is not supported.
@@ -16660,7 +16505,7 @@ index ac4d30fd91..5b96994f7d 100644
      "allowlist": [
        "CBCC42ABED43A4B58FE3810E62AFFA010EB0349F"  // PDF Viewer
      ]
-@@ -851,7 +851,7 @@
+@@ -831,7 +831,7 @@
      "channel": "stable",
      "extension_types": ["extension", "platform_app"],
      // "desktop_android" is not supported.
@@ -16669,7 +16514,7 @@ index ac4d30fd91..5b96994f7d 100644
      "allowlist": [
        // TODO(ntang): Remove these 2 hashes when the app is no longer active.
        "A291B26E088FA6BA53FFD72F0916F06EBA7C585A", // http://crbug.com/40345217
-@@ -880,13 +880,13 @@
+@@ -860,13 +860,13 @@
      ],
      "location": "component",
      // "desktop_android" is not supported.
@@ -16685,7 +16530,7 @@ index ac4d30fd91..5b96994f7d 100644
      "allowlist": [
        "B281B98DDD6A379EF50D59BB1135419536C1C353",  // Report site to Safe Browsing Extension, crbug.com/41441421
        "FD15C63ABA854733FDCBC1D4D34A71E963A12ABD",  // Chrome Reporting Extension
-@@ -911,7 +911,7 @@
+@@ -891,7 +891,7 @@
      "extension_types": ["extension", "platform_app"],
      "location": "component",
      // "desktop_android" is not supported.
@@ -16694,7 +16539,7 @@ index ac4d30fd91..5b96994f7d 100644
    },
    {
      // TODO(devlin): Remove these entries. Unfortunately, this causes a bit of
-@@ -920,7 +920,7 @@
+@@ -900,7 +900,7 @@
      "channel": "stable",
      "extension_types": ["extension"],
      // "desktop_android" is not supported.
@@ -16703,16 +16548,15 @@ index ac4d30fd91..5b96994f7d 100644
      "allowlist": [
        "63ED55E43214C211F82122ED56407FF1A807F2A3",  // Media Router Dev
        "226CF815E39A363090A1E547D53063472B8279FA"   // Media Router Release
-@@ -947,7 +947,7 @@
+@@ -927,14 +927,14 @@
      "channel": "stable",
      "extension_types": ["extension"],
      "min_manifest_version": 3,
 -    "platforms": ["chromeos", "desktop_android", "linux", "mac", "win"]
 +    "platforms": ["chromeos", "desktop_android", "linux", "mac", "win", "ohos"]
    },
-   "smartCardProviderPrivate": {
+   "systemPrivate": {
      "channel": "stable",
-@@ -981,7 +981,7 @@
      "extension_types": ["extension", "legacy_packaged_app", "platform_app"],
      "location": "component",
      // "desktop_android" is not supported.
@@ -16721,7 +16565,7 @@ index ac4d30fd91..5b96994f7d 100644
    },
    "tabGroups": {
      "channel": "stable",
-@@ -1068,7 +1068,7 @@
+@@ -1015,7 +1015,7 @@
      "channel": "stable",
      "extension_types": ["extension"],
      // "desktop_android" is not supported.
@@ -17423,3 +17267,146 @@ index 14cdd3f487..3d076c3698 100644
  #if BUILDFLAG(ENABLE_MEDIA_REMOTING_REDIRECTION)
    services.Add(RunRedirectionService);
  #endif  // BUILDFLAG(ENABLE_MEDIA_REMOTING_REDIRECTION)
+diff --git a/chrome/browser/ui/views/tabs/tab_container.cc b/chrome/browser/ui/views/tabs/tab_container.cc
+index 77a9f492c7e996e0081e98e49c0998d66f67331c..8fc0f5860d2d0e506d2f96eb478f6f81a9a0ffbb 100644
+--- a/chrome/browser/ui/views/tabs/tab_container.cc
++++ b/chrome/browser/ui/views/tabs/tab_container.cc
+@@ -176,7 +176,8 @@ std::vector<Tab*> TabContainer::AddTabs(
+     for (auto& param : tabs_params) {
+       StartInsertTabAnimation(param.model_index);
+     }
+-  } else if (GetWidget() && !GetWidget()->IsVisible() && !IsAnimating()) {
++  } else if (!BUILDFLAG(IS_OHOS) && GetWidget() &&
++             !GetWidget()->IsVisible() && !IsAnimating()) {
+     // Nothing can be seen until the widget is shown, and Layout() then does
+     // what CompleteAnimationAndLayout() would do now (ideal bounds, snap, slot
+     // visibility), so a single layout at that point gives the same result.
+@@ -714,6 +715,10 @@ void TabContainer::CancelAnimation() {
+ }
+ 
+ void TabContainer::CompleteAnimationAndLayout() {
++#if BUILDFLAG(IS_OHOS)
++  last_available_width_ = GetAvailableWidthForTabContainer();
++  last_layout_size_ = size();
++#endif
+   CancelAnimation();
+ 
+   UpdateIdealBounds();
+@@ -881,6 +886,18 @@ gfx::Rect TabContainer::GetIdealBounds(tab_groups::TabGroupId group) const {
+ }
+ 
+ void TabContainer::Layout(PassKey) {
++#if BUILDFLAG(IS_OHOS)
++  if (controller_->IsAnimatingInTabStrip()) {
++    SetTabSlotVisibility();
++    return;
++  }
++  const int available_width = GetAvailableWidthForTabContainer();
++  if ((last_layout_size_ == size() && last_available_width_ == available_width) ||
++      IsDragSessionActive()) {
++    return;
++  }
++  CompleteAnimationAndLayout();
++#else
+   UpdateIdealBounds();
+ 
+   // If the tab strip is not currently animating, directly snap all tabs and
+@@ -892,6 +909,7 @@ void TabContainer::Layout(PassKey) {
+ 
+   SetTabSlotVisibility();
+   UpdateAccessibleTabIndicesIfNeeded();
++#endif
+ }
+ 
+ void TabContainer::PaintChildren(const views::PaintInfo& paint_info) {
+@@ -901,6 +919,18 @@ void TabContainer::PaintChildren(const views::PaintInfo& paint_info) {
+   // added or removed, and in particular can be called while we are partway
+   // through creating a tab group and are not in a self-consistent state.
+ 
++#if BUILDFLAG(IS_OHOS)
++  std::vector<ZOrderableTabContainerElement> ordered;
++  for (views::View* child : children()) {
++    if (ZOrderableTabContainerElement::CanOrderView(child)) {
++      ordered.emplace_back(child);
++    }
++  }
++  std::stable_sort(ordered.begin(), ordered.end());
++  for (const auto& child : ordered) {
++    child.view()->Paint(paint_info);
++  }
++#else
+   UpdateZOrderCacheIfDirty();
+   for (const auto& child : z_ordered_children_cache_) {
+     // The compositor handles painting children with layers separately.
+@@ -908,6 +938,7 @@ void TabContainer::PaintChildren(const views::PaintInfo& paint_info) {
+       child.view()->Paint(paint_info);
+     }
+   }
++#endif
+ }
+ 
+ gfx::Size TabContainer::GetMinimumSize() const {
+diff --git a/chrome/browser/ui/views/tabs/tab_container.h b/chrome/browser/ui/views/tabs/tab_container.h
+index 0cb7bd56fd4dd42849a50ee738d4ba3490bc8362..755872001bf38479b162675d99c453d8f54da72d 100644
+--- a/chrome/browser/ui/views/tabs/tab_container.h
++++ b/chrome/browser/ui/views/tabs/tab_container.h
+@@ -7,6 +7,8 @@
+ 
+ #include <map>
+ #include <memory>
++
++#include "build/build_config.h"
+ #include <optional>
+ #include <vector>
+ 
+@@ -244,6 +246,11 @@ class TabContainer : public views::View,
+   void UpdateZOrderCacheForTesting();
+ 
+  private:
++#if BUILDFLAG(IS_OHOS)
++  gfx::Size last_layout_size_;
++  int last_available_width_ = 0;
++#endif
++
+   FRIEND_TEST_ALL_PREFIXES(TabContainerTest, GetChildIndexForSlotView);
+   FRIEND_TEST_ALL_PREFIXES(TabContainerTest,
+                            GetChildIndexForSlotViewWithGroups);
+diff --git a/chrome/browser/privacy/BUILD.gn b/chrome/browser/privacy/BUILD.gn
+index e9c58c997a..517d4e7d7b 100644
+--- a/chrome/browser/privacy/BUILD.gn
++++ b/chrome/browser/privacy/BUILD.gn
+@@ -102,7 +102,7 @@ if (is_android) {
+   }
+ }
+ 
+-if (is_win || is_linux || is_android || is_chromeos) {
++if (is_win || is_linux || is_android || is_chromeos || is_ohos) {
+   import("//components/policy/tools/generate_policy_source.gni")
+   import("//third_party/protobuf/proto_library.gni")
+ 
+diff --git a/chrome/browser/ui/webui/settings/search/BUILD.gn b/chrome/browser/ui/webui/settings/search/BUILD.gn
+index 305bdcce0f..1b9a030f82 100644
+--- a/chrome/browser/ui/webui/settings/search/BUILD.gn
++++ b/chrome/browser/ui/webui/settings/search/BUILD.gn
+@@ -2,7 +2,7 @@
+ # Use of this source code is governed by a BSD-style license that can be
+ # found in the LICENSE file.
+ 
+-assert(is_win || is_mac || is_linux || is_chromeos)
++assert(is_win || is_mac || is_linux || is_chromeos || is_ohos)
+ 
+ # Native search backend for desktop chrome://settings.
+ source_set("search") {
+diff --git a/chrome/browser/ui/webui/settings/search/mojom/BUILD.gn b/chrome/browser/ui/webui/settings/search/mojom/BUILD.gn
+index ab9b2c589a..ac6e8d6110 100644
+--- a/chrome/browser/ui/webui/settings/search/mojom/BUILD.gn
++++ b/chrome/browser/ui/webui/settings/search/mojom/BUILD.gn
+@@ -4,7 +4,7 @@
+ 
+ import("//mojo/public/tools/bindings/mojom.gni")
+ 
+-assert(is_win || is_mac || is_linux || is_chromeos)
++assert(is_win || is_mac || is_linux || is_chromeos || is_ohos)
+ 
+ mojom("mojom") {
+   sources = [

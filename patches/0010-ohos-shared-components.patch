@@ -2872,7 +2872,7 @@ index 74ea044ea6..468e979a34 100644
  
  }  // namespace eye_dropper
 diff --git a/components/feature_engagement/public/event_constants.cc b/components/feature_engagement/public/event_constants.cc
-index 26849632f0..cd0306b062 100644
+index ef752225b8..93c84c9d3b 100644
 --- a/components/feature_engagement/public/event_constants.cc
 +++ b/components/feature_engagement/public/event_constants.cc
 @@ -11,7 +11,7 @@ namespace feature_engagement {
@@ -2884,8 +2884,8 @@ index 26849632f0..cd0306b062 100644
  const char kNewTabOpened[] = "new_tab_opened";
  const char kSixthTabOpened[] = "sixth_tab_opened";
  const char kReadingListItemAdded[] = "reading_list_item_added";
-@@ -49,7 +49,7 @@ const char kExtensionsRequestAccessButtonClicked[] =
- const char kGlicOnboardingCompleted[] = "glic_onboarding_completed";
+@@ -51,7 +51,7 @@ const char kGlicOnboardingCompleted[] = "glic_onboarding_completed";
+ const char kDictationInvoked[] = "dictation_invoked";
  
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) ||
 -        // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA)
@@ -2894,7 +2894,7 @@ index 26849632f0..cd0306b062 100644
  #if BUILDFLAG(IS_WIN)
  const char kSearchPromotionAccepted[] = "search_promotion_accepted";
 diff --git a/components/feature_engagement/public/event_constants.h b/components/feature_engagement/public/event_constants.h
-index 6370bcca22..0ebb9cf547 100644
+index 97706ec6c6..cc28bfcf14 100644
 --- a/components/feature_engagement/public/event_constants.h
 +++ b/components/feature_engagement/public/event_constants.h
 @@ -14,7 +14,7 @@ namespace events {
@@ -2906,8 +2906,8 @@ index 6370bcca22..0ebb9cf547 100644
  // The user has explicitly opened a new tab via an entry point from inside of
  // Chrome.
  extern const char kNewTabOpened[];
-@@ -71,7 +71,7 @@ extern const char kExtensionsRequestAccessButtonClicked[];
- extern const char kGlicOnboardingCompleted[];
+@@ -74,7 +74,7 @@ extern const char kGlicOnboardingCompleted[];
+ extern const char kDictationInvoked[];
  
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) ||
 -        // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA)
@@ -3090,10 +3090,10 @@ index b3bb863c8a..b52ae144a0 100644
  #if !BUILDFLAG(IS_ANDROID)
  FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHiOSPasswordPromoDesktopFeature);
 diff --git a/components/feature_engagement/public/feature_list.cc b/components/feature_engagement/public/feature_list.cc
-index d6cd4ffc41..75653eb485 100644
+index 81f6887c50..4476aa86b3 100644
 --- a/components/feature_engagement/public/feature_list.cc
 +++ b/components/feature_engagement/public/feature_list.cc
-@@ -255,7 +255,7 @@ const base::Feature* const kAllFeatures[] = {
+@@ -257,7 +257,7 @@ const base::Feature* const kAllFeatures[] = {
      &kIPHResumptionRailFeature,
  #endif  // BUILDFLAG(IS_IOS)
  
@@ -3102,7 +3102,7 @@ index d6cd4ffc41..75653eb485 100644
      BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA)
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
      &kEsbDownloadRowPromoFeature,
-@@ -352,10 +352,10 @@ const base::Feature* const kAllFeatures[] = {
+@@ -359,10 +359,10 @@ const base::Feature* const kAllFeatures[] = {
      &kIPHVerticalTabstripTutorialFeature,
      &kIPHWebUiHelpBubbleTestFeature,
  // keep-sorted end
@@ -3114,8 +3114,8 @@ index d6cd4ffc41..75653eb485 100644
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_OHOS)) || \
      BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA)
      // keep-sorted start case=no
-     &kIPHAutofillAccountNameEmailSuggestionFeature,
-@@ -375,7 +375,7 @@ const base::Feature* const kAllFeatures[] = {
+     &kIPH_AutofillAmbientAutofillSpiiDisclaimer,
+@@ -383,7 +383,7 @@ const base::Feature* const kAllFeatures[] = {
      &kIPHAutofillVirtualCardSuggestionFeature,
      &kIPHAutofillWalletDirectOffersFeature,
  // keep-sorted end
@@ -3124,7 +3124,7 @@ index d6cd4ffc41..75653eb485 100644
          // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) ||
          // BUILDFLAG(IS_FUCHSIA)
  
-@@ -387,26 +387,26 @@ const base::Feature* const kAllFeatures[] = {
+@@ -395,26 +395,26 @@ const base::Feature* const kAllFeatures[] = {
  
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
@@ -3240,15 +3240,15 @@ index 5ab3cafed1..7c9ad09589 100644
  }
 +}
 diff --git a/components/gwp_asan/client/gwp_asan_features.cc b/components/gwp_asan/client/gwp_asan_features.cc
-index 738fbea533..68b95fba63 100644
+index 6bd3cb28a3..59f93d2b32 100644
 --- a/components/gwp_asan/client/gwp_asan_features.cc
 +++ b/components/gwp_asan/client/gwp_asan_features.cc
 @@ -10,7 +10,8 @@ namespace gwp_asan::internal {
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) || \
      BUILDFLAG(IS_CHROMEOS) ||                                          \
--    (BUILDFLAG(IS_ANDROID) && defined(ARCH_CPU_64_BITS))
-+    (BUILDFLAG(IS_ANDROID) && defined(ARCH_CPU_64_BITS))            || \
+-    (BUILDFLAG(IS_ANDROID) && defined(ARCH_CPU_64_BITS)) || BUILDFLAG(IS_IOS)
++    (BUILDFLAG(IS_ANDROID) && defined(ARCH_CPU_64_BITS)) || BUILDFLAG(IS_IOS) || \
 +    BUILDFLAG(IS_OHOS)
  constexpr base::FeatureState kDefaultEnabled = base::FEATURE_ENABLED_BY_DEFAULT;
  #else
@@ -113261,7 +113261,7 @@ index cbd5ae2384..5b8d451ceb 100644
  # Mirror is enabled and other account consistency mechanisms are not available.
  enable_mirror = is_android || is_chromeos || is_ios
 diff --git a/components/signin/public/base/signin_switches.cc b/components/signin/public/base/signin_switches.cc
-index ec0d180312..b81030664c 100644
+index 70bc2b4b6f..93a2dd8714 100644
 --- a/components/signin/public/base/signin_switches.cc
 +++ b/components/signin/public/base/signin_switches.cc
 @@ -38,11 +38,11 @@ const char kForceFreDefaultBrowserStep[] = "force-fre-default-browser-step";
@@ -113352,7 +113352,7 @@ index ec0d180312..b81030664c 100644
  
  #if BUILDFLAG(IS_IOS)
  BASE_FEATURE(kDontIncludeSIDUnsecureCookiesInGaiaAuthFetcher,
-@@ -659,7 +659,7 @@ const base::FeatureParam<base::TimeDelta>
+@@ -663,7 +663,7 @@ const base::FeatureParam<base::TimeDelta>
          base::Hours(8)};
  #endif
  
@@ -113361,7 +113361,7 @@ index ec0d180312..b81030664c 100644
  BASE_FEATURE(kEnterpriseSigninDialogsRefresh,
               base::FEATURE_DISABLED_BY_DEFAULT);
  bool IsEnterpriseSigninDialogsRefreshEnabled(
-@@ -667,7 +667,7 @@ bool IsEnterpriseSigninDialogsRefreshEnabled(
+@@ -671,7 +671,7 @@ bool IsEnterpriseSigninDialogsRefreshEnabled(
    return IsFirstRunDesktopRefreshEnabled(is_in_search_engine_choice_region) &&
           base::FeatureList::IsEnabled(kEnterpriseSigninDialogsRefresh);
  }
@@ -113370,16 +113370,16 @@ index ec0d180312..b81030664c 100644
  
  #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
  BASE_FEATURE(kExtensionWebAuthFlowInitiatorOrigin,
-@@ -677,7 +677,7 @@ BASE_FEATURE(kExtensionWebAuthFlowInitiatorOrigin,
- BASE_FEATURE(kFetchAccountCapabilitiesOnRestart,
-              base::FEATURE_DISABLED_BY_DEFAULT);
+@@ -686,7 +686,7 @@ BASE_FEATURE(kFetchAccountCapabilitiesOnRestart,
+ #endif
+ );
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_OHOS))
  #if BUILDFLAG(IS_WIN)
  BASE_FEATURE(kFirstRunDesktopChoiceScreenRefresh,
               base::FEATURE_ENABLED_BY_DEFAULT);
-@@ -685,9 +685,9 @@ BASE_FEATURE(kFirstRunDesktopChoiceScreenRefresh,
+@@ -694,9 +694,9 @@ BASE_FEATURE(kFirstRunDesktopChoiceScreenRefresh,
  BASE_FEATURE(kFirstRunDesktopChoiceScreenRefresh,
               base::FEATURE_DISABLED_BY_DEFAULT);
  #endif
@@ -113391,7 +113391,7 @@ index ec0d180312..b81030664c 100644
  #if BUILDFLAG(IS_WIN)
  BASE_FEATURE(kFirstRunDesktopRefresh, base::FEATURE_ENABLED_BY_DEFAULT);
  #else
-@@ -700,37 +700,37 @@ bool IsFirstRunDesktopRefreshEnabled(bool is_in_search_engine_choice_region) {
+@@ -709,37 +709,37 @@ bool IsFirstRunDesktopRefreshEnabled(bool is_in_search_engine_choice_region) {
    }
    return base::FeatureList::IsEnabled(kFirstRunDesktopRefresh);
  }
@@ -113442,7 +113442,7 @@ index ec0d180312..b81030664c 100644
  
  #if BUILDFLAG(IS_ANDROID)
  BASE_FEATURE(kForceHistoryOptInScreen, base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -817,7 +817,7 @@ BASE_FEATURE(kOpenSystemAccountSettingsDirectly,
+@@ -826,7 +826,7 @@ BASE_FEATURE(kOpenSystemAccountSettingsDirectly,
               base::FEATURE_ENABLED_BY_DEFAULT);
  #endif  // BUILDFLAG(IS_ANDROID)
  
@@ -113451,7 +113451,7 @@ index ec0d180312..b81030664c 100644
  BASE_FEATURE(kPreFirstRunDesktopRefresh, base::FEATURE_DISABLED_BY_DEFAULT);
  bool IsPreFirstRunDesktopRefreshEnabled() {
    return base::FeatureList::IsEnabled(kFirstRunDesktopRefresh) &&
-@@ -825,22 +825,22 @@ bool IsPreFirstRunDesktopRefreshEnabled() {
+@@ -834,22 +834,22 @@ bool IsPreFirstRunDesktopRefreshEnabled() {
           base::FeatureList::IsEnabled(kFirstRunDesktopRevamp) &&
           base::FeatureList::IsEnabled(kPreFirstRunDesktopRefresh);
  }
@@ -113481,7 +113481,7 @@ index ec0d180312..b81030664c 100644
  
  #if BUILDFLAG(IS_ANDROID)
  BASE_FEATURE(kProfileDiscOnAllPages, base::FEATURE_ENABLED_BY_DEFAULT);
-@@ -885,9 +885,9 @@ BASE_FEATURE(kSigninInterceptGraphicUpdate, base::FEATURE_DISABLED_BY_DEFAULT);
+@@ -894,9 +894,9 @@ BASE_FEATURE(kSigninInterceptGraphicUpdate, base::FEATURE_DISABLED_BY_DEFAULT);
  BASE_FEATURE(kSigninLevelUpButton, base::FEATURE_ENABLED_BY_DEFAULT);
  #endif  // BUILDFLAG(IS_ANDROID)
  
@@ -113493,7 +113493,7 @@ index ec0d180312..b81030664c 100644
  
  BASE_FEATURE(kSigninWindows10DepreciationStateBypassForTesting,
               base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -952,10 +952,10 @@ BASE_FEATURE(kStableDeviceId, base::FEATURE_DISABLED_BY_DEFAULT);
+@@ -961,10 +961,10 @@ BASE_FEATURE(kStableDeviceId, base::FEATURE_DISABLED_BY_DEFAULT);
  BASE_FEATURE(kSupportAddSessionEmailPrefill, base::FEATURE_ENABLED_BY_DEFAULT);
  #endif
  
@@ -117978,7 +117978,7 @@ index bac65fd20b..360a51398c 100644
    return reason;
  }
 diff --git a/content/browser/eye_dropper_chooser_impl.cc b/content/browser/eye_dropper_chooser_impl.cc
-index 4f020d5d38..d3e18d1a9b 100644
+index 3f7ab38443..61f50f2b31 100644
 --- a/content/browser/eye_dropper_chooser_impl.cc
 +++ b/content/browser/eye_dropper_chooser_impl.cc
 @@ -16,6 +16,12 @@
@@ -117994,7 +117994,7 @@ index 4f020d5d38..d3e18d1a9b 100644
  namespace content {
  
  namespace {
-@@ -67,10 +73,57 @@ void EyeDropperChooserImpl::Create(
+@@ -67,11 +73,59 @@ void EyeDropperChooserImpl::Create(
                 blink::mojom::UserActivationNotificationType::kNone)) {
      return;
    }
@@ -118006,16 +118006,17 @@ index 4f020d5d38..d3e18d1a9b 100644
 +        base::BindOnce(&ohos::adapter::permission::PermissionManagerAdapter::RequestPermission,
 +            ohos::adapter::permission::OHOSPermissionType::SCREENSHOT),
 +        base::BindOnce(
-+            &EyeDropperChooserImpl::CreateEyeDropperCallback, render_frame_host->GetGlobalId(), std::move(receiver)));
++            &EyeDropperChooserImpl::CreateEyeDropperCallback, render_frame_host->GetWeakDocumentPtr(), std::move(receiver)));
 +    return;
 +  }
 +#endif
-+  new EyeDropperChooserImpl(*render_frame_host, std::move(receiver));
++  base::MakeSelfDeleting<EyeDropperChooserImpl>(*render_frame_host,
++                                                std::move(receiver));
 +}
 +
 +#if BUILDFLAG(IS_OHOS)
 +void EyeDropperChooserImpl::CreateEyeDropperCallback(
-+    content::GlobalRenderFrameHostId rfh_id,
++    WeakDocumentPtr document,
 +    mojo::PendingReceiver<blink::mojom::EyeDropperChooser> receiver,
 +    bool permission_result) {
 +  if (!permission_result) {
@@ -118030,7 +118031,7 @@ index 4f020d5d38..d3e18d1a9b 100644
 +  }
 +
 +  content::RenderFrameHost* render_frame_host =
-+      content::RenderFrameHost::FromID(rfh_id);
++      document.AsRenderFrameHostIfValid();
 +
 +  if (!render_frame_host || !render_frame_host->IsActive()) {
 +    LOG(INFO) << __func__ << " RenderFrameHost is no longer available";
@@ -118041,7 +118042,8 @@ index 4f020d5d38..d3e18d1a9b 100644
 +    return;
 +  }
  
-   new EyeDropperChooserImpl(*render_frame_host, std::move(receiver));
+   base::MakeSelfDeleting<EyeDropperChooserImpl>(*render_frame_host,
+                                                 std::move(receiver));
  }
  
 +void EyeDropperChooserImpl::OpenConfirmDialogCallback(bool replySuccess) {
@@ -118051,33 +118053,33 @@ index 4f020d5d38..d3e18d1a9b 100644
 +
  EyeDropperChooserImpl::EyeDropperChooserImpl(
      RenderFrameHost& render_frame_host,
-     mojo::PendingReceiver<blink::mojom::EyeDropperChooser> receiver)
+     mojo::PendingReceiver<blink::mojom::EyeDropperChooser> receiver,
 diff --git a/content/browser/eye_dropper_chooser_impl.h b/content/browser/eye_dropper_chooser_impl.h
-index 95483ec5f1..4cd9de7f5d 100644
+index 90a106572a..62f373121f 100644
 --- a/content/browser/eye_dropper_chooser_impl.h
 +++ b/content/browser/eye_dropper_chooser_impl.h
 @@ -11,6 +11,7 @@
  #include "content/common/content_export.h"
  #include "content/public/browser/document_service.h"
  #include "content/public/browser/eye_dropper_listener.h"
-+#include "content/public/browser/global_routing_id.h"
++#include "content/public/browser/weak_document_ptr.h"
  #include "mojo/public/cpp/bindings/pending_receiver.h"
  #include "third_party/blink/public/mojom/choosers/color_chooser.mojom.h"
  
-@@ -37,6 +38,13 @@ class CONTENT_EXPORT EyeDropperChooserImpl final
+@@ -40,6 +41,13 @@ class CONTENT_EXPORT EyeDropperChooserImpl final
    void ColorSelectionCanceled() override;
  
   private:
 +#if BUILDFLAG(IS_OHOS)
 +  static void CreateEyeDropperCallback(
-+      GlobalRenderFrameHostId rfh_id,
++      WeakDocumentPtr document,
 +      mojo::PendingReceiver<blink::mojom::EyeDropperChooser> receiver,
 +      bool permission_result);
 +  static void OpenConfirmDialogCallback(bool reply_success);
 +#endif
-   EyeDropperChooserImpl(RenderFrameHost&,
-                         mojo::PendingReceiver<blink::mojom::EyeDropperChooser>);
+   ~EyeDropperChooserImpl() override;
  
+   // Clears this instance as its WebContents' active eye dropper, if it is the
 diff --git a/content/browser/file_system_access/file_path_watcher/file_path_watcher.h b/content/browser/file_system_access/file_path_watcher/file_path_watcher.h
 index 7b16e7c395..1aa0d23418 100644
 --- a/content/browser/file_system_access/file_path_watcher/file_path_watcher.h
@@ -120749,10 +120751,10 @@ index b065c47a91..11c8adf8a4 100644
 +
  }  // namespace content
 diff --git a/content/browser/web_contents/web_contents_impl.h b/content/browser/web_contents/web_contents_impl.h
-index 869188d4d2..a8b3308b09 100644
+index 928d746f12..99a00ba7a8 100644
 --- a/content/browser/web_contents/web_contents_impl.h
 +++ b/content/browser/web_contents/web_contents_impl.h
-@@ -1437,6 +1437,15 @@ class CONTENT_EXPORT WebContentsImpl
+@@ -1438,6 +1438,15 @@ class CONTENT_EXPORT WebContentsImpl
      return media_web_contents_observer_.get();
    }
  
@@ -120768,9 +120770,9 @@ index 869188d4d2..a8b3308b09 100644
    // Update the web contents visibility.
    void UpdateWebContentsVisibility(Visibility visibility) override;
  
-@@ -2951,6 +2960,11 @@ class CONTENT_EXPORT WebContentsImpl
- 
-   bool color_related_state_change_scheduled_ = false;
+@@ -2977,6 +2986,11 @@ class CONTENT_EXPORT WebContentsImpl
+   // True while `SetColorProviderSource()` is updating the observed source.
+   bool is_setting_color_provider_source_ = false;
  
 +#if BUILDFLAG(IS_OHOS)
 +  bool have_encrypted_media_ = false;
@@ -121005,15 +121007,15 @@ index 2e53794fa3..20efc92401 100644
    dlopen("libvulkan_radeon.so", dlopen_flag);
    dlopen("libvulkan_intel.so", dlopen_flag);
 diff --git a/content/gpu/BUILD.gn b/content/gpu/BUILD.gn
-index 19e7f3c36f..68bdb7b0c0 100644
+index 15aed10aab..9df0c0f09d 100644
 --- a/content/gpu/BUILD.gn
 +++ b/content/gpu/BUILD.gn
-@@ -108,7 +108,7 @@ target(link_target_type, "gpu_sources") {
+@@ -109,7 +109,7 @@ target(link_target_type, "gpu_sources") {
      deps += [ "//media/mojo/services" ]
    }
  
--  if (is_linux || is_chromeos || is_mac || is_win) {
-+  if (is_linux || is_chromeos || is_mac || is_win || is_ohos) {
+-  if (is_linux || is_chromeos || is_mac || is_win || is_android) {
++  if (is_linux || is_chromeos || is_mac || is_win || is_android || is_ohos) {
      deps += [ "//sandbox" ]
    }
  
@@ -121276,45 +121278,6 @@ index 070c3b83b4..a1d1996fc1 100644
  #if BUILDFLAG(IS_CHROMEOS)
    if (for_snapshot) {
      return std::make_unique<DesktopCapturerAsh>();
-diff --git a/content/public/browser/provision_fetcher_impl.cc b/content/public/browser/provision_fetcher_impl.cc
-index f7abfbe796..05088b58fd 100644
---- a/content/public/browser/provision_fetcher_impl.cc
-+++ b/content/public/browser/provision_fetcher_impl.cc
-@@ -47,6 +47,17 @@ void ProvisionFetcherImpl::Retrieve(const GURL& default_url,
-                      weak_factory_.GetWeakPtr(), std::move(callback)));
- }
- 
-+#if BUILDFLAG(ENABLE_WISEPLAY)
-+void ProvisionFetcherImpl::RetrieveWiseplayCertificate(
-+    const GURL& default_url, const std::string& request_data,
-+    RetrieveCallback callback) {
-+  provision_fetcher_->RetrieveWiseplayCertificate(
-+      default_url, request_data,
-+      base::BindOnce(&ProvisionFetcherImpl::OnResponse, weak_factory_.GetWeakPtr(),
-+                     std::move(callback)));
-+}
-+#endif
-+
- void ProvisionFetcherImpl::OnResponse(RetrieveCallback callback,
-                                       bool success,
-                                       const std::string& response) {
-diff --git a/content/public/browser/provision_fetcher_impl.h b/content/public/browser/provision_fetcher_impl.h
-index 94121e82a4..94e53226c8 100644
---- a/content/public/browser/provision_fetcher_impl.h
-+++ b/content/public/browser/provision_fetcher_impl.h
-@@ -40,6 +40,12 @@ class CONTENT_EXPORT ProvisionFetcherImpl final
-                 const std::string& request_data,
-                 RetrieveCallback callback) final;
- 
-+#if BUILDFLAG(ENABLE_WISEPLAY)
-+  void RetrieveWiseplayCertificate(const GURL& default_url,
-+                                   const std::string& request_data,
-+                                   RetrieveCallback callback) final;
-+#endif
-+
-  private:
-   ProvisionFetcherImpl(
-       RenderFrameHost& render_frame_host,
 diff --git a/content/public/browser/video_picture_in_picture_window_controller.h b/content/public/browser/video_picture_in_picture_window_controller.h
 index c1568a83da..ca13924fb9 100644
 --- a/content/public/browser/video_picture_in_picture_window_controller.h
@@ -127513,7 +127476,7 @@ index 0000000000..9737b08d34
 +
 +}  // namespace extensions
 diff --git a/extensions/common/api/_api_features.json b/extensions/common/api/_api_features.json
-index 84034e36de..7d6383617c 100644
+index 05c5eab980..5f0d8a0caf 100644
 --- a/extensions/common/api/_api_features.json
 +++ b/extensions/common/api/_api_features.json
 @@ -20,7 +20,7 @@
@@ -127608,12 +127571,12 @@ index 84034e36de..7d6383617c 100644
      "dependencies": ["manifest:mime_types_handler"],
      "contexts": ["privileged_extension"],
      // "desktop_android" is not supported.
--    "platforms": ["chromeos", "linux", "mac", "win"]
-+    "platforms": ["chromeos", "linux", "mac", "win", "ohos"]
-   },
-   "mojoPrivate": {
-     "contexts": ["privileged_extension"],
-@@ -799,7 +799,7 @@
+-    "platforms": ["chromeos", "linux", "mac", "win"],
++    "platforms": ["chromeos", "linux", "mac", "win", "ohos"],
+     // The public `mimeHandler` API made `mime_types_handler` available to
+     // any extension, so this API needs its own allowlist. It holds the
+     // hashed IDs of the extensions in `kMIMETypeHandlersAllowlist`.
+@@ -826,7 +826,7 @@
      "dependencies": ["manifest:sockets"],
      "contexts": ["privileged_extension"],
      // "desktop_android" is not supported.
@@ -127622,7 +127585,7 @@ index 84034e36de..7d6383617c 100644
    },{
      "channel": "stable",
      "contexts": ["webui_untrusted"],
-@@ -807,13 +807,13 @@
+@@ -834,13 +834,13 @@
        "chrome-untrusted://terminal/*"
      ],
      // "desktop_android" is not supported.
@@ -127638,7 +127601,7 @@ index 84034e36de..7d6383617c 100644
    },{
      "channel": "stable",
      "contexts": ["webui_untrusted"],
-@@ -821,13 +821,13 @@
+@@ -848,13 +848,13 @@
        "chrome-untrusted://terminal/*"
      ],
      // "desktop_android" is not supported.
@@ -127654,7 +127617,7 @@ index 84034e36de..7d6383617c 100644
    },{
      "channel": "stable",
      "contexts": ["webui_untrusted"],
-@@ -835,7 +835,7 @@
+@@ -862,7 +862,7 @@
        "chrome-untrusted://terminal/*"
      ],
      // "desktop_android" is not supported.
@@ -151930,10 +151893,10 @@ index f7d034891d..42f5f484fd 100644
    handles[1] = PlatformHandle(std::move(region_handle.readonly_fd));
  #else
 diff --git a/mojo/core/embedder/configuration.h b/mojo/core/embedder/configuration.h
-index 038b408d34..3d99c2d964 100644
+index 0056739ff2..929a5b004d 100644
 --- a/mojo/core/embedder/configuration.h
 +++ b/mojo/core/embedder/configuration.h
-@@ -33,12 +33,13 @@ struct Configuration {
+@@ -30,12 +30,13 @@ struct Configuration {
    // objects.
    bool force_direct_shared_memory_allocation = false;
  
@@ -151947,7 +151910,7 @@ index 038b408d34..3d99c2d964 100644
 +  // OHOS uses its ashmem platform implementation for the same fast path.
    bool direct_unsafe_shared_memory_allocation = false;
  #endif
- 
+ };
 diff --git a/mojo/core/ipcz_driver/base_shared_memory_service.cc b/mojo/core/ipcz_driver/base_shared_memory_service.cc
 index 98cb0e4033..8810a4c3b5 100644
 --- a/mojo/core/ipcz_driver/base_shared_memory_service.cc
@@ -161661,7 +161624,7 @@ index 9c45eb5b32..bf73a29919 100644
    void OnDisconnect();
    void HandleClosed(UsbDeviceHandle* handle);
 diff --git a/services/device/usb/usb_device_handle_usbfs.cc b/services/device/usb/usb_device_handle_usbfs.cc
-index 01fff361f0..855a67999e 100644
+index b22d8887b1..47bc35b4b8 100644
 --- a/services/device/usb/usb_device_handle_usbfs.cc
 +++ b/services/device/usb/usb_device_handle_usbfs.cc
 @@ -247,6 +247,19 @@ void UsbDeviceHandleUsbfs::BlockingTaskRunnerHelper::Initialize(
@@ -161683,8 +161646,8 @@ index 01fff361f0..855a67999e 100644
 +#endif
  }
  
- void UsbDeviceHandleUsbfs::BlockingTaskRunnerHelper::ReleaseFileDescriptor() {
-@@ -628,6 +641,72 @@ void UsbDeviceHandleUsbfs::SetConfiguration(int configuration_value,
+ #if BUILDFLAG(IS_ANDROID)
+@@ -644,6 +657,72 @@ void UsbDeviceHandleUsbfs::SetConfiguration(int configuration_value,
                             this, configuration_value, std::move(callback)));
  }
  
@@ -161757,7 +161720,7 @@ index 01fff361f0..855a67999e 100644
  void UsbDeviceHandleUsbfs::ClaimInterface(int interface_number,
                                            ResultCallback callback) {
    DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
-@@ -1009,6 +1088,11 @@ void UsbDeviceHandleUsbfs::ReleaseInterfaceComplete(int interface_number,
+@@ -1056,6 +1135,11 @@ void UsbDeviceHandleUsbfs::ReleaseInterfaceComplete(int interface_number,
      RefreshEndpointInfo();
    }
  
@@ -161770,7 +161733,7 @@ index 01fff361f0..855a67999e 100644
    if (client_id_.has_value()) {
      chromeos::PermissionBrokerClient::Get()->ReattachInterface(
 diff --git a/services/device/usb/usb_device_handle_usbfs.h b/services/device/usb/usb_device_handle_usbfs.h
-index 9d4febb303..37bd6bf01f 100644
+index 402699d143..c5f9462778 100644
 --- a/services/device/usb/usb_device_handle_usbfs.h
 +++ b/services/device/usb/usb_device_handle_usbfs.h
 @@ -63,6 +63,10 @@ class UsbDeviceHandleUsbfs : public UsbDeviceHandle {
@@ -161784,7 +161747,7 @@ index 9d4febb303..37bd6bf01f 100644
    void ClaimInterface(int interface_number, ResultCallback callback) override;
    void ReleaseInterface(int interface_number, ResultCallback callback) override;
    void SetInterfaceAlternateSetting(int interface_number,
-@@ -207,6 +211,10 @@ class UsbDeviceHandleUsbfs::BlockingTaskRunnerHelper {
+@@ -219,6 +223,11 @@ class UsbDeviceHandleUsbfs::BlockingTaskRunnerHelper {
                            base::WeakPtr<UsbDeviceHandleUsbfs> device_handle,
                            scoped_refptr<base::SequencedTaskRunner> task_runner);
  
@@ -161792,10 +161755,11 @@ index 9d4febb303..37bd6bf01f 100644
 +  bool DetachHidInterface(int interface_number);
 +  bool ReattachHidInterface(int interface_number);
 +#endif
-   void ReleaseFileDescriptor();
- 
-   bool SetConfiguration(int configuration_value);
-@@ -235,6 +243,9 @@ class UsbDeviceHandleUsbfs::BlockingTaskRunnerHelper {
++
+ #if BUILDFLAG(IS_ANDROID)
+   // Stops watching and releases ownership of |fd_| without closing it.
+   // Used only on Android where the file descriptor is owned and closed
+@@ -256,6 +265,9 @@ class UsbDeviceHandleUsbfs::BlockingTaskRunnerHelper {
    std::string GetKernelDriver(int interface_number) const;
  #endif  // BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_LINUX)
  
@@ -163417,3 +163381,42 @@ index 25a00c2dbf..67b99ae9ce 100644
  </enum>
  
  <enum name="VideoCaptureError">
+diff --git a/content/browser/media/provision_fetcher_impl.cc b/content/browser/media/provision_fetcher_impl.cc
+index 8d64a43fb446e95609af8699066d51d27de11d11..90d941e648686c6098ec7583f82b15d315ea4488 100644
+--- a/content/browser/media/provision_fetcher_impl.cc
++++ b/content/browser/media/provision_fetcher_impl.cc
+@@ -48,6 +48,18 @@ void ProvisionFetcherImpl::Retrieve(const GURL& default_url,
+                      weak_factory_.GetWeakPtr(), std::move(callback)));
+ }
+ 
++#if BUILDFLAG(ENABLE_WISEPLAY)
++void ProvisionFetcherImpl::RetrieveWiseplayCertificate(
++    const GURL& default_url,
++    const std::string& request_data,
++    RetrieveCallback callback) {
++  provision_fetcher_->RetrieveWiseplayCertificate(
++      default_url, request_data,
++      base::BindOnce(&ProvisionFetcherImpl::OnResponse,
++                     weak_factory_.GetWeakPtr(), std::move(callback)));
++}
++#endif
++
+ void ProvisionFetcherImpl::OnResponse(RetrieveCallback callback,
+                                       bool success,
+                                       const std::string& response) {
+diff --git a/content/browser/media/provision_fetcher_impl.h b/content/browser/media/provision_fetcher_impl.h
+index 38db05d83a92f51561dd9e2f7579ad20d51489bb..d1f454112ec77650490fba5c9671ce0f5207e44d 100644
+--- a/content/browser/media/provision_fetcher_impl.h
++++ b/content/browser/media/provision_fetcher_impl.h
+@@ -46,6 +46,11 @@ class CONTENT_EXPORT ProvisionFetcherImpl final
+   void Retrieve(const GURL& default_url,
+                 const std::string& request_data,
+                 RetrieveCallback callback) final;
++#if BUILDFLAG(ENABLE_WISEPLAY)
++  void RetrieveWiseplayCertificate(const GURL& default_url,
++                                   const std::string& request_data,
++                                   RetrieveCallback callback) final;
++#endif
+ 
+  private:
+   ~ProvisionFetcherImpl() override;

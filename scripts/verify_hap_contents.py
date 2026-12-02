@@ -22,6 +22,15 @@ def digest(stream):
     return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def verify_version(native, expected):
+    header = native / "gen/base/version_info/version_info_values.h"
+    match = re.search(r'^#define PRODUCT_VERSION "(\d+\.\d+\.\d+\.\d+)"$',
+                      header.read_text(), re.MULTILINE)
+    if not match or match.group(1) != expected:
+        raise SystemExit(f"Native output {header} does not match Chromium {expected}")
+    return match.group(1)
+
+
 def verify_webui_resources(native):
     """Check page resources reached the final pack, beyond matching file hashes."""
     sys.path.insert(0, str((ROOT / "src/tools/grit").resolve()))
@@ -93,6 +102,8 @@ def main():
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.label):
         parser.error("Use a simple candidate label")
     native = args.native_out.resolve()
+    lock = json.loads((ROOT / "versions.json").read_text())["chromium"]
+    version = verify_version(native, lock["version"])
     webui_resources = verify_webui_resources(native)
     files = {}
     for name in ("libadapter.so", "libchrome_main_web.so"):
@@ -190,7 +201,7 @@ def main():
                 package_hash = digest(package)
             report = {
                 "verifiedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                "label": args.label, "hap": str(destination),
+                "label": args.label, "hap": str(destination), "chromiumVersion": version,
                 "sizeBytes": destination.stat().st_size, "sha256": package_hash,
                 "nativeBuildIds": build_ids, "moduleMetadata": metadata,
                 "files": checked, "webuiResources": webui_resources,
@@ -220,7 +231,7 @@ def main():
         if signed_payload != unsigned_payload:
             raise SystemExit("Signed and unsigned HAP payloads differ")
 
-    destination = ROOT / "artifacts/chromium-158.0.8116.0-ohos-api26-arm64-release-signed.hap"
+    destination = ROOT / "artifacts" / f"chromium-{version}-ohos-api26-arm64-release-signed.hap"
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(args.hap, destination)
     unsigned_destination = destination.with_name(destination.name.replace(
@@ -233,7 +244,7 @@ def main():
     with destination.open("rb") as package:
         package_hash = digest(package)
     report = {"verifiedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-              "hap": str(destination), "sizeBytes": destination.stat().st_size,
+              "hap": str(destination), "chromiumVersion": version, "sizeBytes": destination.stat().st_size,
               "sha256": package_hash, "nativeBuildIds": build_ids,
               "moduleMetadata": metadata,
               "files": checked, "webuiResources": webui_resources,
@@ -245,11 +256,10 @@ def main():
     previous = ROOT / "artifacts/manifest-before-original132.json"
     if manifest_path.exists() and not previous.exists():
         shutil.copy2(manifest_path, previous)
-    lock = json.loads((ROOT / "versions.json").read_text())["chromium"]
     with unsigned_destination.open("rb") as package:
         unsigned_hash = digest(package)
     manifest = {
-        "created": report["verifiedAt"], "chromiumVersion": "158.0.8116.0",
+        "created": report["verifiedAt"], "chromiumVersion": version,
         "chromiumRevision": lock["revision"], "api": 26,
         "architecture": "arm64-v8a", "buildMode": "release", "signed": True,
         "runtimeTested": False, "runtimeValidation": "pending",

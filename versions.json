@@ -1,7 +1,7 @@
 {
   "chromium": {
-    "version": "158.0.8116.0",
-    "revision": "566635fe3ce2912169a6ca76a00a7ee1d8e400e9",
+    "version": "158.0.8127.107",
+    "revision": "03768130ff041b65ae5b9ec12e4f1902756ffb44",
     "url": "https://chromium.googlesource.com/chromium/src.git",
     "mirror": "https://github.com/chromium/chromium.git"
   },

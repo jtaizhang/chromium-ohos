@@ -12,12 +12,12 @@ index a9ab1614b6..33a6ed12c3 100644
  #else
  #define _LIBCPP_HAS_MUSL_LIBC 0
 diff --git a/third_party/blink/common/BUILD.gn b/third_party/blink/common/BUILD.gn
-index cea2f37dd0..9c075589ee 100644
+index 14ec735277..2ce75f8e55 100644
 --- a/third_party/blink/common/BUILD.gn
 +++ b/third_party/blink/common/BUILD.gn
-@@ -335,7 +335,7 @@ source_set("common") {
-     deps += [ "//media" ]
-   }
+@@ -331,7 +331,7 @@ source_set("common") {
+     "//ui/latency/mojom:shared_mojom_traits",
+   ]
  
 -  if (is_android) {
 +  if (is_android || is_ohos) {
