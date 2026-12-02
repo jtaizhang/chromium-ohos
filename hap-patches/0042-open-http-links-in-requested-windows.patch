@@ -1,0 +1,107 @@
+diff --git a/web_engine/src/main/ets/ability/WebAbility.ets b/web_engine/src/main/ets/ability/WebAbility.ets
+index 071abee..be3e372 100644
+--- a/web_engine/src/main/ets/ability/WebAbility.ets
++++ b/web_engine/src/main/ets/ability/WebAbility.ets
+@@ -19,6 +19,7 @@ import { common, ConfigurationConstant } from '@kit.AbilityKit';
+ import { DeviceInfoAdapter } from '../adapter/DeviceInfoAdapter';
+ import { DisplayAdapter } from  '../adapter/DisplayAdapter';
+ import { PermissionManagerAdapter } from '../adapter/PermissionManagerAdapter';
++import LaunchHelper from '../utils/LaunchHelper';
+ import { WebBaseAbility } from './WebBaseAbility';
+ import lazy { GlobalThisHelper } from '../utils/GlobalThisHelper';
+ import { promptAction } from '@kit.ArkUI';
+@@ -442,7 +443,9 @@ export class WebAbility extends WebBaseAbility {
+         ', moduleName: ' + JSON.stringify(want.moduleName) +
+         ', LaunchParam: ' + JSON.stringify(launchParam));
+     }
+-    if (uriNotNull) {
++    if (LaunchHelper.getWebWindowRequest(want) === true) {
++      this.nativeContext.ExecuteCommand(CommandType.kOpenWebUrlInNewWindow, { url: want.uri });
++    } else if (uriNotNull) {
+       let uri = want['uri'] as string;
+       this.openNewWindow(uri.replace("file://docs/", "file:///"), false);
+     } else if (params !== undefined && params["appId"] !== undefined) {
+diff --git a/web_engine/src/main/ets/ability/WebBaseAbility.ets b/web_engine/src/main/ets/ability/WebBaseAbility.ets
+index c01a410..0f7fd9e 100644
+--- a/web_engine/src/main/ets/ability/WebBaseAbility.ets
++++ b/web_engine/src/main/ets/ability/WebBaseAbility.ets
+@@ -39,6 +39,7 @@ import CheckEmptyUtils from '../utils/CheckEmptyUtils';
+ import { WebProxy } from '../interface/WebProxy';
+ import { common } from '@kit.AbilityKit';
+ import { BusinessError, deviceInfo, settings } from '@kit.BasicServicesKit';
++import LaunchHelper from '../utils/LaunchHelper';
+ import { WebAbilityStage } from '../application/WebAbilityStage';
+ import { CmdArgsHelper } from '../utils/CmdArgsHelper';
+ import { CommonDependencyProvider } from '../common/CommonDependencyProvider';
+@@ -115,7 +116,7 @@ export class WebBaseAbility extends UIAbility implements WebProxy {
+ 
+     if (CheckEmptyUtils.isEmpty(this.xcomponentId)) {
+       LogUtil.info(TAG, 'onCreate, Allocate xcomponent id');
+-      if (want.parameters?.openInNewWindow) {
++      if (want.parameters?.openInNewWindow && LaunchHelper.getWebWindowRequest(want) === undefined) {
+         this.xcomponentId = WebAbilityStage.X_COMPONENT_ID;
+         return;
+       }
+diff --git a/web_engine/src/main/ets/application/WebAbilityStage.ets b/web_engine/src/main/ets/application/WebAbilityStage.ets
+index 526062a..0796edf 100644
+--- a/web_engine/src/main/ets/application/WebAbilityStage.ets
++++ b/web_engine/src/main/ets/application/WebAbilityStage.ets
+@@ -2,6 +2,7 @@
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
+ 
++import LaunchHelper from '../utils/LaunchHelper';
+ import AbilityStage from '@ohos.app.ability.AbilityStage';
+ import Inject from '../common/InjectModule';
+ import JsBindingUtils from '../utils/JsBindingUtils';
+@@ -38,7 +39,9 @@ export class WebAbilityStage extends AbilityStage {
+       return instanceKey.toString();
+     }
+ 
+-    if (want.parameters?.openInNewWindow) {
++    // Let an existing Ability forward HTTP(S) once. The native window creation
++    // callback will start its own Ability with the actual widget's instanceKey.
++    if (want.parameters?.openInNewWindow && LaunchHelper.getWebWindowRequest(want) === undefined) {
+       this.nativeContext?.ExecuteCommand(
+         CommandType.kNewWindow, { url: want.uri });
+       let result = this.nativeContext?.ExecuteCommand(
+diff --git a/web_engine/src/main/ets/common/Constants.ets b/web_engine/src/main/ets/common/Constants.ets
+index 2e46481..ba59612 100644
+--- a/web_engine/src/main/ets/common/Constants.ets
++++ b/web_engine/src/main/ets/common/Constants.ets
+@@ -40,6 +40,7 @@ export enum CommandType {
+   kGetLastActiveWidget,
+   kOpenURL,
+   kAppExit,
++  kOpenWebUrlInNewWindow,
+ };
+ 
+ // From the setWindowDecorHeight interface description in @ohos.window.ts
+diff --git a/web_engine/src/main/ets/utils/LaunchHelper.ets b/web_engine/src/main/ets/utils/LaunchHelper.ets
+index d4aa3e4..d58d40a 100644
+--- a/web_engine/src/main/ets/utils/LaunchHelper.ets
++++ b/web_engine/src/main/ets/utils/LaunchHelper.ets
+@@ -35,6 +35,23 @@ import { BusinessError } from '@kit.BasicServicesKit';
+ const TAG: string = 'LaunchHelper';
+ 
+ export default class LaunchHelper {
++  static getWebWindowRequest(want: Want): boolean | undefined {
++    const params = want.parameters;
++    if (!params || params.instanceKey || params.appId !== undefined ||
++        params.webappWindow !== undefined || typeof want.uri !== 'string' ||
++        !/^https?:\/\//i.test(want.uri)) {
++      return undefined;
++    }
++    const flag = params.openInNewWindow;
++    if (flag === true || flag === 'true') {
++      return true;
++    }
++    if (flag === false || flag === 'false') {
++      return false;
++    }
++    return undefined;
++  }
++
+   static LaunchWithOptions(uiContext: Context | undefined,
+                            want: Want,
+                            options: StartOptions): boolean {

@@ -138,11 +138,13 @@ python3 scripts/apply_port.py
 补丁基线固定为 `566635fe3ce2912169a6ca76a00a7ee1d8e400e9`，依赖基线见 `dependency-patches/series.json`。
 检查不通过应停止，不要跳过失败的补丁继续编译。已完整应用时脚本会识别并跳过。
 **应用补丁后不要再次执行gclient sync覆盖依赖改动**；日常增量编译从第4步继续。
-配套应用的上游 v1.0.6（`664d14fc18816aa30ad481022ad2c6a6d09f0f19`）已包含截至 0040 的外壳改动。该版本还需应用本 fork 的 0041 补丁，以配合原生适配层的资料目录锁。在本仓库根目录执行以下命令一次。
+配套应用的上游 v1.0.6（`664d14fc18816aa30ad481022ad2c6a6d09f0f19`）已包含截至 0040 的外壳改动。从这个版本开始构建时，依次应用 0041 和 0042。0041 配合原生资料目录锁，0042 将显式 HTTP(S) 新窗请求交给 Chromium 创建窗口。两个补丁都要配合这一版内核。
 
 ```sh
 git -C ../chromium-2in1-hap apply --check "$PWD/hap-patches/0041-guard-profile-startup-and-preserve-pending-requests.patch"
 git -C ../chromium-2in1-hap apply "$PWD/hap-patches/0041-guard-profile-startup-and-preserve-pending-requests.patch"
+git -C ../chromium-2in1-hap apply --check "$PWD/hap-patches/0042-open-http-links-in-requested-windows.patch"
+git -C ../chromium-2in1-hap apply "$PWD/hap-patches/0042-open-http-links-in-requested-windows.patch"
 ```
 
 上一个进程仍在使用资料目录时，新窗口会保留启动请求，等它释放锁后再打开资料。首次从上游版本升级前应正常退出浏览器，因为旧版进程尚未使用这把锁。如果希望在关闭最后一个窗口后尽快切换进程，可在 Chromium 系统设置中关闭“关闭 Chromium 后继续运行后台应用”。

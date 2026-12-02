@@ -23492,3 +23492,56 @@ index d0e1386043..e6ff4cdab8 100644
    return true;
  #else
    // Linux Aura does not hide the cursor on touch by default.
+diff --git a/ui/views/controls/resize_area.cc b/ui/views/controls/resize_area.cc
+index c8f514d..972400a 100644
+--- a/ui/views/controls/resize_area.cc
++++ b/ui/views/controls/resize_area.cc
+@@ -70,7 +70,12 @@ void ResizeArea::OnMouseReleased(const ui::MouseEvent& event) {
+ }
+ 
+ void ResizeArea::OnMouseCaptureLost() {
+-  ReportResizeAmount(initial_position_, true);
++  if (is_resizing_) {
++    // Cancel the drag at its starting width. The stored origin is in screen
++    // coordinates, whereas ReportResizeAmount expects a local event position.
++    is_resizing_ = false;
++    delegate_->OnResize(0, true);
++  }
+ }
+ 
+ void ResizeArea::ReportResizeAmount(int resize_amount, bool last_update) {
+diff --git a/ui/views/controls/resize_area_unittest.cc b/ui/views/controls/resize_area_unittest.cc
+index cc74c02..9bb7b32 100644
+--- a/ui/views/controls/resize_area_unittest.cc
++++ b/ui/views/controls/resize_area_unittest.cc
+@@ -180,6 +180,30 @@ TEST_F(ResizeAreaTest, SuccessfulMouseDrag) {
+   EXPECT_TRUE(done_resizing());
+ }
+ 
++TEST_F(ResizeAreaTest, CaptureLossCancelsDragAwayFromScreenOrigin) {
++  widget()->SetBounds(gfx::Rect(120, 80, 200, 200));
++  event_generator()->MoveMouseToCenterOf(widget()->GetNativeView());
++  event_generator()->PressLeftButton();
++  event_generator()->MoveMouseBy(20, 0);
++  ASSERT_EQ(20, resize_amount());
++  ASSERT_FALSE(done_resizing());
++
++  widget()->GetContentsView()->OnMouseCaptureLost();
++  EXPECT_EQ(0, resize_amount());
++  EXPECT_TRUE(done_resizing());
++  event_generator()->ReleaseLeftButton();
++  EXPECT_EQ(0, resize_amount());
++}
++
++TEST_F(ResizeAreaTest, CaptureLossWithoutDragDoesNotResize) {
++  widget()->SetBounds(gfx::Rect(120, 80, 200, 200));
++  event_generator()->MoveMouseToCenterOf(widget()->GetNativeView());
++  event_generator()->PressLeftButton();
++  widget()->GetContentsView()->OnMouseCaptureLost();
++  event_generator()->ReleaseLeftButton();
++  EXPECT_FALSE(on_resize_called());
++}
++
+ // Verifies that no resize is performed when attempting to resize using the
+ // right mouse button.
+ TEST_F(ResizeAreaTest, FailedMouseDrag) {

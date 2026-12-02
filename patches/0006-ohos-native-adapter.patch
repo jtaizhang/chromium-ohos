@@ -2734,10 +2734,10 @@ index 0000000000..c31fa543c6
 +}  // namespace ohos::adapter
 diff --git a/ohos/adapter/browser/browser_adapter.h b/ohos/adapter/browser/browser_adapter.h
 new file mode 100644
-index 0000000000..18c5ad7c77
+index 0000000000..49bf400940
 --- /dev/null
 +++ b/ohos/adapter/browser/browser_adapter.h
-@@ -0,0 +1,130 @@
+@@ -0,0 +1,131 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -2790,7 +2790,8 @@ index 0000000000..18c5ad7c77
 +  kGetNextWidgetId,
 +  kGetLastActiveWidget,
 +  kOpenURL,
-+  kAppExit
++  kAppExit,
++  kOpenWebUrlInNewWindow
 +};
 +
 +enum class BrowserCloseResponse {

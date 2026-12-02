@@ -6936,6 +6936,32 @@ index 6d72fae068..69fd61d74e 100644
    private switchBiometricAuthBeforeFillingState_(e: Event) {
      const biometricAuthenticationForFillingToggle =
          e.target as PrefToggleButtonElement;
+diff --git a/chrome/browser/resources/print_preview/ui/app.ts b/chrome/browser/resources/print_preview/ui/app.ts
+index 29e6c99e1a..6aa28c280f 100644
+--- a/chrome/browser/resources/print_preview/ui/app.ts
++++ b/chrome/browser/resources/print_preview/ui/app.ts
+@@ -376,7 +376,7 @@ export class PrintPreviewAppElement extends PrintPreviewAppElementBase {
+               this.destination_, this.openPdfInPreview_,
+               this.showSystemDialogBeforePrint_));
+       const onError = this.destination_.type === PrinterType.PDF_PRINTER ?
+-          this.onFileSelectionCancel_.bind(this) :
++          this.onPdfPrintError_.bind(this) :
+           this.onPrintFailed_.bind(this);
+       whenPrintDone.then(this.close_.bind(this), onError);
+     }
+@@ -410,7 +410,11 @@ export class PrintPreviewAppElement extends PrintPreviewAppElementBase {
+     }
+   }
+ 
+-  private onFileSelectionCancel_() {
++  private onPdfPrintError_(reason: string|number) {
++    if (reason === 'PDFPrintFailed') {
++      this.onPrintFailed_(reason);
++      return;
++    }
+     this.$.state.transitTo(State.READY);
+   }
+ 
 diff --git a/chrome/browser/resources/settings/privacy_page/security/security_page.html b/chrome/browser/resources/settings/privacy_page/security/security_page.html
 index f1ab677601..08688232be 100644
 --- a/chrome/browser/resources/settings/privacy_page/security/security_page.html
@@ -9160,10 +9186,10 @@ index 0000000000..05f646043e
 +#endif  // CHROME_BROWSER_UI_BROWSER_LIST_OBSERVER_OHOS_H_
 diff --git a/chrome/browser/ui/ohos/execute_command_singleton.cc b/chrome/browser/ui/ohos/execute_command_singleton.cc
 new file mode 100644
-index 0000000000..200a12c203
+index 0000000000..9beb381c21
 --- /dev/null
 +++ b/chrome/browser/ui/ohos/execute_command_singleton.cc
-@@ -0,0 +1,179 @@
+@@ -0,0 +1,191 @@
 +// Copyright (c) 2024 Huawei Device Co., Ltd. All rights reserved.
 +// Use of this source code is governed by a BSD-style license that can be
 +// found in the LICENSE file.
@@ -9185,6 +9211,8 @@ index 0000000000..200a12c203
 +#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
 +#include "ui/base/base_window.h"
 +#include "chrome/browser/ui/browser_tabstrip.h"
++#include "chrome/browser/ui/navigator/browser_navigator.h"
++#include "chrome/browser/ui/navigator/browser_navigator_params.h"
 +#include "chrome/browser/ui/ohos/browser_exit_monitor_ohos.h"
 +#include "chrome/browser/ui/startup/startup_browser_creator.h"
 +#include "content/public/browser/browser_thread.h"
@@ -9285,6 +9313,16 @@ index 0000000000..200a12c203
 +      }
 +
 +      switch (param.type) {
++        case CommandType::kOpenWebUrlInNewWindow: {
++          const GURL url(param.url);
++          if (url.is_valid() && url.SchemeIsHTTPOrHTTPS()) {
++            NavigateParams navigation(browser, url, ui::PAGE_TRANSITION_LINK);
++            navigation.disposition = WindowOpenDisposition::NEW_WINDOW;
++            Navigate(&navigation);
++            result->ret_code = 0;
++          }
++          break;
++        }
 +        case CommandType::kNewWindow:
 +          result->ret_code = 0;
 +          executor->CreateNewWindow(param.url, param.is_webapp, browser);
@@ -14902,6 +14940,213 @@ index 9d87e0ceb1..45340ac04e 100644
    source->AddBoolean("biometricAuthenticationForFillingToggleVisible",
                       password_manager_util::
                           ShouldBiometricAuthenticationForFillingToggleBeVisible(
+diff --git a/chrome/browser/ui/webui/print_preview/granted_pdf_writer_ohos.h b/chrome/browser/ui/webui/print_preview/granted_pdf_writer_ohos.h
+new file mode 100644
+index 0000000000..ec62afcaa5
+--- /dev/null
++++ b/chrome/browser/ui/webui/print_preview/granted_pdf_writer_ohos.h
+@@ -0,0 +1,94 @@
++// Copyright 2026 The Chromium Authors
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++#ifndef CHROME_BROWSER_UI_WEBUI_PRINT_PREVIEW_GRANTED_PDF_WRITER_OHOS_H_
++#define CHROME_BROWSER_UI_WEBUI_PRINT_PREVIEW_GRANTED_PDF_WRITER_OHOS_H_
++
++#include <errno.h>
++#include <fcntl.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++#include <algorithm>
++#include <array>
++#include <cstdint>
++#include <span>
++
++namespace printing::ohos_pdf {
++
++inline bool WriteBytes(int fd, off_t offset, std::span<const uint8_t> bytes) {
++  while (!bytes.empty()) {
++    ssize_t count = pwrite(fd, bytes.data(),
++                           std::min<size_t>(bytes.size(), 1024 * 1024), offset);
++    if (count < 0 && errno == EINTR) {
++      continue;
++    }
++    if (count <= 0) {
++      return false;
++    }
++    offset += count;
++    bytes = bytes.subspan(static_cast<size_t>(count));
++  }
++  return true;
++}
++
++inline bool CopyBytes(int from, int to, off_t length) {
++  std::array<uint8_t, 32768> buffer;
++  for (off_t position = 0; position < length;) {
++    ssize_t count = pread(from, buffer.data(),
++                          std::min<off_t>(length - position, buffer.size()),
++                          position);
++    if (count < 0 && errno == EINTR) {
++      continue;
++    }
++    if (count <= 0 || !WriteBytes(to, position, std::span(buffer).first(
++                                      static_cast<size_t>(count)))) {
++      return false;
++    }
++    position += count;
++  }
++  return true;
++}
++
++// DocumentViewPicker grants the selected file, not necessarily its directory.
++// Do not create, unlink or truncate the destination before securing its data.
++inline bool WriteGrantedPdf(const char* path, std::span<const uint8_t> data,
++                            int (*create_private_backup)()) {
++  if (data.empty()) {
++    return false;
++  }
++  int fd = open(path, O_RDWR | O_CLOEXEC | O_NOFOLLOW);
++  if (fd < 0) {
++    fd = open(path, O_WRONLY | O_CLOEXEC | O_NOFOLLOW);
++  }
++  if (fd < 0) {
++    return false;
++  }
++  struct stat info;
++  bool ready = fstat(fd, &info) == 0 && S_ISREG(info.st_mode);
++  int backup = -1;
++  if (ready && info.st_size > 0) {
++    backup = create_private_backup();
++    ready = backup >= 0 && CopyBytes(fd, backup, info.st_size) &&
++            fsync(backup) == 0;
++  }
++  bool saved = false;
++  if (ready) {
++    saved = WriteBytes(fd, 0, data) && ftruncate(fd, data.size()) == 0 &&
++            fsync(fd) == 0;
++    if (!saved && (info.st_size == 0 || CopyBytes(backup, fd, info.st_size))) {
++      if (ftruncate(fd, info.st_size) == 0) {
++        fsync(fd);
++      }
++    }
++  }
++  if (backup >= 0) {
++    close(backup);
++  }
++  return close(fd) == 0 && saved;
++}
++
++}  // namespace printing::ohos_pdf
++
++#endif  // CHROME_BROWSER_UI_WEBUI_PRINT_PREVIEW_GRANTED_PDF_WRITER_OHOS_H_
+diff --git a/chrome/browser/ui/webui/print_preview/pdf_printer_handler.cc b/chrome/browser/ui/webui/print_preview/pdf_printer_handler.cc
+index 2db770cbfe..9f6af2147b 100644
+--- a/chrome/browser/ui/webui/print_preview/pdf_printer_handler.cc
++++ b/chrome/browser/ui/webui/print_preview/pdf_printer_handler.cc
+@@ -50,6 +50,12 @@
+ #include "ui/shell_dialogs/selected_file_info.h"
+ #include "url/gurl.h"
+ 
++#if BUILDFLAG(IS_OHOS)
++#include "base/no_destructor.h"
++#include "base/synchronization/lock.h"
++#include "chrome/browser/ui/webui/print_preview/granted_pdf_writer_ohos.h"
++#endif
++
+ #if BUILDFLAG(IS_MAC)
+ #include "chrome/common/printing/printer_capabilities_mac.h"
+ #endif
+@@ -181,11 +187,53 @@ base::DictValue GetPdfCapabilities(
+   return std::move(capabilities).TakeDict();
+ }
+ 
++#if BUILDFLAG(IS_OHOS)
++int CreatePrivatePdfBackup() {
++  base::FilePath directory;
++  base::FilePath path;
++  if (!base::GetTempDir(&directory)) {
++    return -1;
++  }
++  auto fd = base::CreateAndOpenFdForTemporaryFileInDir(directory, {}, &path);
++  if (!fd.is_valid() || !base::DeleteFile(path)) {
++    return -1;
++  }
++  return fd.release();
++}
++
++bool WritePdfToSelectedDocument(scoped_refptr<base::RefCountedMemory> data,
++                                const base::FilePath& path) {
++  if (!data || !data->size()) {
++    return false;
++  }
++  // Two previews can target the same document while a save is in progress.
++  static base::NoDestructor<base::Lock> lock;
++  base::AutoLock guard(*lock);
++  if (download::WriteFileAtomicallyWithPermissions(path, *data)) {
++    return true;
++  }
++  return ohos_pdf::WriteGrantedPdf(path.value().c_str(), std::span(*data),
++                                   &CreatePrivatePdfBackup);
++}
++
++void FinishDocumentWrite(base::OnceClosure notify_saved,
++                         PrinterHandler::PrintCallback print_callback,
++                         bool saved) {
++  if (saved) {
++    std::move(notify_saved).Run();
++  }
++  if (print_callback) {
++    std::move(print_callback).Run(saved ? base::Value()
++                                       : base::Value("PDFPrintFailed"));
++  }
++}
++#else
+ // Callback that stores a PDF file on disk.
+ void PrintToPdfCallback(scoped_refptr<base::RefCountedMemory> data,
+                         const base::FilePath& path) {
+   download::WriteFileAtomicallyWithPermissions(path, *data);
+ }
++#endif
+ 
+ // Callback that runs after `PrintToPdfCallback()` returns.
+ void OnPdfPrintedCallback(const AccountId& account_id,
+@@ -291,6 +339,10 @@ void PdfPrinterHandler::StartPrint(
+   print_data_ = print_data;
+   if (!print_to_pdf_path_.empty()) {
+     // User has already selected a path, no need to show the dialog again.
++#if BUILDFLAG(IS_OHOS)
++    CHECK(!print_callback_, base::NotFatalUntil::M162);
++    print_callback_ = std::move(callback);
++#endif
+     PostPrintToPdfTask();
+     return;
+   }
+@@ -480,6 +532,16 @@ void PdfPrinterHandler::PostPrintToPdfTask() {
+   const base::TaskPriority task_priority =
+       SilentPrintingEnabled() ? base::TaskPriority::BEST_EFFORT
+                               : base::TaskPriority::USER_VISIBLE;
++#if BUILDFLAG(IS_OHOS)
++  auto notify_saved = base::BindOnce(&OnPdfPrintedCallback, GetAccountId(profile_),
++                                     print_to_pdf_path_, std::move(pdf_file_saved_closure_));
++  base::ThreadPool::PostTaskAndReplyWithResult(
++      FROM_HERE, {base::MayBlock(), task_priority},
++      base::BindOnce(&WritePdfToSelectedDocument, print_data_, print_to_pdf_path_),
++      base::BindOnce(&FinishDocumentWrite, std::move(notify_saved),
++                     std::move(print_callback_)));
++  print_to_pdf_path_.clear();
++#else
+   base::ThreadPool::PostTaskAndReply(
+       FROM_HERE, {base::MayBlock(), task_priority},
+       base::BindOnce(&PrintToPdfCallback, print_data_, print_to_pdf_path_),
+@@ -491,6 +553,7 @@ void PdfPrinterHandler::PostPrintToPdfTask() {
+   if (print_callback_) {
+     std::move(print_callback_).Run(base::Value());
+   }
++#endif
+ }
+ 
+ void PdfPrinterHandler::OnGotUniqueFileName(const base::FilePath& path) {
 diff --git a/chrome/browser/ui/webui/print_preview/print_preview_handler.cc b/chrome/browser/ui/webui/print_preview/print_preview_handler.cc
 index 2e6b0af9cd..fd608f29ec 100644
 --- a/chrome/browser/ui/webui/print_preview/print_preview_handler.cc
