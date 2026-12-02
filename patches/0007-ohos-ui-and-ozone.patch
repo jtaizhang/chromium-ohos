@@ -3871,10 +3871,10 @@ index aa6e9f2437..f194330fc0 100644
    output_name = "ui_base_ime_linux"
 diff --git a/ui/base/ime/ohos/BUILD.gn b/ui/base/ime/ohos/BUILD.gn
 new file mode 100644
-index 0000000000..e2dad8bdbf
+index 0000000000..5d39d4dd58
 --- /dev/null
 +++ b/ui/base/ime/ohos/BUILD.gn
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,31 @@
 +# Copyright 2023 The Chromium Authors
 +# Use of this source code is governed by a BSD-style license that can be
 +# found in the LICENSE file.
@@ -3892,6 +3892,8 @@ index 0000000000..e2dad8bdbf
 +  ]
 +
 +  defines = [ "IS_UI_BASE_IME_OHOS_IMPL" ]
++
++  deps = [ "//ui/accessibility:ax_base" ]
 +
 +  public_deps = [
 +    "//base",
