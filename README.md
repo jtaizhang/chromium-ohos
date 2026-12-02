@@ -48,6 +48,7 @@
 | HDR | 已接入 HEVC PQ/HLG 元数据、10bit EGL 与显示能力；本地样本验证过，网站 HDR 选流和面板绝对亮度/色准尚未完整验收 |
 | GPU 进程 | 2in1 保留独立进程路径；平板 API 14 起启用 Native GPU 子进程，旧系统保留进程内 GPU。API 26 平板的电脑/平板模式已验证绘制、视频、WebGPU 和 GPU 崩溃恢复；其他固件仍需验证 |
 | DrDc | 独立 GPU 合成线程，使用 NativeBuffer/fence 共享与同步 |
+| 省内存模式 | 在「设置 → 性能」开启后，OHOS 每 45 秒检查后台标签已解锁的合成帧，释放闲置满 45 秒的画面。关闭后恢复 Chromium 的 5 分钟周期。真机六页对照中，切回时保留了原文档和滚动位置。 |
 | WebGPU | Vulkan/Dawn；支持的驱动上，默认 RGBA 画布通过 NativeBuffer 共享给 GLES/DrDc |
 | WebGPU 图像与视频导入 | 8bit Canvas2D/WebGL/ImageBitmap 和 AVC/HEVC 视频通过 GPU 转换与共享，避免 CPU 像素回读和重新上传；仍可能有 GPU 拷贝 |
 | 填充密码前屏幕锁定认证 | 已恢复入口、中文文案与系统桥接；OHOS 每次受保护填充独立认证；最新修改通过主机模拟回归 |
