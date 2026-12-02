@@ -4,7 +4,7 @@
 
 本 fork 基于 [nimmi114514/chromium-ohos](https://github.com/nimmi114514/chromium-ohos)。仓库保存 Chromium 内核、依赖和配套应用的适配补丁，以及构建工具和验证记录。完整 Chromium 源码与第三方依赖按固定版本另行获取。
 
-当前本地交付与修复范围见 [2026-10-28交付记录](docs/delivery-2026-10-28.md)。
+2026 年 10 月的交付与实测范围见 [历史交付记录](docs/delivery-2026-10-28.md)。
 
 ## 两个仓库如何配合
 
@@ -198,7 +198,7 @@ python3 scripts/build_hap.py --stage hap --build-mode release
 生成位置：
 
 - HAP工程：`../chromium-2in1-hap/chromium/build/default/outputs/default/chromium-default-signed.hap`
-- 本仓库归档：`artifacts/chromium-158.0.8116.0-ohos-api26-arm64-release-signed.hap`
+- 通过内核与内容校验后，本版本的签名包归档到 `artifacts/chromium-158.0.8127.107-ohos-api26-arm64-release-signed.hap`。
 - 本次产物清单：`artifacts/manifest.json`（由每次构建重新生成，历史清单不是附带安装包）。
 
 在Windows终端使用DevEco SDK的hdc覆盖安装：
