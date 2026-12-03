@@ -4,7 +4,7 @@
 
 本 fork 基于 [nimmi114514/chromium-ohos](https://github.com/nimmi114514/chromium-ohos)。仓库保存 Chromium 内核、依赖和配套应用的适配补丁，以及构建工具和验证记录。完整 Chromium 源码与第三方依赖按固定版本另行获取。
 
-2026 年 12 月 3 日已从 `158.0.8127.107` 全量编译鸿蒙 ARM64 内核。主库 `libchrome_main_web.so` 的 Build ID 为 `13bb3836af61eecc1f7fad8fb03a320e09d48ff3`，适配库为 `0ff2034f80640d7f62f6c0a02a21d58353aa4310`。228 个运行目标全部生成，其中含 220 个语言包。2026 年 10 月的实测范围见 [历史交付记录](docs/delivery-2026-10-28.md)。
+合入 v1.0.7 之前，2026 年 12 月 3 日已从 `158.0.8127.107` 全量编译鸿蒙 ARM64 内核。主库 `libchrome_main_web.so` 的 Build ID 为 `13bb3836af61eecc1f7fad8fb03a320e09d48ff3`，适配库为 `0ff2034f80640d7f62f6c0a02a21d58353aa4310`。228 个运行目标全部生成，其中含 220 个语言包。2026 年 10 月的实测范围见 [历史交付记录](docs/delivery-2026-10-28.md)。
 
 ## 两个仓库如何配合
 
@@ -55,7 +55,7 @@
 | 系统截屏 | 已修正受保护媒体结束后窗口隐私状态未释放的路径；最新修改通过主机生命周期检查 |
 | DRM | 受保护内容端到端播放尚未完成，不作为当前已支持功能；相关工作暂停 |
 
-配套应用基于 `1.0.6`，本分支采用 2026 年 12 月 1 日发布的桌面稳定版内核 `158.0.8127.107`。BGRA/高位深画布呈现及不支持共享的驱动保留兼容拷贝路径，普通网页图块仍为 One-copy。 [Google 稳定版公告](https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html)
+配套应用基于 `1.0.7`，本分支采用 2026 年 12 月 1 日发布的桌面稳定版内核 `158.0.8127.107`。BGRA/高位深画布呈现及不支持共享的驱动保留兼容拷贝路径，普通网页图块仍为 One-copy。 [Google 稳定版公告](https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html)
 
 JIT保留132的系统权限与安全模式门控；满足条件时使用V8 JIT，OHOS启动路径跳过内嵌builtins页重映射优化。未引入JITFort依赖，也不承诺任意固件、签名或系统安全配置下均可启用JIT。
 
@@ -97,7 +97,7 @@ V8、Dawn、Skia等上游依赖通过Chromium固定版本的 **DEPS / gclient** 
 mkdir -p /mnt/d/chromium
 cd /mnt/d/chromium
 git clone https://github.com/jtaizhang/chromium-ohos.git chromium158-ohos
-git clone --branch v1.0.6 https://github.com/nimmi114514/chromium-desktop-ohos.git chromium-2in1-hap
+git clone --branch v1.0.7 https://github.com/nimmi114514/chromium-desktop-ohos.git chromium-2in1-hap
 cd chromium158-ohos
 mkdir -p logs reports artifacts toolchain-resources
 mkdir -p "$HOME/chromium-build/158.0.8127.107"
@@ -138,13 +138,13 @@ python3 scripts/apply_port.py
 补丁基线固定为 `03768130ff041b65ae5b9ec12e4f1902756ffb44`，依赖基线见 `dependency-patches/series.json`。
 检查不通过应停止，不要跳过失败的补丁继续编译。已完整应用时脚本会识别并跳过。
 **应用补丁后不要再次执行gclient sync覆盖依赖改动**；日常增量编译从第4步继续。
-配套应用的上游 v1.0.6（`664d14fc18816aa30ad481022ad2c6a6d09f0f19`）已包含截至 0040 的外壳改动。从这个版本开始构建时，依次应用 0041 和 0042。0041 配合原生资料目录锁，0042 将显式 HTTP(S) 新窗请求交给 Chromium 创建窗口。两个补丁都要配合这一版内核。
+配套应用的上游 v1.0.7（`086d4f68f973262564b788e08fe5ff9e3cb67260`）已包含截至 0041 的外壳改动。从这个版本开始构建时，依次应用 0042 和 0043。0042 配合原生资料目录锁，0043 将显式 HTTP(S) 新窗请求交给 Chromium 创建窗口。两个补丁都要配合这一版内核。
 
 ```sh
-git -C ../chromium-2in1-hap apply --check "$PWD/hap-patches/0041-guard-profile-startup-and-preserve-pending-requests.patch"
-git -C ../chromium-2in1-hap apply "$PWD/hap-patches/0041-guard-profile-startup-and-preserve-pending-requests.patch"
-git -C ../chromium-2in1-hap apply --check "$PWD/hap-patches/0042-open-http-links-in-requested-windows.patch"
-git -C ../chromium-2in1-hap apply "$PWD/hap-patches/0042-open-http-links-in-requested-windows.patch"
+git -C ../chromium-2in1-hap apply --check "$PWD/hap-patches/0042-guard-profile-startup-and-preserve-pending-requests.patch"
+git -C ../chromium-2in1-hap apply "$PWD/hap-patches/0042-guard-profile-startup-and-preserve-pending-requests.patch"
+git -C ../chromium-2in1-hap apply --check "$PWD/hap-patches/0043-open-http-links-in-requested-windows.patch"
+git -C ../chromium-2in1-hap apply "$PWD/hap-patches/0043-open-http-links-in-requested-windows.patch"
 ```
 
 上一个进程仍在使用资料目录时，新窗口会保留启动请求，等它释放锁后再打开资料。首次从上游版本升级前应正常退出浏览器，因为旧版进程尚未使用这把锁。如果希望在关闭最后一个窗口后尽快切换进程，可在 Chromium 系统设置中关闭“关闭 Chromium 后继续运行后台应用”。
@@ -199,7 +199,7 @@ python3 scripts/build_hap.py --stage hap --build-mode release
 
 - HAP工程：`../chromium-2in1-hap/chromium/build/default/outputs/default/chromium-default-signed.hap`
 - 通过内核与内容校验后，本版本的签名包归档到 `artifacts/chromium-158.0.8127.107-ohos-api26-arm64-release-signed.hap`。
-- 本次产物清单：`artifacts/manifest.json`（由每次构建重新生成，历史清单不是附带安装包）。
+- 上游 v1.0.7 的产物清单（内核 158.0.8116.0）：`artifacts/manifest.json`（由每次构建重新生成，历史清单不是附带安装包）。
 
 在Windows终端使用DevEco SDK的hdc覆盖安装：
 

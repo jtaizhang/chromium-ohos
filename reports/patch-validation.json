@@ -1,9 +1,9 @@
 {
-  "revision": "566635fe3ce2912169a6ca76a00a7ee1d8e400e9",
-  "modified_files": 1096,
-  "added_files": 868,
+  "revision": "03768130ff041b65ae5b9ec12e4f1902756ffb44",
+  "modified_files": 1121,
+  "added_files": 871,
   "deleted_files": 0,
-  "replay_matches_worktree": true,
+  "replay_restores_baseline": true,
   "patches": [
     {
       "name": "0001-ohos-arm64-build-support.patch",
@@ -27,33 +27,33 @@
     },
     {
       "name": "0005-ohos-base-platform.patch",
-      "files": 91,
-      "sha256": "cc0c1bd181533ead5c712671b0f8fac28f3b2e6be555028e341f6348f6b321cd"
+      "files": 92,
+      "sha256": "9e9f21eeaa3fbf924f1ef827e3f75adbec70413ad90b7da903b4ecb4abcedfb6"
     },
     {
       "name": "0006-ohos-native-adapter.patch",
-      "files": 411,
-      "sha256": "b4d653a54635e7d0ef59a7ec021a1bcca5bdb7bc933dcf5eca87e6857e533308"
+      "files": 413,
+      "sha256": "77e9ca898e632e3f51f829e5e7a21d299726015674912014d8ce3ad4020f9d1c"
     },
     {
       "name": "0007-ohos-ui-and-ozone.patch",
-      "files": 224,
-      "sha256": "5582cb84e43c403f14971723c2d5efc7bb28b4e3e03254bf456df64a87ad8567"
+      "files": 226,
+      "sha256": "e2542e0147fbe84a2e3fc36cac00319bc0a2ed4c587b528bfa51118723c3dc3f"
     },
     {
       "name": "0008-ohos-third-party-platforms.patch",
       "files": 68,
-      "sha256": "93164cc4f5b7fedd26aff924c6d34487ea830f0b4e095332dcf8a7678f00b35d"
+      "sha256": "d55665fa42e495f25673e5080088024b73f40f8d501279f16a7c1876dc6ae919"
     },
     {
       "name": "0009-ohos-chrome-platform.patch",
-      "files": 441,
-      "sha256": "fb141d0c602342db1b191f2cc9b8a4277bebe83a59061fb4c393734c4b23879a"
+      "files": 455,
+      "sha256": "84c89196f688004c9572fab9ad4302648ffca824b99f9e07ac9776671c11e24f"
     },
     {
       "name": "0010-ohos-shared-components.patch",
-      "files": 707,
-      "sha256": "c1205b538d63fefacacdbdaafccb89aef0496c3bba7e2b1a25458f3898d8eb8a"
+      "files": 716,
+      "sha256": "cadb12fd724aa50e31c45d838535d337f8afdeadaee4691f9a6526862c118fee"
     }
   ]
 }
