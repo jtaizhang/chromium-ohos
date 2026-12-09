@@ -6,6 +6,8 @@
 
 合入 v1.0.7 之前，2026 年 12 月 3 日已从 `158.0.8127.107` 全量编译鸿蒙 ARM64 内核。主库 `libchrome_main_web.so` 的 Build ID 为 `13bb3836af61eecc1f7fad8fb03a320e09d48ff3`，适配库为 `0ff2034f80640d7f62f6c0a02a21d58353aa4310`。228 个运行目标全部生成，其中含 220 个语言包。2026 年 10 月的实测范围见 [历史交付记录](docs/delivery-2026-10-28.md)。
 
+上游的[快速构建指南](https://github.com/nimmi114514/chromium-ohos/blob/0845c473ff70298afa9da0746c1d6cbe47a990e7/README.md)介绍通用的工具链和构建步骤。构建本 fork 时使用下文固定的稳定版源码和桌面壳补丁。
+
 ## 两个仓库如何配合
 
 | 仓库 | 职责 |
