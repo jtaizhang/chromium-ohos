@@ -6689,10 +6689,10 @@ index 0000000000..c463eb3cdc
 +}
 diff --git a/ohos/adapter/device_user_auth/device_user_auth.cc b/ohos/adapter/device_user_auth/device_user_auth.cc
 new file mode 100644
-index 0000000000..c71537f3fe
+index 0000000000..fdb738cbf8
 --- /dev/null
 +++ b/ohos/adapter/device_user_auth/device_user_auth.cc
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,129 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -6788,13 +6788,46 @@ index 0000000000..c71537f3fe
 +  return false;
 +}
 +
++void DeviceUserAuthAdapter::PasskeyNotice(std::string event) {
++  if (auto* notify = aki::JSBind::GetJSFunction("Passkey.Notice"))
++    notify->InvokeAsync<void>(event);
++}
++
++bool DeviceUserAuthAdapter::SupportsHybrid() {
++  return aki::JSBind::GetJSFunction("Passkey.Scan") != nullptr;
++}
++
++void DeviceUserAuthAdapter::Scan(int id,
++                                 std::function<void(std::string)> receive) {
++  if (auto* scan = aki::JSBind::GetJSFunction("Passkey.Scan")) {
++    scan->InvokeAsync<void>(id, receive);
++  } else {
++    receive("failed");
++  }
++}
++
++void DeviceUserAuthAdapter::StopScan(int id) {
++  if (auto* stop = aki::JSBind::GetJSFunction("Passkey.StopScan"))
++    stop->InvokeAsync<void>(id);
++}
++
++void DeviceUserAuthAdapter::VerifyPasskey(
++    std::string id, std::string operation, std::string alias, std::string data,
++    std::function<void(std::string)> reply) {
++  if (auto* verify = aki::JSBind::GetJSFunction("Passkey.Verify")) {
++    verify->InvokeAsync<void>(id, operation, alias, data, reply);
++  } else {
++    reply("");
++  }
++}
++
 +}  // namespace ohos::adapter::device_user_auth
 diff --git a/ohos/adapter/device_user_auth/device_user_auth.h b/ohos/adapter/device_user_auth/device_user_auth.h
 new file mode 100644
-index 0000000000..c74ce4d1f4
+index 0000000000..57797354a2
 --- /dev/null
 +++ b/ohos/adapter/device_user_auth/device_user_auth.h
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,79 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -6827,6 +6860,7 @@ index 0000000000..c74ce4d1f4
 +#ifndef OHOS_ADAPTER_DEVICE_USER_AUTH_DEVICE_USER_AUTH_ADAPTER_H_
 +#define OHOS_ADAPTER_DEVICE_USER_AUTH_DEVICE_USER_AUTH_ADAPTER_H_
 +
++#include <functional>
 +#include <string>
 +#include <napi/native_api.h>
 +#include "ohos/adapter/export.h"
@@ -6844,6 +6878,14 @@ index 0000000000..c74ce4d1f4
 +
 +  BiometricCheckResult CheckBiometricAvailable();
 +  bool CheckScreenLockAvailable();
++
++  static void PasskeyNotice(std::string event);
++  static bool SupportsHybrid();
++  static void Scan(int id, std::function<void(std::string)> receive);
++  static void StopScan(int id);
++  static void VerifyPasskey(std::string id, std::string operation,
++                            std::string alias, std::string data,
++                            std::function<void(std::string)> reply);
 +
 +  bool StartUserAuth(const std::string& prompt_string, bool enable_biom, int biom_type);
 +
@@ -23522,10 +23564,10 @@ index 0000000000..27fc8c1fd8
 +}
 diff --git a/ohos/adapter/screen/screen_adapter.cc b/ohos/adapter/screen/screen_adapter.cc
 new file mode 100644
-index 0000000000..1e70109cc4
+index 0000000000..feba945324
 --- /dev/null
 +++ b/ohos/adapter/screen/screen_adapter.cc
-@@ -0,0 +1,253 @@
+@@ -0,0 +1,256 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -23617,6 +23659,9 @@ index 0000000000..1e70109cc4
 +      display["scaledDensity"].As<float>() * font_size_zoom_;
 +  ohos_display.x_dpi = display["xDPI"].As<float>();
 +  ohos_display.y_dpi = display["yDPI"].As<float>();
++  auto hdr10 = complete_display["supportsHdr10"];
++  ohos_display.supports_hdr10 =
++      !hdr10.IsUndefined() && !hdr10.IsNull() && hdr10.As<bool>();
 +
 +  ohos_display.avail_area.left = avail_area["left"].As<int32_t>();
 +  ohos_display.avail_area.top = avail_area["top"].As<int32_t>();
@@ -23781,10 +23826,10 @@ index 0000000000..1e70109cc4
 +}  // namespace ohos
 diff --git a/ohos/adapter/screen/screen_adapter.h b/ohos/adapter/screen/screen_adapter.h
 new file mode 100644
-index 0000000000..2096c2645b
+index 0000000000..94db754430
 --- /dev/null
 +++ b/ohos/adapter/screen/screen_adapter.h
-@@ -0,0 +1,145 @@
+@@ -0,0 +1,146 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -23879,6 +23924,7 @@ index 0000000000..2096c2645b
 +  float scaled_density = 0.0;
 +  float x_dpi = 0.0;
 +  float y_dpi = 0.0;
++  bool supports_hdr10 = false;
 +};
 +
 +struct OhosDisplayBrightness {
@@ -27391,138 +27437,6 @@ index 0000000000..e007956d6d
 +}  // namespace ohos::adapter::web_entry
 +
 +#endif  // OHOS_ADAPTER_WEB_ENTRY_PERMISSION_CONSTANTS_H_
-diff --git a/ohos/adapter/web_entry/shell/content_shell_loader.cc b/ohos/adapter/web_entry/shell/content_shell_loader.cc
-new file mode 100644
-index 0000000000..a41f6cf55d
---- /dev/null
-+++ b/ohos/adapter/web_entry/shell/content_shell_loader.cc
-@@ -0,0 +1,74 @@
-+/*
-+ * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
-+ * Redistribution and use in source and binary forms, with or without modification,
-+ * are permitted provided that the following conditions are met:
-+ *
-+ * 1. Redistributions of source code must retain the above copyright notice, this list of
-+ *    conditions and the following disclaimer.
-+ *
-+ * 2. Redistributions in binary form must reproduce the above copyright notice, this list
-+ *    of conditions and the following disclaimer in the documentation and/or other materials
-+ *    provided with the distribution.
-+ *
-+ * 3. Neither the name of the copyright holder nor the names of its contributors may be used
-+ *    to endorse or promote products derived from this software without specific prior written
-+ *    permission.
-+ *
-+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-+ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
-+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
-+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
-+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
-+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
-+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
-+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
-+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
-+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
-+ * ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-+ */
-+
-+#include "ohos/adapter/web_entry/shell/content_shell_loader.h"
-+#include <string>
-+#include <vector>
-+
-+#include "ohos/adapter/common/logging.h"
-+
-+namespace ohos::adapter::web_entry {
-+
-+std::string ContentShellLoader::GetEntryPoint(int process_type) {
-+  std::string entry_point;
-+  switch (process_type) {
-+    case ProcessType::kMainProcess:
-+    case ProcessType::kRenderProcess:
-+    case ProcessType::kGpuProcess:
-+      entry_point = "ContentMain";
-+      break;
-+    default:
-+      LOGE("GetEntryPoint nothing to do, unknown process type: %{public}d",
-+           process_type);
-+      break;
-+  }
-+  return entry_point;
-+}
-+
-+const std::vector<std::string> ContentShellLoader::GetEntryArgs() {
-+  const std::vector<std::string> args = {
-+      "content_shell",
-+      "--use-gl=egl",
-+      "--enable-features=UseOzonePlatform",
-+      "--ozone-platform=ohos",
-+      "--enable-logging",
-+      "--v=2",
-+      "--ozone-dump-file=/data/storage/el2/base/cache/",
-+      "--log-file=/data/storage/el2/base/cache/test.log",
-+      "--in-process-gpu",
-+      "--no-zygote",
-+      "--content-shell-host-window-size=1139x654",
-+      "--remote-debugging-port=9222",  // for remote dubug and autotest
-+      "--remote-allow-origins=http://localhost:9222",  // for remote dubug and
-+                                                       // autotest
-+  };
-+  return args;
-+}
-+
-+}  // namespace ohos::adapter::web_entry
-diff --git a/ohos/adapter/web_entry/shell/content_shell_loader.h b/ohos/adapter/web_entry/shell/content_shell_loader.h
-new file mode 100644
-index 0000000000..dd1f606dbf
---- /dev/null
-+++ b/ohos/adapter/web_entry/shell/content_shell_loader.h
-@@ -0,0 +1,46 @@
-+/*
-+ * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
-+ * Redistribution and use in source and binary forms, with or without modification,
-+ * are permitted provided that the following conditions are met:
-+ *
-+ * 1. Redistributions of source code must retain the above copyright notice, this list of
-+ *    conditions and the following disclaimer.
-+ *
-+ * 2. Redistributions in binary form must reproduce the above copyright notice, this list
-+ *    of conditions and the following disclaimer in the documentation and/or other materials
-+ *    provided with the distribution.
-+ *
-+ * 3. Neither the name of the copyright holder nor the names of its contributors may be used
-+ *    to endorse or promote products derived from this software without specific prior written
-+ *    permission.
-+ *
-+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-+ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
-+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
-+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
-+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
-+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
-+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
-+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
-+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
-+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
-+ * ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-+ */
-+
-+#include <string>
-+#include <vector>
-+
-+#include "ohos/adapter/web_entry/web_loader.h"
-+
-+namespace ohos::adapter::web_entry {
-+
-+class ContentShellLoader : public BasicLoader {
-+ public:
-+  ContentShellLoader(const std::string& dir, const std::string& name)
-+      : BasicLoader(dir, name) {}
-+
-+  std::string GetEntryPoint(int process_type) override;
-+  const std::vector<std::string> GetEntryArgs() override;
-+};
-+
-+}  // namespace ohos::adapter::web_entry
 diff --git a/ohos/adapter/web_entry/profile_directory_guard.cc b/ohos/adapter/web_entry/profile_directory_guard.cc
 new file mode 100644
 index 0000000000..e89765bb1e
@@ -27763,6 +27677,138 @@ index 0000000000..62f3735660
 +}  // namespace ohos::adapter::web_entry
 +
 +#endif  // OHOS_ADAPTER_WEB_ENTRY_PROFILE_DIRECTORY_GUARD_H_
+diff --git a/ohos/adapter/web_entry/shell/content_shell_loader.cc b/ohos/adapter/web_entry/shell/content_shell_loader.cc
+new file mode 100644
+index 0000000000..a41f6cf55d
+--- /dev/null
++++ b/ohos/adapter/web_entry/shell/content_shell_loader.cc
+@@ -0,0 +1,74 @@
++/*
++ * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
++ * Redistribution and use in source and binary forms, with or without modification,
++ * are permitted provided that the following conditions are met:
++ *
++ * 1. Redistributions of source code must retain the above copyright notice, this list of
++ *    conditions and the following disclaimer.
++ *
++ * 2. Redistributions in binary form must reproduce the above copyright notice, this list
++ *    of conditions and the following disclaimer in the documentation and/or other materials
++ *    provided with the distribution.
++ *
++ * 3. Neither the name of the copyright holder nor the names of its contributors may be used
++ *    to endorse or promote products derived from this software without specific prior written
++ *    permission.
++ *
++ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
++ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
++ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
++ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
++ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
++ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
++ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
++ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
++ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
++ * ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "ohos/adapter/web_entry/shell/content_shell_loader.h"
++#include <string>
++#include <vector>
++
++#include "ohos/adapter/common/logging.h"
++
++namespace ohos::adapter::web_entry {
++
++std::string ContentShellLoader::GetEntryPoint(int process_type) {
++  std::string entry_point;
++  switch (process_type) {
++    case ProcessType::kMainProcess:
++    case ProcessType::kRenderProcess:
++    case ProcessType::kGpuProcess:
++      entry_point = "ContentMain";
++      break;
++    default:
++      LOGE("GetEntryPoint nothing to do, unknown process type: %{public}d",
++           process_type);
++      break;
++  }
++  return entry_point;
++}
++
++const std::vector<std::string> ContentShellLoader::GetEntryArgs() {
++  const std::vector<std::string> args = {
++      "content_shell",
++      "--use-gl=egl",
++      "--enable-features=UseOzonePlatform",
++      "--ozone-platform=ohos",
++      "--enable-logging",
++      "--v=2",
++      "--ozone-dump-file=/data/storage/el2/base/cache/",
++      "--log-file=/data/storage/el2/base/cache/test.log",
++      "--in-process-gpu",
++      "--no-zygote",
++      "--content-shell-host-window-size=1139x654",
++      "--remote-debugging-port=9222",  // for remote dubug and autotest
++      "--remote-allow-origins=http://localhost:9222",  // for remote dubug and
++                                                       // autotest
++  };
++  return args;
++}
++
++}  // namespace ohos::adapter::web_entry
+diff --git a/ohos/adapter/web_entry/shell/content_shell_loader.h b/ohos/adapter/web_entry/shell/content_shell_loader.h
+new file mode 100644
+index 0000000000..dd1f606dbf
+--- /dev/null
++++ b/ohos/adapter/web_entry/shell/content_shell_loader.h
+@@ -0,0 +1,46 @@
++/*
++ * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
++ * Redistribution and use in source and binary forms, with or without modification,
++ * are permitted provided that the following conditions are met:
++ *
++ * 1. Redistributions of source code must retain the above copyright notice, this list of
++ *    conditions and the following disclaimer.
++ *
++ * 2. Redistributions in binary form must reproduce the above copyright notice, this list
++ *    of conditions and the following disclaimer in the documentation and/or other materials
++ *    provided with the distribution.
++ *
++ * 3. Neither the name of the copyright holder nor the names of its contributors may be used
++ *    to endorse or promote products derived from this software without specific prior written
++ *    permission.
++ *
++ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
++ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
++ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
++ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
++ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
++ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
++ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
++ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
++ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
++ * ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include <string>
++#include <vector>
++
++#include "ohos/adapter/web_entry/web_loader.h"
++
++namespace ohos::adapter::web_entry {
++
++class ContentShellLoader : public BasicLoader {
++ public:
++  ContentShellLoader(const std::string& dir, const std::string& name)
++      : BasicLoader(dir, name) {}
++
++  std::string GetEntryPoint(int process_type) override;
++  const std::vector<std::string> GetEntryArgs() override;
++};
++
++}  // namespace ohos::adapter::web_entry
 diff --git a/ohos/adapter/web_entry/web_entry.cc b/ohos/adapter/web_entry/web_entry.cc
 new file mode 100644
 index 0000000000..95b189601f
@@ -28522,10 +28568,10 @@ index 0000000000..67a6b73e4b
 +}
 diff --git a/ohos/adapter/window/app_window_adapter.cc b/ohos/adapter/window/app_window_adapter.cc
 new file mode 100644
-index 0000000000..c722d6a7ea
+index 0000000000..6488690d56
 --- /dev/null
 +++ b/ohos/adapter/window/app_window_adapter.cc
-@@ -0,0 +1,327 @@
+@@ -0,0 +1,341 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -28671,6 +28717,20 @@ index 0000000000..c722d6a7ea
 +  auto jsFunc = ohos::adapter::GetJSFunction("AppWindow.SetTitle");
 +  if (jsFunc) {
 +    jsFunc->Invoke<void>(title, id);
++  }
++}
++
++void AppWindowAdapter::SetCaptionHeight(int32_t id, int32_t height_px) {
++  if (auto* func = ohos::adapter::GetJSFunction("AppWindow.SetCaptionHeight")) {
++    func->InvokeAsync<void>(id, height_px);
++  }
++}
++
++void AppWindowAdapter::SetStatusBarColor(int32_t id,
++                                         int32_t rgb,
++                                         bool light_icons) {
++  if (auto* func = ohos::adapter::GetJSFunction("AppWindow.SetStatusBarColor")) {
++    func->InvokeAsync<void>(id, rgb, light_icons);
 +  }
 +}
 +
@@ -28855,10 +28915,10 @@ index 0000000000..c722d6a7ea
 +}  // namespace ohos::adapter::window
 diff --git a/ohos/adapter/window/app_window_adapter.h b/ohos/adapter/window/app_window_adapter.h
 new file mode 100644
-index 0000000000..3a64b9e017
+index 0000000000..32e07fe8a3
 --- /dev/null
 +++ b/ohos/adapter/window/app_window_adapter.h
-@@ -0,0 +1,89 @@
+@@ -0,0 +1,91 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -28924,6 +28984,8 @@ index 0000000000..3a64b9e017
 +                       int32_t max_height,
 +                       int32_t id);
 +  void SetTitle(const std::string& title, int32_t id);
++  void SetCaptionHeight(int32_t id, int32_t height_px);
++  void SetStatusBarColor(int32_t id, int32_t rgb, bool light_icons);
 +  bool Relaunch();
 +  void StartWindowMoving(int32_t id);
 +  std::vector<std::string> GetWindowsByCoordinate(

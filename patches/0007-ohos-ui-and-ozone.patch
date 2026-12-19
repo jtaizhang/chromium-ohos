@@ -3856,6 +3856,23 @@ index 03d9c951f5..f88c9e7c5e 100644
  namespace ui {
  
  class VirtualKeyboardController;
+diff --git a/ui/base/ime/input_method_base.cc b/ui/base/ime/input_method_base.cc
+index 5c91cc1a03..76b16ac896 100644
+--- a/ui/base/ime/input_method_base.cc
++++ b/ui/base/ime/input_method_base.cc
+@@ -165,8 +165,10 @@ void InputMethodBase::SetFocusedTextInputClientInternal(
+   OnDidChangeFocusedClient(old, client);
+   NotifyTextInputStateChanged(text_input_client_);
+ 
+-  // Move new focused window if necessary.
+-  if (text_input_client_ && !keyboard_bounds_.IsEmpty())
++  // A background OHOS tab may still have an inset from when it owned the
++  // keyboard. Replay empty bounds as well when it regains focus.
++  if (text_input_client_ &&
++      (BUILDFLAG(IS_OHOS) || !keyboard_bounds_.IsEmpty()))
+     text_input_client_->EnsureCaretNotInRect(keyboard_bounds_);
+ }
+ 
 diff --git a/ui/base/ime/linux/BUILD.gn b/ui/base/ime/linux/BUILD.gn
 index aa6e9f2437..f194330fc0 100644
 --- a/ui/base/ime/linux/BUILD.gn
@@ -3909,10 +3926,10 @@ index 0000000000..5d39d4dd58
 \ No newline at end of file
 diff --git a/ui/base/ime/ohos/input_method_ohos.cc b/ui/base/ime/ohos/input_method_ohos.cc
 new file mode 100644
-index 0000000000..63c00cf96c
+index 0000000000..776eba3d86
 --- /dev/null
 +++ b/ui/base/ime/ohos/input_method_ohos.cc
-@@ -0,0 +1,1769 @@
+@@ -0,0 +1,1805 @@
 +// Copyright (c) 2024 Huawei Device Co., Ltd. All rights reserved.
 +// Use of this source code is governed by a BSD-style license that can be
 +// found in the LICENSE file.
@@ -3942,12 +3959,14 @@ index 0000000000..63c00cf96c
 +#include "ohos/adapter/xcomponent/xcomponent_manager.h"
 +#include "ui/accessibility/accessibility_features.h"
 +#include "ui/base/ime/ohos/input_method_ohos_manager.h"
++#include "ui/base/ime/ohos/segmented_pin.h"
 +#include "ui/display/display.h"
 +#include "ui/display/screen.h"
 +#include "ui/display/screen_ohos.h"
 +#include "ui/events/base_event_utils.h"
 +#include "ui/events/event.h"
 +#include "ui/events/keycodes/dom/dom_code.h"
++#include "ui/events/keycodes/keyboard_code_conversion.h"
 +#include "ui/events/keycodes/keyboard_codes_posix.h"
 +#include "ui/events/ozone/layout/keyboard_layout_engine.h"
 +#include "ui/events/ozone/layout/keyboard_layout_engine_manager.h"
@@ -4166,6 +4185,26 @@ index 0000000000..63c00cf96c
 +    return;
 +  }
 +
++  // A segmented PIN field advances on digit keydown, not on a PROCESSKEY
++  // followed by ImeCommitText. Keep paste and composing input as text.
++  if (inputText.size() == 1 && inputText.front() >= u'0' &&
++      inputText.front() <= u'9' && preview_text_.empty() &&
++      (client->GetTextInputFlags() & kOhosSegmentedPin)) {
++    const auto key = static_cast<KeyboardCode>(VKEY_0 + inputText.front() - u'0');
++    const DomCode code = UsLayoutKeyboardCodeToDomCode(key);
++    const DomKey digit = DomKey::FromCharacter(inputText.front());
++    KeyEvent down(EventType::kKeyPressed, key, code, EF_NONE, digit,
++                  EventTimeForNow());
++    auto weak_this = GetWeakPtr();
++    DispatchKeyEvent(&down);
++    if (weak_this && GetTextInputClient() == client) {
++      KeyEvent up(EventType::kKeyReleased, key, code, EF_NONE, digit,
++                  EventTimeForNow());
++      DispatchKeyEvent(&up);
++    }
++    return;
++  }
++
 +  if (GetTextInputType() == TEXT_INPUT_TYPE_NONE) {
 +    LOG(ERROR) << "[InputMethodOHOS] text input type is null";
 +    return;
@@ -4174,8 +4213,15 @@ index 0000000000..63c00cf96c
 +  ui::KeyEvent key_down_event{EventType::kKeyPressed, ui::VKEY_PROCESSKEY,
 +                              ui::DomCode::NONE,      ui::EF_IS_SYNTHESIZED,
 +                              ui::DomKey::PROCESS,    ui::EventTimeForNow()};
++  auto weak_this = GetWeakPtr();
 +  DispatchKeyEvent(&key_down_event);
++  if (!weak_this || GetTextInputClient() != client) {
++    return;
++  }
 +
++  // A commit can complete a PIN and synchronously close its dialog.
++  preview_text_.clear();
++  preview_cursor_ = 0;
 +  client->InsertText(
 +      inputText,
 +      ui::TextInputClient::InsertTextCursorBehavior::kMoveCursorAfterText);
@@ -4183,11 +4229,9 @@ index 0000000000..63c00cf96c
 +  ui::KeyEvent key_up_event{EventType::kKeyReleased, ui::VKEY_PROCESSKEY,
 +                            ui::DomCode::NONE,       ui::EF_IS_SYNTHESIZED,
 +                            ui::DomKey::PROCESS,     ui::EventTimeForNow()};
-+  DispatchKeyEvent(&key_up_event);
-+
-+  // The commit replaced the composition, keep the cache in sync.
-+  preview_text_.clear();
-+  preview_cursor_ = 0;
++  if (weak_this && GetTextInputClient() == client) {
++    DispatchKeyEvent(&key_up_event);
++  }
 +}
 +
 +namespace {
@@ -4389,6 +4433,15 @@ index 0000000000..63c00cf96c
 +}
 +
 +void InputMethodOHOS::SetVirtualKeyboardBoundsTask(int32_t keyboard_height) {
++  // A tab switch can detach the client before ArkUI reports the hide.
++  // Clear the window's occlusion even when there is no focused client.
++  if (keyboard_height <= 0) {
++    if (last_keyboard_height_ != 0) {
++      last_keyboard_height_ = 0;
++      InputMethodBase::SetVirtualKeyboardBounds(gfx::Rect());
++    }
++    return;
++  }
 +  if (!GetTextInputClient()) {
 +    LOG(ERROR) << "[InputMethodOHOS::SetVirtualKeyboardBoundsTask] "
 +                  "GetTextInputClient is nullptr";
@@ -6100,6 +6153,28 @@ index 0000000000..98484b13ac
 +};
 +}  // namespace ui
 +#endif  // UI_BASE_IME_INPUT_METHOD_OHOS_MANAGER_H_
+diff --git a/ui/base/ime/ohos/segmented_pin.h b/ui/base/ime/ohos/segmented_pin.h
+new file mode 100644
+index 0000000000..96cca8ed88
+--- /dev/null
++++ b/ui/base/ime/ohos/segmented_pin.h
+@@ -0,0 +1,16 @@
++// Copyright 2026 The Chromium Authors
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++#ifndef UI_BASE_IME_OHOS_SEGMENTED_PIN_H_
++#define UI_BASE_IME_OHOS_SEGMENTED_PIN_H_
++
++namespace ui {
++
++// Browser-only TextInputClient flag. Never accept this bit from Blink or
++// propagate it to the platform keyboard as a text input type.
++inline constexpr int kOhosSegmentedPin = 1 << 29;
++
++}  // namespace ui
++
++#endif  // UI_BASE_IME_OHOS_SEGMENTED_PIN_H_
 diff --git a/ui/base/ime/text_input_client.cc b/ui/base/ime/text_input_client.cc
 index 2990297696..9cfc7c39fb 100644
 --- a/ui/base/ime/text_input_client.cc
@@ -16736,10 +16811,10 @@ index 0000000000..e778b73565
 +#endif  // UI_OZONE_PLATFORM_OHOS_HOST_OHOS_POPUP_H_
 diff --git a/ui/ozone/platform/ohos/host/ohos_screen.cc b/ui/ozone/platform/ohos/host/ohos_screen.cc
 new file mode 100644
-index 0000000000..acde7aac24
+index 0000000000..95f8a400dc
 --- /dev/null
 +++ b/ui/ozone/platform/ohos/host/ohos_screen.cc
-@@ -0,0 +1,618 @@
+@@ -0,0 +1,629 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -16771,8 +16846,9 @@ index 0000000000..acde7aac24
 +
 +#include "ui/ozone/platform/ohos/host/ohos_screen.h"
 +
-+#include <string_view>
++#include <algorithm>
 +#include <cmath>
++#include <string_view>
 +#include <vector>
 +
 +#include "base/command_line.h"
@@ -16787,6 +16863,7 @@ index 0000000000..acde7aac24
 +#include "ui/aura/screen_ozone.h"
 +#include "ui/display/display_finder.h"
 +#include "ui/display/screen.h"
++#include "ui/display/types/display_constants.h"
 +#include "ui/display/util/display_util.h"
 +#include "ui/gfx/geometry/dip_util.h"
 +#include "ui/gfx/display_color_spaces.h"
@@ -16957,7 +17034,9 @@ index 0000000000..acde7aac24
 +
 +bool OhosScreen::ConvertDisplay(ohos::adapter::OhosDisplay& ohos_display,
 +                                display::Display& dst_display) {
-+  dst_display.set_id(ohos_display.id);
++  // Never inherit the previous panel's output spaces when enumerating
++  // multiple displays or replacing the folded panel.
++  dst_display = display::Display(ohos_display.id);
 +
 +  gfx::Rect configRect = GetDisplayBounds();
 +  if (configRect.size() == kOhosDisplaySize) {
@@ -17015,16 +17094,19 @@ index 0000000000..acde7aac24
 +    }
 +    OH_NativeDisplayManager_DestroyDisplay(hdr_info);
 +  }
-+  if (supports_pq && base::CommandLine::ForCurrentProcess()->HasSwitch(
-+                         "ohos-enable-hdr")) {
++  // Use both reports for this display before making a synchronous brightness
++  // query. An SDR display does not need a trip back to ArkTS.
++  if ((supports_pq || ohos_display.supports_hdr10) &&
++      base::CommandLine::ForCurrentProcess()->HasSwitch("ohos-enable-hdr")) {
 +    const auto brightness = ohos::adapter::ScreenAdapter::GetInstance()
 +                                .GetDisplayBrightness(ohos_display.id);
-+    VLOG(1) << "[OHOS HDR] sdr_nits=" << brightness.sdr_nits
-+              << " current_headroom=" << brightness.current_headroom
-+              << " max_headroom=" << brightness.max_headroom
-+              << " supports_p3=" << brightness.supports_p3;
++    VLOG(1) << "[OHOS HDR] display=" << ohos_display.id
++            << " sdr_nits=" << brightness.sdr_nits
++            << " current_headroom=" << brightness.current_headroom
++            << " max_headroom=" << brightness.max_headroom
++            << " supports_p3=" << brightness.supports_p3;
 +    if (std::isfinite(brightness.sdr_nits) && brightness.sdr_nits > 0 &&
-+        std::isfinite(brightness.max_headroom) && brightness.max_headroom > 1) {
++        std::isfinite(brightness.max_headroom) && brightness.max_headroom >= 1.f) {
 +      gfx::DisplayColorSpaces spaces;
 +      const auto pq = gfx::ColorSpace::CreateHDR10();
 +      if (brightness.supports_p3) {
@@ -17043,7 +17125,11 @@ index 0000000000..acde7aac24
 +            viz::SinglePlaneFormat::kRGBA_1010102);
 +      }
 +      spaces.SetSDRMaxLuminanceNits(brightness.sdr_nits);
-+      spaces.SetHDRMaxLuminanceRelative(brightness.max_headroom);
++      // An HDR-capable display can temporarily report no headroom at the
++      // current brightness. Keep the capability stable as on Android.
++      spaces.SetHDRMaxLuminanceRelative(
++          std::max(brightness.max_headroom,
++                   display::kMinHDRCapableMaxLuminanceRelative));
 +      dst_display.SetColorSpaces(spaces);
 +      dst_display.set_color_depth(30);
 +      dst_display.set_depth_per_component(10);
@@ -21250,10 +21336,10 @@ index 12a514b89c..0df03d3c9d 100644
        // Any type of path, whether on a local/native volume or a remote/virtual
 diff --git a/ui/shell_dialogs/select_file_dialog_ohos.cc b/ui/shell_dialogs/select_file_dialog_ohos.cc
 new file mode 100644
-index 0000000000..e9166b4be1
+index 0000000000..e01d2f9c3a
 --- /dev/null
 +++ b/ui/shell_dialogs/select_file_dialog_ohos.cc
-@@ -0,0 +1,174 @@
+@@ -0,0 +1,186 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -21286,10 +21372,13 @@ index 0000000000..e9166b4be1
 +#include "ui/shell_dialogs/select_file_dialog_ohos.h"
 +
 +#include <json/json.h>
++#include <utility>
 +#include <vector>
 +
 +#include "base/files/file_util.h"
++#include "base/functional/bind.h"
 +#include "base/logging.h"
++#include "base/memory/scoped_refptr.h"
 +#include "base/notreached.h"
 +#include "base/ohos/task_scheduler/task_runner_ohos.h"
 +#include "base/threading/thread_restrictions.h"
@@ -21351,17 +21440,26 @@ index 0000000000..e9166b4be1
 +    const base::FilePath::StringType& default_extension,
 +    gfx::NativeWindow owning_window,
 +    const GURL* caller) {
-+  bool multi_files = (type == Type::SELECT_OPEN_MULTI_FILE) ? true : false;
-+  auto callback = [this, multi_files](const std::string& path) {
-+    std::vector<ui::SelectedFileInfo> paths = ConvertJSONToStringArray(path);
-+    auto task = paths.size() ?
-+                  base::BindOnce(&SelectFileDialogOHOS::CompleteOpen, this, paths, multi_files) :
-+                  base::BindOnce(&SelectFileDialogOHOS::CancelOpen, this);
-+    base::TaskRunnerOHOS::GetUIThreadTaskRunner()->PostTask(FROM_HERE, std::move(task));
++  const bool multi_files = type == SELECT_OPEN_MULTI_FILE;
++  // The system picker can outlive the tab. Keep the dialog alive through the
++  // UI task, which checks whether the listener is still attached.
++  auto callback = [self = base::WrapRefCounted(this), multi_files](
++                      const std::string& path) {
++    auto paths = self->ConvertJSONToStringArray(path);
++    auto task = paths.empty()
++                    ? base::BindOnce(&SelectFileDialogOHOS::CancelOpen, self)
++                    : base::BindOnce(&SelectFileDialogOHOS::CompleteOpen, self,
++                                     std::move(paths), multi_files);
++    base::TaskRunnerOHOS::GetUIThreadTaskRunner()->PostTask(FROM_HERE,
++                                                          std::move(task));
 +  };
++
++  // SelectFile permits a null filter for an unrestricted picker.
++  const FileTypeInfo default_types;
++  const FileTypeInfo& types = file_types ? *file_types : default_types;
 +  std::vector<std::string> descriptions;
 +  for (const std::u16string& u16_description :
-+       file_types->extension_description_overrides) {
++       types.extension_description_overrides) {
 +    std::string description = base::UTF16ToUTF8(u16_description);
 +    descriptions.push_back(description);
 +  }
@@ -21370,15 +21468,15 @@ index 0000000000..e9166b4be1
 +    case SELECT_UPLOAD_FOLDER:
 +    case SELECT_EXISTING_FOLDER:
 +      FileSelectPicker::GetInstance().ShowFilePickerDirDialog(
-+          file_types->file_access_persist, callback);
++          types.file_access_persist, callback);
 +      break;
 +    case SELECT_OPEN_FILE:
 +    case SELECT_OPEN_MULTI_FILE: {
 +      SelectFileDialogParams select_params;
-+      select_params.multi_files = (type == SELECT_OPEN_MULTI_FILE);
-+      select_params.extensions = std::move(file_types->extensions);
++      select_params.multi_files = multi_files;
++      select_params.extensions = types.extensions;
 +      select_params.descriptions = std::move(descriptions);
-+      select_params.include_all_files = file_types->include_all_files;
++      select_params.include_all_files = types.include_all_files;
 +      FileSelectPicker::GetInstance().ShowFilePickerDialog(select_params, callback);
 +      break;
 +    }
@@ -21386,9 +21484,9 @@ index 0000000000..e9166b4be1
 +      SaveAsDialogParams save_as_params;
 +      save_as_params.file_name = default_path.BaseName().AsUTF8Unsafe();
 +      save_as_params.dir_name = default_path.DirName().AsUTF8Unsafe();
-+      save_as_params.extensions = std::move(file_types->extensions);
++      save_as_params.extensions = types.extensions;
 +      save_as_params.descriptions = std::move(descriptions);
-+      save_as_params.include_all_files = file_types->include_all_files;
++      save_as_params.include_all_files = types.include_all_files;
 +      FileSelectPicker::GetInstance().ShowSaveAsDialog(save_as_params, callback);
 +      break;
 +    }

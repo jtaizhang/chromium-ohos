@@ -3308,6 +3308,36 @@ index 83741c42d0..9a8ef26a39 100644
  // Returns whether the extension with `extension_id` is an unsupported
  // deprecated app (hosted app, legacy packaged app, or platform app) on
  // Windows/Mac/Linux.
+diff --git a/chrome/browser/extensions/installed_loader.cc b/chrome/browser/extensions/installed_loader.cc
+index 917fa87de2..1217439040 100644
+--- a/chrome/browser/extensions/installed_loader.cc
++++ b/chrome/browser/extensions/installed_loader.cc
+@@ -66,6 +66,10 @@
+ #include "extensions/common/permissions/permission_message_provider.h"
+ #include "extensions/common/permissions/permissions_data.h"
+ 
++#if BUILDFLAG(IS_OHOS)
++#include "extensions/browser/unpacked_extension_access_ohos.h"
++#endif
++
+ #if BUILDFLAG(IS_CHROMEOS)
+ #include "chrome/browser/ash/profiles/profile_helper.h"
+ #include "components/user_manager/user.h"
+@@ -380,6 +384,14 @@ void InstalledLoader::LoadAllExtensions(Profile* profile) {
+       // thread.
+       base::ScopedAllowBlocking allow_blocking;
+ 
++#if BUILDFLAG(IS_OHOS)
++      // Even PathExists(manifest.json) needs the directory grant.
++      if (info.extension_location == mojom::ManifestLocation::kUnpacked) {
++        UpdateUnpackedDirectoryAccess(info.extension_path,
++                                      UnpackedDirectoryAccess::kActivate);
++      }
++#endif
++
+       std::u16string error;
+       scoped_refptr<const Extension> extension(
+           file_util::LoadExtension(info.extension_path, info.extension_location,
 diff --git a/chrome/browser/feedback/BUILD.gn b/chrome/browser/feedback/BUILD.gn
 index 9159fe65b6..7a307127be 100644
 --- a/chrome/browser/feedback/BUILD.gn
@@ -5767,6 +5797,63 @@ index 94984d02f9..f297039c21 100644
    if (!GetLocalStatePrefs() || !GetPrefs() || !availability_provider) {
      return false;
    }
+diff --git a/chrome/browser/password_manager/chrome_webauthn_credentials_delegate.cc b/chrome/browser/password_manager/chrome_webauthn_credentials_delegate.cc
+index f58979e84c..b4aaa82817 100644
+--- a/chrome/browser/password_manager/chrome_webauthn_credentials_delegate.cc
++++ b/chrome/browser/password_manager/chrome_webauthn_credentials_delegate.cc
+@@ -3,6 +3,7 @@
+ // found in the LICENSE file.
+ 
+ #include "chrome/browser/password_manager/chrome_webauthn_credentials_delegate.h"
++#include "content/public/browser/phone_passkey_offer.h"
+ 
+ #include <optional>
+ 
+@@ -66,6 +67,34 @@ void ChromeWebAuthnCredentialsDelegate::LaunchSecurityKeyOrHybridFlow() {
+   if (!authenticator_delegate) {
+     return;
+   }
++  // A conditional request can offer HarmonyOS only after an explicit click.
++  // Preserve the current offer on dismissal, and never reuse a stale request.
++  auto* chooser = content::PhonePasskeyChooser::For(web_contents_);
++  auto* offer = content::PhonePasskeyOffer::For(frame_host_);
++  if (offer && chooser) {
++    using Destination = content::PhonePasskeyChooser::Destination;
++    offer->picker = chooser->Choose(
++        web_contents_, authenticator_delegate->dialog_model()->relying_party_id,
++        false, true, false, security_key_or_hybrid_flow_available_.value(),
++        base::BindOnce([](base::WeakPtr<ChromeWebAuthnCredentialsDelegate> self,
++                          base::UnguessableToken token, Destination choice) {
++          if (!self)
++            return;
++          auto* current = content::PhonePasskeyOffer::For(self->frame_host_);
++          if (!current || current->token() != token)
++            return;
++          current->picker.RunAndReset();
++          if (choice == Destination::kSystem) {
++            current->Select(token);
++          } else if (choice == Destination::kExternal) {
++            auto* request = AuthenticatorRequestScheduler::GetRequestDelegate(
++                self->web_contents_);
++            if (request)
++              request->dialog_controller()->TransitionToModalWebAuthnRequest();
++          }
++        }, weak_ptr_factory_.GetWeakPtr(), offer->token()));
++    return;
++  }
+   authenticator_delegate->dialog_controller()
+       ->TransitionToModalWebAuthnRequest();
+ #else
+@@ -201,7 +230,8 @@ void ChromeWebAuthnCredentialsDelegate::OnStepTransition() {
+ 
+ bool ChromeWebAuthnCredentialsDelegate::IsSecurityKeyOrHybridFlowAvailable()
+     const {
+-  return security_key_or_hybrid_flow_available_.value();
++  return content::PhonePasskeyOffer::For(frame_host_) ||
++         security_key_or_hybrid_flow_available_.value();
+ }
+ 
+ void ChromeWebAuthnCredentialsDelegate::RequestNotificationWhenPasskeysReady(
 diff --git a/chrome/browser/password_manager/password_manager_util_ohos.cc b/chrome/browser/password_manager/password_manager_util_ohos.cc
 new file mode 100644
 index 0000000000..4a62d4375d
@@ -7236,32 +7323,6 @@ index 6d72fae068..69fd61d74e 100644
    private switchBiometricAuthBeforeFillingState_(e: Event) {
      const biometricAuthenticationForFillingToggle =
          e.target as PrefToggleButtonElement;
-diff --git a/chrome/browser/resources/print_preview/ui/app.ts b/chrome/browser/resources/print_preview/ui/app.ts
-index 29e6c99e1a..6aa28c280f 100644
---- a/chrome/browser/resources/print_preview/ui/app.ts
-+++ b/chrome/browser/resources/print_preview/ui/app.ts
-@@ -376,7 +376,7 @@ export class PrintPreviewAppElement extends PrintPreviewAppElementBase {
-               this.destination_, this.openPdfInPreview_,
-               this.showSystemDialogBeforePrint_));
-       const onError = this.destination_.type === PrinterType.PDF_PRINTER ?
--          this.onFileSelectionCancel_.bind(this) :
-+          this.onPdfPrintError_.bind(this) :
-           this.onPrintFailed_.bind(this);
-       whenPrintDone.then(this.close_.bind(this), onError);
-     }
-@@ -410,7 +410,11 @@ export class PrintPreviewAppElement extends PrintPreviewAppElementBase {
-     }
-   }
- 
--  private onFileSelectionCancel_() {
-+  private onPdfPrintError_(reason: string|number) {
-+    if (reason === 'PDFPrintFailed') {
-+      this.onPrintFailed_(reason);
-+      return;
-+    }
-     this.$.state.transitTo(State.READY);
-   }
- 
 diff --git a/chrome/browser/resources/settings/privacy_page/security/security_page.html b/chrome/browser/resources/settings/privacy_page/security/security_page.html
 index f1ab677601..08688232be 100644
 --- a/chrome/browser/resources/settings/privacy_page/security/security_page.html
@@ -11816,10 +11877,10 @@ index 7752581d8c..59da70ade4 100644
  #endif
 diff --git a/chrome/browser/ui/views/frame/browser_frame_view_ohos.cc b/chrome/browser/ui/views/frame/browser_frame_view_ohos.cc
 new file mode 100644
-index 0000000000..522e37ed7e
+index 0000000000..7371a9a9b5
 --- /dev/null
 +++ b/chrome/browser/ui/views/frame/browser_frame_view_ohos.cc
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,121 @@
 +/*
 + * Copyright (c) 2023-2025 Huawei Device Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without
@@ -11852,6 +11913,12 @@ index 0000000000..522e37ed7e
 +#include "chrome/browser/ui/views/frame/browser_frame_view_ohos.h"
 + 
 +#include "base/i18n/rtl.h"
++#include "chrome/browser/ui/color/chrome_color_id.h"
++#include "chrome/browser/ui/views/frame/browser_view.h"
++#include "ohos/adapter/context/context_adapter.h"
++#include "ohos/adapter/window/app_window_adapter.h"
++#include "ui/color/color_provider.h"
++#include "ui/gfx/color_utils.h"
 +#include "ui/aura/window_tree_host_platform.h"
 +#include "ui/display/display.h"
 +#include "ui/display/screen.h"
@@ -11867,8 +11934,50 @@ index 0000000000..522e37ed7e
 +                                           OpaqueBrowserFrameViewLayout* layout)
 +    : OpaqueBrowserFrameView(widget, browser_view, layout) {}
 + 
++void BrowserFrameViewOhos::OnPaint(gfx::Canvas* canvas) {
++  OpaqueBrowserFrameView::OnPaint(canvas);
++  if (ohos::adapter::ContextAdapter::GetInstance().IsPcMode()) {
++    return;
++  }
++  // The top row is the frame in horizontal mode and the toolbar in vertical
++  // mode. Forward only changes, including theme and activation transitions.
++  const SkColor color = GetBrowserView()->ShouldDrawVerticalTabStrip()
++                            ? GetColorProvider()->GetColor(kColorToolbar)
++                            : GetFrameColor(BrowserFrameActiveState::kUseCurrent);
++  if (color == status_bar_color_) {
++    return;
++  }
++  auto* window = GetBrowserView()->GetNativeWindow();
++  auto* host = window ? window->GetHost() : nullptr;
++  if (host && host->GetAcceleratedWidget()) {
++    status_bar_color_ = color;
++    ohos::adapter::window::AppWindowAdapter::GetInstance().SetStatusBarColor(
++        host->GetAcceleratedWidget(), color & 0xffffff,
++        color_utils::IsDark(color));
++  }
++}
++
 +bool BrowserFrameViewOhos::CaptionButtonsOnLeadingEdge() const {
 +  return base::i18n::IsRTL();
++}
++
++void BrowserFrameViewOhos::AlignSystemCaptionButtons(const views::View& row) {
++  auto* window = GetBrowserView()->GetNativeWindow();
++  auto* host = window ? window->GetHost() : nullptr;
++  if (!host || !host->GetAcceleratedWidget() || row.height() <= 0) {
++    return;
++  }
++  const gfx::Rect bounds = row.ConvertRectToWidget(row.GetLocalBounds());
++  // WindowKit centers its controls in a region starting at the window top.
++  const int decor_height_dip = bounds.y() + bounds.bottom();
++  const auto display = display::Screen::Get()->GetDisplayNearestWindow(window);
++  const int height_px = display::ohos::ScreenOhos::ConvertDipToPixel(
++                            display, gfx::Rect(1, decor_height_dip)).height();
++  if (height_px > 0 && height_px != requested_decor_height_px_) {
++    requested_decor_height_px_ = height_px;
++    ohos::adapter::window::AppWindowAdapter::GetInstance().SetCaptionHeight(
++        host->GetAcceleratedWidget(), height_px);
++  }
 +}
 +
 +BrowserFrameView::BoundsAndMargins
@@ -11895,10 +12004,10 @@ index 0000000000..522e37ed7e
 +}
 diff --git a/chrome/browser/ui/views/frame/browser_frame_view_ohos.h b/chrome/browser/ui/views/frame/browser_frame_view_ohos.h
 new file mode 100644
-index 0000000000..811a57be96
+index 0000000000..358486cec4
 --- /dev/null
 +++ b/chrome/browser/ui/views/frame/browser_frame_view_ohos.h
-@@ -0,0 +1,56 @@
+@@ -0,0 +1,60 @@
 +/*
 + * Copyright (c) 2023-2025 Huawei Device Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without
@@ -11946,16 +12055,19 @@ index 0000000000..811a57be96
 +  BrowserFrameViewOhos& operator=(const BrowserFrameViewOhos&) = delete;
 + 
 +  bool CaptionButtonsOnLeadingEdge() const override;
++  void AlignSystemCaptionButtons(const views::View& row);
 +
 + protected:
++  void OnPaint(gfx::Canvas* canvas) override;
 +  BoundsAndMargins GetCaptionButtonBounds() const override;
 +
 + private:
 +  int CaptionButtonsRegionWidth() const;
++  int requested_decor_height_px_ = 0;
++  SkColor status_bar_color_ = SK_ColorTRANSPARENT;
 +};
 + 
 +#endif  // CHROME_BROWSER_UI_VIEWS_FRAME_BROWSER_FRAME_VIEW_OHOS_H_
-\ No newline at end of file
 diff --git a/chrome/browser/ui/views/frame/browser_native_widget_aura_ohos.cc b/chrome/browser/ui/views/frame/browser_native_widget_aura_ohos.cc
 new file mode 100644
 index 0000000000..c78ff3ed26
@@ -12213,7 +12325,7 @@ index 6bff662b1f..8657647e73 100644
    raw_ptr<BrowserView, AcrossTasksDanglingUntriaged> browser_view_ = nullptr;
  
 diff --git a/chrome/browser/ui/views/frame/browser_view.cc b/chrome/browser/ui/views/frame/browser_view.cc
-index 1d0f0e8863..399efdf918 100644
+index 1d0f0e8863..a03c9b17e4 100644
 --- a/chrome/browser/ui/views/frame/browser_view.cc
 +++ b/chrome/browser/ui/views/frame/browser_view.cc
 @@ -12,6 +12,7 @@
@@ -12224,7 +12336,18 @@ index 1d0f0e8863..399efdf918 100644
  #include "base/auto_reset.h"
  #include "base/byte_size.h"
  #include "base/check.h"
-@@ -1003,10 +1004,16 @@ BrowserView::BrowserView(BrowserWindowInterface* browser)
+@@ -370,6 +371,10 @@
+ #include "ui/views/window/dialog_delegate.h"
+ #include "ui/views/window/hit_test_utils.h"
+ 
++#if BUILDFLAG(IS_OHOS)
++#include "chrome/browser/ui/views/frame/browser_frame_view_ohos.h"
++#endif
++
+ #if BUILDFLAG(IS_CHROMEOS)
+ #include "ash/constants/ash_switches.h"
+ #include "ash/public/cpp/accelerators.h"
+@@ -1003,10 +1008,16 @@ BrowserView::BrowserView(BrowserWindowInterface* browser)
      vertical_tab_strip_region_view_ =
          AddChildView(std::move(vertical_tab_strip_container));
  
@@ -12242,7 +12365,7 @@ index 1d0f0e8863..399efdf918 100644
              CustomFloatingCorner::FrameTheme(), kColorVerticalTabStripShadow,
              /*is_vertical_window_edge=*/true));
      vertical_tab_strip_top_corner_->SetProperty(
-@@ -1015,7 +1022,7 @@ BrowserView::BrowserView(BrowserWindowInterface* browser)
+@@ -1015,7 +1026,7 @@ BrowserView::BrowserView(BrowserWindowInterface* browser)
      vertical_tab_strip_bottom_corner_ =
          AddChildView(std::make_unique<CustomFloatingCorner>(
              *this, CornerOrientation::kBottomLeading,
@@ -12251,6 +12374,26 @@ index 1d0f0e8863..399efdf918 100644
              CustomFloatingCorner::FrameTheme(), kColorVerticalTabStripShadow,
              /*is_vertical_window_edge=*/true));
      vertical_tab_strip_bottom_corner_->SetProperty(
+@@ -4912,6 +4923,19 @@ void BrowserView::Layout(PassKey) {
+   toolbar_->location_bar()->UpdateFocusBehavior(IsToolbarVisible());
+   GetFrameView()->UpdateMinimumSize();
+ 
++#if BUILDFLAG(IS_OHOS)
++  if (GetIsNormalType() && !browser_widget_->IsFullscreen()) {
++    const views::View* caption_row = horizontal_tab_strip_region_view_.get();
++    if (ShouldDrawVerticalTabStrip()) {
++      caption_row = toolbar_.get();
++    }
++    if (caption_row && caption_row->IsDrawn()) {
++      static_cast<BrowserFrameViewOhos*>(GetFrameView())
++          ->AlignSystemCaptionButtons(*caption_row);
++    }
++  }
++#endif
++
+   if (omnibox::IsWebUIOmniboxInBrowserViewEnabled()) {
+     // When the WebUI Omnibox is embedded directly in the `BrowserView` (instead
+     // of being a separate popup widget), its layout depends on the position of
 diff --git a/chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.cc b/chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.cc
 index d3eafb8923..afe2d7ec61 100644
 --- a/chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.cc
@@ -12324,7 +12467,7 @@ index d3eafb8923..afe2d7ec61 100644
        is_rtl ? std::min(tab_strip_bounds.x(),
                          region_bounds.x() + trailing_reserved_width)
 diff --git a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
-index b1ea4a69f4..10eafeb0bb 100644
+index b1ea4a69f4..ce1bbf9442 100644
 --- a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
 +++ b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl.cc
 @@ -56,6 +56,7 @@
@@ -12335,11 +12478,11 @@ index b1ea4a69f4..10eafeb0bb 100644
  #include "ui/views/view.h"
  #include "ui/views/view_class_properties.h"
  #include "ui/views/view_utils.h"
-@@ -232,12 +233,31 @@ struct BrowserViewTabbedLayoutImpl::TransientLayoutData {
+@@ -232,6 +233,16 @@ struct BrowserViewTabbedLayoutImpl::TransientLayoutData {
    SeparatorInfo separator_info;
    SidePanelContentAnimation side_panel_content_animation;
  
-+  double vertical_tabs_overlay_amount() const {
++  double vertical_tabs_material_amount() const {
 +#if BUILDFLAG(IS_OHOS)
 +    if (tab_strip_type == TabStripType::kVertical) {
 +      return std::max(vertical_tab_strip_animation.tab_strip_width,
@@ -12352,35 +12495,7 @@ index b1ea4a69f4..10eafeb0bb 100644
    double vertical_tabs_top_corner() const {
      double top_corner = vertical_tab_strip_animation.top_corner;
      if (organizer_panel_animation.blend_with_vertical_tabs) {
-       top_corner =
-           std::min(top_corner, organizer_panel_animation.tab_strip_corners);
-     }
-+#if BUILDFLAG(IS_OHOS)
-+    if (tab_strip_type == TabStripType::kVertical) {
-+      // Preserve the collapsed rail's original joining corner. Shrink it to
-+      // zero before growing the flyout's inward radius, using the same
-+      // expansion progress for both sides of the transition.
-+      const double overlay = vertical_tabs_overlay_amount();
-+      top_corner = (1.0 - overlay) * top_corner - overlay;
-+    }
-+#endif
-     return top_corner;
-   }
- 
-@@ -247,6 +267,12 @@ struct BrowserViewTabbedLayoutImpl::TransientLayoutData {
-       bottom_corner =
-           std::min(bottom_corner, organizer_panel_animation.tab_strip_corners);
-     }
-+#if BUILDFLAG(IS_OHOS)
-+    if (tab_strip_type == TabStripType::kVertical) {
-+      const double overlay = vertical_tabs_overlay_amount();
-+      bottom_corner = (1.0 - overlay) * bottom_corner - overlay;
-+    }
-+#endif
-     return bottom_corner;
-   }
- 
-@@ -1650,6 +1676,14 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1650,6 +1661,14 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
      } else {
        vertical_tabs_background->SetPrimaryColor(frame_color);
      }
@@ -12389,13 +12504,13 @@ index b1ea4a69f4..10eafeb0bb 100644
 +    // the theme color for contrast instead of fading the tab contents layer.
 +    auto material_color = frame_color;
 +    material_color.opacity = static_cast<float>(
-+        1.0 - 0.36 * layout_data_->vertical_tabs_overlay_amount());
++        1.0 - 0.36 * layout_data_->vertical_tabs_material_amount());
 +    vertical_tabs_background->SetPrimaryColor(material_color);
 +#endif
  
      // Ensure that corners of the window remain rounded.
      CustomCornersBackground::Corners vertical_tabs_corners;
-@@ -1662,17 +1696,30 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1662,17 +1681,30 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
            vertical_tabs_background->GetWindowCorner(/*upper=*/false);
      }
  
@@ -12428,7 +12543,7 @@ index b1ea4a69f4..10eafeb0bb 100644
      }
  
      // When the vertical tabs are expanded for hover, it may have a concave
-@@ -1685,7 +1732,7 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1685,7 +1717,7 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
        vertical_tabs_corners[CornerOrientation::kBottomTrailing].type =
            CustomCornersBackground::CornerType::kRounded;
        vertical_tabs_bottom_corner_size =
@@ -12437,14 +12552,14 @@ index b1ea4a69f4..10eafeb0bb 100644
                             vertical_tabs_bottom_corner_amount);
        vertical_tabs_corners[CornerOrientation::kBottomTrailing].radius =
            vertical_tabs_bottom_corner_size;
-@@ -1696,9 +1743,13 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1696,9 +1728,13 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
      // Apply shadow for expand-on-hover.
      auto* const shadow_frame =
          views().vertical_tab_strip_region_view->shadow_frame();
 -    if (vertical_tabs_bottom_corner_amount > 0.0) {
 +    double shadow_opacity = vertical_tabs_bottom_corner_amount;
 +#if BUILDFLAG(IS_OHOS)
-+    shadow_opacity = layout_data_->vertical_tabs_overlay_amount();
++    shadow_opacity = animation.expand_on_hover_width;
 +#endif
 +    if (shadow_opacity > 0.0) {
        shadow_frame->SetShadowCornerRadius(vertical_tabs_bottom_corner_size);
@@ -12453,17 +12568,7 @@ index b1ea4a69f4..10eafeb0bb 100644
        shadow_frame->SetShadowVisible(true);
      } else {
        shadow_frame->SetShadowVisible(false);
-@@ -1723,7 +1774,8 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
-         (top_corner == 0.0 && !params.leading_exclusion.IsEmpty())) {
-       vertical_tabs_outline.top = true;
-     }
--    if (animation.expand_on_hover_width > 0.0) {
-+    if (animation.expand_on_hover_width > 0.0 ||
-+        layout_data_->vertical_tabs_overlay_amount() > 0.0) {
-       vertical_tabs_outline.bottom = true;
-     }
-     vertical_tabs_background->SetOutline(vertical_tabs_outline);
-@@ -1769,6 +1821,20 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1769,6 +1805,20 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
        }
      }
  
@@ -12472,7 +12577,7 @@ index b1ea4a69f4..10eafeb0bb 100644
 +    // directly, bounded by the same rounded path used to paint the material.
 +    // Animate the filter with expansion without enabling global glass mode.
 +    auto* panel_layer = views().vertical_tab_strip_region_view->layer();
-+    const float overlay = layout_data_->vertical_tabs_overlay_amount();
++    const float overlay = layout_data_->vertical_tabs_material_amount();
 +    if (overlay > 0.0f) {
 +      panel_layer->SetBackdropFilterBounds(
 +          vertical_tabs_background->GetBackgroundPath());
@@ -12484,7 +12589,7 @@ index b1ea4a69f4..10eafeb0bb 100644
      views().vertical_tab_strip_region_view->UpdatePanelClipAndOpacity();
  
    } else if (layout_data_->tab_strip_type == TabStripType::kHorizontal &&
-@@ -1889,6 +1955,21 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -1889,6 +1939,21 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
        // happen.
        break;
    }
@@ -12506,7 +12611,7 @@ index b1ea4a69f4..10eafeb0bb 100644
    toolbar_background->SetCorners(toolbar_corners);
  
    auto* const top_container_background =
-@@ -2018,6 +2099,19 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
+@@ -2018,6 +2083,19 @@ void BrowserViewTabbedLayoutImpl::DoPostLayoutVisualAdjustments(
            main_background->GetWindowCorner(/*upper=*/false);
      }
  
@@ -12527,10 +12632,10 @@ index b1ea4a69f4..10eafeb0bb 100644
    }
  }
 diff --git a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl_interactive_uitest.cc b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl_interactive_uitest.cc
-index 49b4f6dd0d..1d3e75fe78 100644
+index 49b4f6dd0d..8855910090 100644
 --- a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl_interactive_uitest.cc
 +++ b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl_interactive_uitest.cc
-@@ -434,6 +434,28 @@ IN_PROC_BROWSER_TEST_F(BrowserViewTabbedLayoutImplUiTest,
+@@ -434,6 +434,30 @@ IN_PROC_BROWSER_TEST_F(BrowserViewTabbedLayoutImplUiTest,
        ScreenshotRight(ToolbarView::kToolbarElementId, "toolbar_trailing", 3));
  }
  
@@ -12547,6 +12652,8 @@ index 49b4f6dd0d..1d3e75fe78 100644
 +        collapsed_contents = el->GetScreenBounds();
 +      }),
 +      ToggleVerticalTabStripCollapsed(false),
++      WaitForShow(BrowserViewLayoutViews::kVerticalTabStripTopCornerElementId),
++      WaitForShow(BrowserViewLayoutViews::kVerticalTabStripBottomCornerElementId),
 +      CheckElement(kMultiContentsViewElementId, [&](ui::TrackedElement* el) {
 +        return el->GetScreenBounds().width() < collapsed_contents.width();
 +      }),
@@ -13007,7 +13114,7 @@ index 49c1fc958a..5cdfe6e8f2 100644
  #include "base/functional/bind.h"
  #include "base/functional/callback.h"
 diff --git a/chrome/browser/ui/views/tabs/dragging/tab_drag_controller.cc b/chrome/browser/ui/views/tabs/dragging/tab_drag_controller.cc
-index 31c468370b..37e61006a8 100644
+index 31c468370b..288317d0fc 100644
 --- a/chrome/browser/ui/views/tabs/dragging/tab_drag_controller.cc
 +++ b/chrome/browser/ui/views/tabs/dragging/tab_drag_controller.cc
 @@ -74,6 +74,7 @@
@@ -13018,11 +13125,12 @@ index 31c468370b..37e61006a8 100644
  #include "ui/events/gestures/gesture_recognizer.h"
  #include "ui/events/types/event_type.h"
  #include "ui/gfx/geometry/rect.h"
-@@ -115,6 +116,11 @@
+@@ -115,6 +116,12 @@
  #include "ui/views/widget/desktop_aura/desktop_drag_drop_client_ozone.h"
  #endif
  
 +#if BUILDFLAG(IS_OHOS)
++#include "ohos/adapter/context/context_adapter.h"
 +#include "ui/aura/window.h"              // nogncheck
 +#include "ui/aura/window_tree_host.h"    // nogncheck
 +#endif
@@ -13030,7 +13138,7 @@ index 31c468370b..37e61006a8 100644
  using content::OpenURLParams;
  using content::WebContents;
  
-@@ -423,6 +429,10 @@ TabDragController::~TabDragController() {
+@@ -423,6 +430,10 @@ TabDragController::~TabDragController() {
  
    widget_observation_.Reset();
  
@@ -13041,7 +13149,30 @@ index 31c468370b..37e61006a8 100644
    if (current_state_ == DragState::kDraggingWindow) {
      VLOG(1) << "EndMoveLoop in TabDragController dtor";
      GetAttachedBrowserWidget()->EndMoveLoop();
-@@ -1083,6 +1093,15 @@ TabDragController::Liveness TabDragController::ContinueDragging(
+@@ -806,6 +817,22 @@ TabDragController::Liveness TabDragController::Drag(
+       return Liveness::kDeleted;
+     }
+ 
++#if BUILDFLAG(IS_OHOS)
++    // In ordinary tablet mode the system owns window placement. Keep a
++    // reorder in its original strip, including when the pointer leaves it.
++    // A single tab (or a whole focused group) would otherwise start a window
++    // move directly, bypassing the normal detach check below.
++    if (ohos::adapter::ContextAdapter::GetInstance().IsNormalWindowMode()) {
++      const TabStripModel* model = source_context_->GetTabStripModel();
++      if (drag_data_.num_dragging_tabs() == model->count() ||
++          (model->GetFocusedGroup().has_value() &&
++           drag_data_.group_header_id() == model->GetFocusedGroup())) {
++        return Liveness::kAlive;
++      }
++      detach_behavior_ = DetachBehavior::kNotDetachable;
++    }
++#endif
++
+     // On windows SaveFocus() may trigger a capture lost, which destroys us.
+     {
+       const Liveness alive = SaveFocus();
+@@ -1083,6 +1110,15 @@ TabDragController::Liveness TabDragController::ContinueDragging(
    last_point_in_screen_ = point_in_screen;
  
    CHECK(attached_context_, base::NotFatalUntil::M162);
@@ -13057,7 +13188,7 @@ index 31c468370b..37e61006a8 100644
  
    TabDragContext* target_context = source_context_;
    if (detach_behavior_ == DetachBehavior::kDetachable) {
-@@ -1188,14 +1207,16 @@ TabDragController::Liveness TabDragController::DragBrowserToNewTabStrip(
+@@ -1188,14 +1224,16 @@ TabDragController::Liveness TabDragController::DragBrowserToNewTabStrip(
        CHECK_EQ(SetCapture(target_context), Liveness::kAlive);
      }
  
@@ -13076,7 +13207,7 @@ index 31c468370b..37e61006a8 100644
        browser_widget->Hide();
      }
  #endif
-@@ -1619,11 +1640,14 @@ void TabDragController::AttachToNewContext(
+@@ -1619,11 +1657,14 @@ void TabDragController::AttachToNewContext(
  }
  
  void TabDragController::HideDeferredEmptyBrowsers() {
@@ -13093,7 +13224,7 @@ index 31c468370b..37e61006a8 100644
    for (auto& weak_browser : empty_browsers_to_close_on_end_drag_) {
      if (weak_browser && weak_browser->GetTabStripModel()->empty()) {
        weak_browser->GetWindow()->Hide();
-@@ -2090,6 +2114,9 @@ void TabDragController::EndDragImpl(EndDragType type) {
+@@ -2090,6 +2131,9 @@ void TabDragController::EndDragImpl(EndDragType type) {
    base::WeakPtr<TabDragController> ref(weak_factory_.GetWeakPtr());
    DragState previous_state = current_state_;
    current_state_ = DragState::kStopped;
@@ -13103,7 +13234,7 @@ index 31c468370b..37e61006a8 100644
    attached_context_tabs_closed_tracker_.reset();
  
    bring_to_front_timer_.Stop();
-@@ -2586,7 +2613,8 @@ void TabDragController::CompleteDrag() {
+@@ -2586,7 +2630,8 @@ void TabDragController::CompleteDrag() {
      }
  
      // If source window was maximized - maximize the new window as well.
@@ -13113,7 +13244,7 @@ index 31c468370b..37e61006a8 100644
      // Keeping maximized state breaks snap to Grid on Windows when dragging
      // tabs from maximized windows. TODO:(crbug.com/41321838) Explore doing this
      // for other desktop OS's. kMaximizedStateRetainedOnTabDrag in
-@@ -2598,7 +2626,7 @@ void TabDragController::CompleteDrag() {
+@@ -2598,7 +2643,7 @@ void TabDragController::CompleteDrag() {
      if (was_source_maximized_ || was_source_fullscreen_) {
        MaximizeAttachedWindow();
      }
@@ -13122,7 +13253,7 @@ index 31c468370b..37e61006a8 100644
    }
    OnContextStoppedDragging();
  
-@@ -2731,10 +2759,81 @@ void TabDragController::BringWindowUnderPointToFront(
+@@ -2731,10 +2776,81 @@ void TabDragController::BringWindowUnderPointToFront(
  TabDragController::Liveness TabDragController::SetCapture(
      TabDragContext* context) {
    auto ref = weak_factory_.GetWeakPtr();
@@ -13204,7 +13335,7 @@ index 31c468370b..37e61006a8 100644
  bool TabDragController::IsDraggingTab(content::WebContents* contents) const {
    for (auto& drag_data : drag_data_.tab_drag_data_) {
      if (drag_data.contents == contents) {
-@@ -2826,22 +2925,35 @@ void TabDragController::AdjustTabBoundsForDrag(
+@@ -2826,22 +2942,35 @@ void TabDragController::AdjustTabBoundsForDrag(
    const int current_tab_area_width =
        positioning_delegate->GetTabDragAreaWidth();
  
@@ -13250,7 +13381,7 @@ index 31c468370b..37e61006a8 100644
        const int maximum_tab_x =
            current_tab_area_width -
            (drag_bounds.back().right() - drag_bounds.front().x());
-@@ -2853,6 +2965,7 @@ void TabDragController::AdjustTabBoundsForDrag(
+@@ -2853,6 +2982,7 @@ void TabDragController::AdjustTabBoundsForDrag(
    } else {
      OffsetX(first_tab_leading_x, &drag_bounds);
    }
@@ -13258,7 +13389,7 @@ index 31c468370b..37e61006a8 100644
    positioning_delegate->SetBoundsForDrag(drag_data_.attached_views(),
                                           drag_bounds);
  }
-@@ -2998,6 +3111,7 @@ gfx::Vector2d TabDragController::CalculateWindowDragOffset() {
+@@ -2998,6 +3128,7 @@ gfx::Vector2d TabDragController::CalculateWindowDragOffset() {
        source_view->parent(), attached_context_, desired_cursor_pos_in_widget);
    views::View::ConvertPointToWidget(attached_context_,
                                      &desired_cursor_pos_in_widget);
@@ -14496,6 +14627,549 @@ index f034c76d51..719637dc5e 100644
      public += [
        "deprecated_apps_dialog_view.h",
        "force_installed_deprecated_apps_dialog_view.h",
+diff --git a/chrome/browser/ui/views/webauthn/authenticator_gpm_pin_view.cc b/chrome/browser/ui/views/webauthn/authenticator_gpm_pin_view.cc
+index 31962acfce..e7a8d2e5c5 100644
+--- a/chrome/browser/ui/views/webauthn/authenticator_gpm_pin_view.cc
++++ b/chrome/browser/ui/views/webauthn/authenticator_gpm_pin_view.cc
+@@ -11,6 +11,7 @@
+ #include "base/functional/bind.h"
+ #include "base/memory/weak_ptr.h"
+ #include "base/strings/string_util.h"
++#include "build/build_config.h"
+ #include "chrome/browser/ui/views/webauthn/pin_textfield.h"
+ #include "chrome/browser/ui/views/webauthn/reveal_button_util.h"
+ #include "ui/base/metadata/metadata_impl_macros.h"
+@@ -40,6 +41,11 @@ AuthenticatorGPMPinView::AuthenticatorGPMPinView(
+ 
+   auto pin_textfield = std::make_unique<PinTextfield>(pin_digits_count);
+   pin_textfield->SetController(this);
++#if BUILDFLAG(IS_OHOS)
++  pin_textfield->SetImeInputCallback(base::BindRepeating(
++      &AuthenticatorGPMPinView::OnPinInput, weak_ptr_factory_.GetWeakPtr(),
++      /*printable=*/true));
++#endif
+   pin_textfield->GetViewAccessibility().SetName(
+       delegate_->GetPinAccessibleName());
+   if (!pin_accessible_description.empty()) {
+@@ -69,8 +75,6 @@ bool AuthenticatorGPMPinView::HandleKeyEvent(views::Textfield* textfield,
+     return false;
+   }
+ 
+-  base::WeakPtr<AuthenticatorGPMPinView> weak_this =
+-      weak_ptr_factory_.GetWeakPtr();
+   bool pin_changed = false;
+   char16_t c = event.GetCharacter();
+   bool is_digit = base::IsAsciiDigit(c);
+@@ -80,13 +84,21 @@ bool AuthenticatorGPMPinView::HandleKeyEvent(views::Textfield* textfield,
+     pin_changed = pin_textfield_->RemoveDigit();
+   }
+ 
++  OnPinInput(base::IsAsciiPrintable(c), is_digit, pin_changed);
++  return true;
++}
++
++void AuthenticatorGPMPinView::OnPinInput(bool printable,
++                                         bool is_digit,
++                                         bool pin_changed) {
+   if (pin_changed) {
++    auto weak_this = weak_ptr_factory_.GetWeakPtr();
+     delegate_->OnPinChanged(pin_textfield_->GetPin());
+ 
+     // The view might be destroyed in `OnPinChanged` (e.g. after typing last
+     // digit during UV).
+     if (!weak_this) {
+-      return true;
++      return;
+     }
+ 
+     // Pin textfield accessibility label contains information about the
+@@ -97,11 +109,9 @@ bool AuthenticatorGPMPinView::HandleKeyEvent(views::Textfield* textfield,
+ 
+   // This might result in recreating this view if the hint visibility changes,
+   // hence it should be the last call in this function.
+-  if (base::IsAsciiPrintable(c)) {
++  if (printable) {
+     delegate_->PinCharTyped(is_digit);
+   }
+-
+-  return true;
+ }
+ 
+ void AuthenticatorGPMPinView::OnRevealButtonClicked() {
+diff --git a/chrome/browser/ui/views/webauthn/authenticator_gpm_pin_view.h b/chrome/browser/ui/views/webauthn/authenticator_gpm_pin_view.h
+index 925fc026da..59d770b6f9 100644
+--- a/chrome/browser/ui/views/webauthn/authenticator_gpm_pin_view.h
++++ b/chrome/browser/ui/views/webauthn/authenticator_gpm_pin_view.h
+@@ -50,6 +50,7 @@ class AuthenticatorGPMPinView : public views::View,
+   bool HandleKeyEvent(views::Textfield* sender,
+                       const ui::KeyEvent& key_event) override;
+ 
++  void OnPinInput(bool printable, bool is_digit, bool pin_changed);
+   void OnRevealButtonClicked();
+ 
+   const raw_ptr<Delegate> delegate_;
+diff --git a/chrome/browser/ui/views/webauthn/authenticator_qr_centered_view.cc b/chrome/browser/ui/views/webauthn/authenticator_qr_centered_view.cc
+index 0725221149..b35d9cf538 100644
+--- a/chrome/browser/ui/views/webauthn/authenticator_qr_centered_view.cc
++++ b/chrome/browser/ui/views/webauthn/authenticator_qr_centered_view.cc
+@@ -8,6 +8,9 @@
+ #include <string>
+ 
+ #include "base/check.h"
++#include "base/task/bind_post_task.h"
++#include "device/fido/cable/phone_cable.h"
++#include "ohos/adapter/device_user_auth/device_user_auth.h"
+ #include "base/containers/span.h"
+ #include "base/memory/raw_ptr.h"
+ #include "chrome/browser/ui/color/chrome_color_id.h"
+@@ -25,9 +28,7 @@
+ #include "ui/views/layout/layout_provider.h"
+ #include "ui/views/view.h"
+ 
+-namespace {
+-
+-}  // namespace
++using ScanAdapter = ohos::adapter::device_user_auth::DeviceUserAuthAdapter;
+ 
+ AuthenticatorQrCenteredView::AuthenticatorQrCenteredView(
+     const std::string& qr_string,
+@@ -69,10 +70,87 @@ AuthenticatorQrCenteredView::AuthenticatorQrCenteredView(
+   CHECK(qr_code.has_value());
+ 
+   qr_code_image_->SetImage(ui::ImageModel::FromImageSkia(qr_code.value()));
+-  qr_code_image_->SetVisible(true);
++  if (ScanAdapter::SupportsHybrid() && qr_string.starts_with("FIDO:/")) {
++    // The web-modal widget measures its sheet before BLE starts. Keep the
++    // image's full quiet zone and height while the status control is shown.
++    // Otherwise the widget clips the QR to a single button-height strip.
++    SetPreferredSize(gfx::Size(qr_size + qr_margin, qr_size + qr_margin));
++    qr_string_ = qr_string;
++    qr_code_image_->SetVisible(false);
++    scan_status_ = AddChildView(std::make_unique<views::MdTextButton>(
++        base::BindRepeating(&AuthenticatorQrCenteredView::StartScan,
++                            weak_.GetWeakPtr()), u"正在启动蓝牙扫描…"));
++    scan_status_->SetEnabled(false);
++  }
++}
++
++AuthenticatorQrCenteredView::~AuthenticatorQrCenteredView() {
++  StopScan();
++}
++
++void AuthenticatorQrCenteredView::AddedToWidget() {
++  if (IsDrawn())
++    StartScan();
++}
++
++void AuthenticatorQrCenteredView::RemovedFromWidget() {
++  StopScan();
+ }
+ 
+-AuthenticatorQrCenteredView::~AuthenticatorQrCenteredView() = default;
++void AuthenticatorQrCenteredView::VisibilityChanged(views::View*, bool visible) {
++  if (visible && IsDrawn())
++    StartScan();
++  else
++    StopScan();
++}
++
++void AuthenticatorQrCenteredView::StopScan() {
++  if (scan_)
++    ScanAdapter::StopScan(std::exchange(scan_, 0));
++}
++
++void AuthenticatorQrCenteredView::StartScan() {
++  if (!scan_status_ || !IsDrawn() || (scan_ && !scan_status_->GetEnabled()))
++    return;
++  StopScan();
++  static int next_scan = 0;
++  scan_ = ++next_scan;
++  qr_code_image_->SetVisible(false);
++  scan_status_->SetText(u"正在启动蓝牙扫描…");
++  scan_status_->SetEnabled(false);
++  scan_status_->SetVisible(true);
++  device::cablev2::phone::BindSheet(scan_, qr_string_);
++  auto deliver = base::BindPostTaskToCurrentDefault(base::BindRepeating(
++      &AuthenticatorQrCenteredView::OnScan, weak_.GetWeakPtr(), scan_));
++  ScanAdapter::Scan(scan_, [deliver](std::string value) {
++    deliver.Run(std::move(value));
++  });
++}
++
++void AuthenticatorQrCenteredView::OnScan(int scan, std::string value) {
++  if (scan != scan_ || !IsDrawn())
++    return;
++  if (value.size() == 40) {
++    if (qr_code_image_->GetVisible())
++      device::cablev2::phone::OnServiceData(scan, value);
++    return;
++  }
++  if (value == "scanning") {
++    device::cablev2::phone::BindSheet(scan, qr_string_);
++    scan_status_->SetVisible(false);
++    qr_code_image_->SetVisible(true);
++    return;
++  }
++  if (value == "starting")
++    return;
++  StopScan();
++  qr_code_image_->SetVisible(false);
++  scan_status_->SetText(value == "off" ? u"请打开蓝牙后重试" :
++      value == "denied" ? u"请允许蓝牙权限后重试" :
++      value == "expired" ? u"扫描已超时，点击重试" : u"蓝牙扫描失败，点击重试");
++  scan_status_->SetEnabled(true);
++  scan_status_->SetVisible(true);
++}
+ 
+ BEGIN_METADATA(AuthenticatorQrCenteredView)
+ END_METADATA
+diff --git a/chrome/browser/ui/views/webauthn/authenticator_qr_centered_view.h b/chrome/browser/ui/views/webauthn/authenticator_qr_centered_view.h
+index 68925d013c..f3564bef0a 100644
+--- a/chrome/browser/ui/views/webauthn/authenticator_qr_centered_view.h
++++ b/chrome/browser/ui/views/webauthn/authenticator_qr_centered_view.h
+@@ -8,6 +8,8 @@
+ #include <string>
+ 
+ #include "base/memory/raw_ptr.h"
++#include "base/memory/weak_ptr.h"
++#include "ui/views/controls/button/md_text_button.h"
+ #include "ui/base/metadata/metadata_header_macros.h"
+ #include "ui/gfx/geometry/size.h"
+ #include "ui/views/controls/image_view.h"
+@@ -30,7 +32,18 @@ class AuthenticatorQrCenteredView : public views::View {
+       delete;
+ 
+  private:
++  void VisibilityChanged(views::View*, bool) override;
++  void AddedToWidget() override;
++  void RemovedFromWidget() override;
++  void StartScan();
++  void StopScan();
++  void OnScan(int scan, std::string value);
++
+   raw_ptr<views::ImageView> qr_code_image_;
++  raw_ptr<views::MdTextButton> scan_status_ = nullptr;
++  std::string qr_string_;
++  int scan_ = 0;
++  base::WeakPtrFactory<AuthenticatorQrCenteredView> weak_{this};
+ };
+ 
+ #endif  // CHROME_BROWSER_UI_VIEWS_WEBAUTHN_AUTHENTICATOR_QR_CENTERED_VIEW_H_
+diff --git a/chrome/browser/ui/views/webauthn/ohos_passkey_picker.h b/chrome/browser/ui/views/webauthn/ohos_passkey_picker.h
+new file mode 100644
+index 0000000000..85e2fd3802
+--- /dev/null
++++ b/chrome/browser/ui/views/webauthn/ohos_passkey_picker.h
+@@ -0,0 +1,144 @@
++// Copyright 2026 The Chromium Authors
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++#ifndef CHROME_BROWSER_UI_VIEWS_WEBAUTHN_OHOS_PASSKEY_PICKER_H_
++#define CHROME_BROWSER_UI_VIEWS_WEBAUTHN_OHOS_PASSKEY_PICKER_H_
++
++#include <memory>
++#include <string>
++#include <utility>
++#include <vector>
++
++#include "base/functional/bind.h"
++#include "chrome/browser/ui/passwords/ui_utils.h"
++#include "chrome/browser/ui/views/webauthn/authenticator_request_sheet_view.h"
++#include "chrome/browser/ui/views/webauthn/hover_list_view.h"
++#include "chrome/browser/ui/webauthn/sheet_models.h"
++#include "chrome/grit/browser_resources.h"
++#include "chrome/grit/generated_resources.h"
++#include "components/strings/grit/components_strings.h"
++#include "components/vector_icons/vector_icons.h"
++#include "content/public/browser/phone_passkey_offer.h"
++#include "ui/base/l10n/l10n_util.h"
++#include "ui/base/models/dialog_model.h"
++#include "ui/color/color_id.h"
++#include "ui/views/bubble/bubble_dialog_model_host.h"
++
++namespace ohos_passkey_picker {
++
++using Destination = content::PhonePasskeyChooser::Destination;
++using Select = base::RepeatingCallback<void(Destination)>;
++
++// Provider discovery runs before the authenticator mechanisms are enumerated.
++// Use the same sheet and hover list as the subsequent Chromium device picker,
++// without inventing credentials or adding synthetic devices to the request.
++class SheetModel final : public AuthenticatorSheetModelBase {
++ public:
++  SheetModel(AuthenticatorRequestDialogModel* model, bool create)
++      : AuthenticatorSheetModelBase(model),
++        title_(l10n_util::GetStringFUTF16(
++            create ? IDS_WEBAUTHN_CREATE_PASSKEY_CHOOSE_DEVICE_TITLE
++                   : IDS_WEBAUTHN_CHOOSE_PASSKEY_FOR_RP_TITLE,
++            GetRelyingPartyIdStringTitle(model))) {
++    lottie_illustrations_.emplace(IDR_WEBAUTHN_PASSKEY_LIGHT,
++                                  IDR_WEBAUTHN_PASSKEY_DARK);
++  }
++
++  std::u16string GetStepTitle() const override { return title_; }
++  std::u16string GetStepDescription() const override { return {}; }
++
++ private:
++  const std::u16string title_;
++};
++
++class Providers final : public HoverListModel {
++ public:
++  Providers(bool google, bool external, Select select)
++      : select_(std::move(select)) {
++    rows_.push_back({Destination::kSystem, u"鸿蒙系统通行密钥",
++                     &vector_icons::kFingerprintIcon});
++    if (google) {
++      rows_.push_back({Destination::kBrowser,
++                       l10n_util::GetStringUTF16(
++                           IDS_WEBAUTHN_SOURCE_GOOGLE_PASSWORD_MANAGER),
++                       &GooglePasswordManagerVectorIcon()});
++    }
++    if (external) {
++      rows_.push_back({Destination::kExternal,
++                       l10n_util::GetStringUTF16(
++                           IDS_WEBAUTHN_PASSKEY_PHONE_TABLET_OR_SECURITY_KEY_LABEL),
++                       &vector_icons::kDevicesIcon});
++    }
++  }
++
++  std::vector<int> GetButtonTags() const override {
++    std::vector<int> tags;
++    for (size_t i = 0; i < rows_.size(); ++i)
++      tags.push_back(static_cast<int>(i));
++    return tags;
++  }
++  size_t GetPreferredItemCount() const override { return rows_.size(); }
++  bool IsButtonEnabled(int tag) const override { return true; }
++  std::u16string GetItemText(int tag) const override { return rows_.at(tag).name; }
++  std::u16string GetDescriptionText(int tag) const override { return {}; }
++  ui::ImageModel GetItemIcon(int tag) const override {
++    return ui::ImageModel::FromVectorIcon(*rows_.at(tag).icon, ui::kColorIcon, 24);
++  }
++  void OnListItemSelected(int tag) override {
++    select_.Run(rows_.at(tag).destination);
++  }
++
++ private:
++  struct Row {
++    Destination destination;
++    std::u16string name;
++    const gfx::VectorIcon* icon;  // Static vector resources.
++  };
++  std::vector<Row> rows_;
++  Select select_;
++};
++
++class Sheet final : public AuthenticatorRequestSheetView {
++ public:
++  Sheet(AuthenticatorRequestDialogModel* model, bool create,
++        bool google, bool external, Select select)
++      : AuthenticatorRequestSheetView(std::make_unique<SheetModel>(model, create)),
++        google_(google), external_(external), select_(std::move(select)) {}
++
++ private:
++  std::pair<std::unique_ptr<views::View>, AutoFocus>
++  BuildStepSpecificContent() override {
++    return {std::make_unique<HoverListView>(
++                std::make_unique<Providers>(google_, external_, select_)),
++            AutoFocus::kYes};
++  }
++
++  const bool google_;
++  const bool external_;
++  Select select_;
++};
++
++inline std::unique_ptr<ui::DialogModel> Build(
++    AuthenticatorRequestDialogModel* model, bool create, bool google,
++    bool external, Select select) {
++  using Host = views::BubbleDialogModelHost;
++  auto sheet = std::make_unique<Sheet>(model, create, google, external, select);
++  sheet->ReInitChildViews();
++  auto title = sheet->model()->GetStepTitle();
++  auto* focus = sheet->GetInitiallyFocusedView();
++  DEFINE_LOCAL_ELEMENT_IDENTIFIER_VALUE(kProviderList);
++  return ui::DialogModel::Builder()
++      .SetAccessibleTitle(std::move(title))
++      .AddCustomField(std::make_unique<Host::CustomView>(
++          std::move(sheet), Host::FieldType::kMenuItem, focus), kProviderList)
++      .SetInitiallyFocusedField(kProviderList)
++      .AddCancelButton(base::DoNothing(), ui::DialogModel::Button::Params()
++          .SetLabel(l10n_util::GetStringUTF16(IDS_CANCEL))
++          .SetStyle(ui::ButtonStyle::kTonal))
++      .SetDialogDestroyingCallback(base::BindOnce(select, Destination::kCancel))
++      .Build();
++}
++
++}  // namespace ohos_passkey_picker
++#endif  // CHROME_BROWSER_UI_VIEWS_WEBAUTHN_OHOS_PASSKEY_PICKER_H_
+diff --git a/chrome/browser/ui/views/webauthn/pin_textfield.cc b/chrome/browser/ui/views/webauthn/pin_textfield.cc
+index a2f1d58648..ee1d84a5ab 100644
+--- a/chrome/browser/ui/views/webauthn/pin_textfield.cc
++++ b/chrome/browser/ui/views/webauthn/pin_textfield.cc
+@@ -12,11 +12,13 @@
+ #include "base/check_op.h"
+ #include "base/i18n/rtl.h"
+ #include "base/strings/strcat.h"
++#include "base/strings/string_util.h"
+ #include "cc/paint/paint_flags.h"
+ #include "third_party/skia/include/core/SkColor.h"
+ #include "third_party/skia/include/core/SkPath.h"
+ #include "third_party/skia/include/core/SkRRect.h"
+ #include "ui/accessibility/ax_enums.mojom.h"
++#include "ui/base/ime/text_input_mode.h"
+ #include "ui/base/ime/text_input_type.h"
+ #include "ui/base/metadata/metadata_impl_macros.h"
+ #include "ui/color/color_id.h"
+@@ -76,6 +78,42 @@ PinTextfield::PinTextfield(int pin_digits_amount)
+ 
+ PinTextfield::~PinTextfield() = default;
+ 
++#if BUILDFLAG(IS_OHOS)
++void PinTextfield::SetImeInputCallback(ImeInputCallback callback) {
++  ime_input_callback_ = std::move(callback);
++}
++
++ui::TextInputMode PinTextfield::GetTextInputMode() const {
++  return ui::TEXT_INPUT_MODE_NUMERIC;
++}
++
++void PinTextfield::InsertText(const std::u16string& text,
++                              InsertTextCursorBehavior) {
++  // The OHOS keyboard commits text directly, without digit key events. The
++  // PIN lives in the cells, never in the inherited Textfield's edit buffer.
++  if (text.empty() || GetTextInputType() != ui::TEXT_INPUT_TYPE_PASSWORD) {
++    return;
++  }
++
++  // Never submit a partial PIN from a malformed or overlong commit.
++  const bool digits = std::ranges::all_of(
++      text, [](char16_t c) { return base::IsAsciiDigit(c); });
++  if (digits) {
++    if (text.size() > static_cast<size_t>(pin_digits_count_ - digits_typed_count_)) {
++      return;
++    }
++    for (char16_t c : text) {
++      AppendDigit(std::u16string(1, c));
++    }
++  }
++
++  // Entering the last digit or changing the hint can destroy this view.
++  if (auto callback = ime_input_callback_) {
++    callback.Run(/*is_digit=*/digits, /*pin_changed=*/digits);
++  }
++}
++#endif
++
+ bool PinTextfield::AppendDigit(std::u16string digit) {
+   if (disabled_) {
+     return false;
+diff --git a/chrome/browser/ui/views/webauthn/pin_textfield.h b/chrome/browser/ui/views/webauthn/pin_textfield.h
+index 3216211b2a..0e9d2b257e 100644
+--- a/chrome/browser/ui/views/webauthn/pin_textfield.h
++++ b/chrome/browser/ui/views/webauthn/pin_textfield.h
+@@ -9,6 +9,8 @@
+ #include <string>
+ #include <vector>
+ 
++#include "base/functional/callback.h"
++#include "build/build_config.h"
+ #include "ui/base/metadata/metadata_header_macros.h"
+ #include "ui/gfx/geometry/size.h"
+ #include "ui/gfx/render_text.h"
+@@ -39,6 +41,16 @@ class PinTextfield : public views::Textfield {
+   void SetObscured(bool obscured);
+   void SetDisabled(bool disabled);
+ 
++#if BUILDFLAG(IS_OHOS)
++  // Called once per IME commit, even if several digits arrive together.
++  using ImeInputCallback = base::RepeatingCallback<void(bool is_digit,
++                                                        bool pin_changed)>;
++  void SetImeInputCallback(ImeInputCallback callback);
++  ui::TextInputMode GetTextInputMode() const override;
++  void InsertText(const std::u16string& text,
++                  InsertTextCursorBehavior cursor_behavior) override;
++#endif
++
+   // views::View:
+   void OnPaint(gfx::Canvas* canvas) override;
+   gfx::Size CalculatePreferredSize(
+@@ -63,6 +75,10 @@ class PinTextfield : public views::Textfield {
+   // Updates text color based on the current state of `disabled_`.
+   void UpdateTextColor();
+ 
++#if BUILDFLAG(IS_OHOS)
++  ImeInputCallback ime_input_callback_;
++#endif
++
+   // Render text for each of the pin cells.
+   std::vector<std::unique_ptr<gfx::RenderText>> render_texts_;
+ 
+diff --git a/chrome/browser/ui/views/webauthn/pin_textfield_unittest.cc b/chrome/browser/ui/views/webauthn/pin_textfield_unittest.cc
+index 68146456eb..df12ee1287 100644
+--- a/chrome/browser/ui/views/webauthn/pin_textfield_unittest.cc
++++ b/chrome/browser/ui/views/webauthn/pin_textfield_unittest.cc
+@@ -7,6 +7,8 @@
+ #include <memory>
+ #include <string>
+ 
++#include "base/functional/bind.h"
++#include "build/build_config.h"
+ #include "testing/gtest/include/gtest/gtest.h"
+ #include "ui/accessibility/ax_enums.mojom.h"
+ #include "ui/gfx/render_text.h"
+@@ -17,6 +19,49 @@ namespace {
+ 
+ using PinTextfieldTest = views::ViewsTestBase;
+ 
++#if BUILDFLAG(IS_OHOS)
++TEST_F(PinTextfieldTest, NumericPasswordImeCommits) {
++  PinTextfield field(6);
++  int changes = 0;
++  field.SetImeInputCallback(base::BindRepeating(
++      [](int* changes, bool is_digit, bool changed) {
++        EXPECT_EQ(is_digit, changed);
++        if (changed) {
++          ++*changes;
++        }
++      },
++      &changes));
++  ui::TextInputClient* client = &field;
++  EXPECT_EQ(client->GetTextInputType(), ui::TEXT_INPUT_TYPE_PASSWORD);
++  EXPECT_EQ(client->GetTextInputMode(), ui::TEXT_INPUT_MODE_NUMERIC);
++  auto commit = [client](const std::u16string& text) {
++    client->InsertText(text, ui::TextInputClient::InsertTextCursorBehavior::
++                                 kMoveCursorAfterText);
++  };
++
++  commit(u"0");
++  commit(u"12");
++  EXPECT_EQ(field.GetPin(), u"012");
++  EXPECT_EQ(changes, 2);
++  commit(u"3x4");
++  commit(u"3456");
++  EXPECT_EQ(field.GetPin(), u"012");
++  EXPECT_EQ(changes, 2);
++
++  EXPECT_TRUE(field.RemoveDigit());
++  commit(u"6789");
++  EXPECT_EQ(field.GetPin(), u"016789");
++  EXPECT_EQ(changes, 3);
++  EXPECT_TRUE(field.GetText().empty());
++
++  field.SetPin(u"");
++  field.SetDisabled(true);
++  commit(u"123456");
++  EXPECT_TRUE(field.GetPin().empty());
++  EXPECT_EQ(changes, 3);
++}
++#endif
++
+ TEST_F(PinTextfieldTest, AccessibleValue) {
+   auto pin_textfield =
+       std::make_unique<PinTextfield>(/* pin_digits_amount= */ 6);
 diff --git a/chrome/browser/ui/web_applications/web_app_browser_controller.cc b/chrome/browser/ui/web_applications/web_app_browser_controller.cc
 index 464c063a58..982658e125 100644
 --- a/chrome/browser/ui/web_applications/web_app_browser_controller.cc
@@ -15091,213 +15765,6 @@ index 9d87e0ceb1..45340ac04e 100644
    source->AddBoolean("biometricAuthenticationForFillingToggleVisible",
                       password_manager_util::
                           ShouldBiometricAuthenticationForFillingToggleBeVisible(
-diff --git a/chrome/browser/ui/webui/print_preview/granted_pdf_writer_ohos.h b/chrome/browser/ui/webui/print_preview/granted_pdf_writer_ohos.h
-new file mode 100644
-index 0000000000..ec62afcaa5
---- /dev/null
-+++ b/chrome/browser/ui/webui/print_preview/granted_pdf_writer_ohos.h
-@@ -0,0 +1,94 @@
-+// Copyright 2026 The Chromium Authors
-+// Use of this source code is governed by a BSD-style license that can be
-+// found in the LICENSE file.
-+
-+#ifndef CHROME_BROWSER_UI_WEBUI_PRINT_PREVIEW_GRANTED_PDF_WRITER_OHOS_H_
-+#define CHROME_BROWSER_UI_WEBUI_PRINT_PREVIEW_GRANTED_PDF_WRITER_OHOS_H_
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <sys/stat.h>
-+#include <unistd.h>
-+
-+#include <algorithm>
-+#include <array>
-+#include <cstdint>
-+#include <span>
-+
-+namespace printing::ohos_pdf {
-+
-+inline bool WriteBytes(int fd, off_t offset, std::span<const uint8_t> bytes) {
-+  while (!bytes.empty()) {
-+    ssize_t count = pwrite(fd, bytes.data(),
-+                           std::min<size_t>(bytes.size(), 1024 * 1024), offset);
-+    if (count < 0 && errno == EINTR) {
-+      continue;
-+    }
-+    if (count <= 0) {
-+      return false;
-+    }
-+    offset += count;
-+    bytes = bytes.subspan(static_cast<size_t>(count));
-+  }
-+  return true;
-+}
-+
-+inline bool CopyBytes(int from, int to, off_t length) {
-+  std::array<uint8_t, 32768> buffer;
-+  for (off_t position = 0; position < length;) {
-+    ssize_t count = pread(from, buffer.data(),
-+                          std::min<off_t>(length - position, buffer.size()),
-+                          position);
-+    if (count < 0 && errno == EINTR) {
-+      continue;
-+    }
-+    if (count <= 0 || !WriteBytes(to, position, std::span(buffer).first(
-+                                      static_cast<size_t>(count)))) {
-+      return false;
-+    }
-+    position += count;
-+  }
-+  return true;
-+}
-+
-+// DocumentViewPicker grants the selected file, not necessarily its directory.
-+// Do not create, unlink or truncate the destination before securing its data.
-+inline bool WriteGrantedPdf(const char* path, std::span<const uint8_t> data,
-+                            int (*create_private_backup)()) {
-+  if (data.empty()) {
-+    return false;
-+  }
-+  int fd = open(path, O_RDWR | O_CLOEXEC | O_NOFOLLOW);
-+  if (fd < 0) {
-+    fd = open(path, O_WRONLY | O_CLOEXEC | O_NOFOLLOW);
-+  }
-+  if (fd < 0) {
-+    return false;
-+  }
-+  struct stat info;
-+  bool ready = fstat(fd, &info) == 0 && S_ISREG(info.st_mode);
-+  int backup = -1;
-+  if (ready && info.st_size > 0) {
-+    backup = create_private_backup();
-+    ready = backup >= 0 && CopyBytes(fd, backup, info.st_size) &&
-+            fsync(backup) == 0;
-+  }
-+  bool saved = false;
-+  if (ready) {
-+    saved = WriteBytes(fd, 0, data) && ftruncate(fd, data.size()) == 0 &&
-+            fsync(fd) == 0;
-+    if (!saved && (info.st_size == 0 || CopyBytes(backup, fd, info.st_size))) {
-+      if (ftruncate(fd, info.st_size) == 0) {
-+        fsync(fd);
-+      }
-+    }
-+  }
-+  if (backup >= 0) {
-+    close(backup);
-+  }
-+  return close(fd) == 0 && saved;
-+}
-+
-+}  // namespace printing::ohos_pdf
-+
-+#endif  // CHROME_BROWSER_UI_WEBUI_PRINT_PREVIEW_GRANTED_PDF_WRITER_OHOS_H_
-diff --git a/chrome/browser/ui/webui/print_preview/pdf_printer_handler.cc b/chrome/browser/ui/webui/print_preview/pdf_printer_handler.cc
-index 2db770cbfe..9f6af2147b 100644
---- a/chrome/browser/ui/webui/print_preview/pdf_printer_handler.cc
-+++ b/chrome/browser/ui/webui/print_preview/pdf_printer_handler.cc
-@@ -50,6 +50,12 @@
- #include "ui/shell_dialogs/selected_file_info.h"
- #include "url/gurl.h"
- 
-+#if BUILDFLAG(IS_OHOS)
-+#include "base/no_destructor.h"
-+#include "base/synchronization/lock.h"
-+#include "chrome/browser/ui/webui/print_preview/granted_pdf_writer_ohos.h"
-+#endif
-+
- #if BUILDFLAG(IS_MAC)
- #include "chrome/common/printing/printer_capabilities_mac.h"
- #endif
-@@ -181,11 +187,53 @@ base::DictValue GetPdfCapabilities(
-   return std::move(capabilities).TakeDict();
- }
- 
-+#if BUILDFLAG(IS_OHOS)
-+int CreatePrivatePdfBackup() {
-+  base::FilePath directory;
-+  base::FilePath path;
-+  if (!base::GetTempDir(&directory)) {
-+    return -1;
-+  }
-+  auto fd = base::CreateAndOpenFdForTemporaryFileInDir(directory, {}, &path);
-+  if (!fd.is_valid() || !base::DeleteFile(path)) {
-+    return -1;
-+  }
-+  return fd.release();
-+}
-+
-+bool WritePdfToSelectedDocument(scoped_refptr<base::RefCountedMemory> data,
-+                                const base::FilePath& path) {
-+  if (!data || !data->size()) {
-+    return false;
-+  }
-+  // Two previews can target the same document while a save is in progress.
-+  static base::NoDestructor<base::Lock> lock;
-+  base::AutoLock guard(*lock);
-+  if (download::WriteFileAtomicallyWithPermissions(path, *data)) {
-+    return true;
-+  }
-+  return ohos_pdf::WriteGrantedPdf(path.value().c_str(), std::span(*data),
-+                                   &CreatePrivatePdfBackup);
-+}
-+
-+void FinishDocumentWrite(base::OnceClosure notify_saved,
-+                         PrinterHandler::PrintCallback print_callback,
-+                         bool saved) {
-+  if (saved) {
-+    std::move(notify_saved).Run();
-+  }
-+  if (print_callback) {
-+    std::move(print_callback).Run(saved ? base::Value()
-+                                       : base::Value("PDFPrintFailed"));
-+  }
-+}
-+#else
- // Callback that stores a PDF file on disk.
- void PrintToPdfCallback(scoped_refptr<base::RefCountedMemory> data,
-                         const base::FilePath& path) {
-   download::WriteFileAtomicallyWithPermissions(path, *data);
- }
-+#endif
- 
- // Callback that runs after `PrintToPdfCallback()` returns.
- void OnPdfPrintedCallback(const AccountId& account_id,
-@@ -291,6 +339,10 @@ void PdfPrinterHandler::StartPrint(
-   print_data_ = print_data;
-   if (!print_to_pdf_path_.empty()) {
-     // User has already selected a path, no need to show the dialog again.
-+#if BUILDFLAG(IS_OHOS)
-+    CHECK(!print_callback_, base::NotFatalUntil::M162);
-+    print_callback_ = std::move(callback);
-+#endif
-     PostPrintToPdfTask();
-     return;
-   }
-@@ -480,6 +532,16 @@ void PdfPrinterHandler::PostPrintToPdfTask() {
-   const base::TaskPriority task_priority =
-       SilentPrintingEnabled() ? base::TaskPriority::BEST_EFFORT
-                               : base::TaskPriority::USER_VISIBLE;
-+#if BUILDFLAG(IS_OHOS)
-+  auto notify_saved = base::BindOnce(&OnPdfPrintedCallback, GetAccountId(profile_),
-+                                     print_to_pdf_path_, std::move(pdf_file_saved_closure_));
-+  base::ThreadPool::PostTaskAndReplyWithResult(
-+      FROM_HERE, {base::MayBlock(), task_priority},
-+      base::BindOnce(&WritePdfToSelectedDocument, print_data_, print_to_pdf_path_),
-+      base::BindOnce(&FinishDocumentWrite, std::move(notify_saved),
-+                     std::move(print_callback_)));
-+  print_to_pdf_path_.clear();
-+#else
-   base::ThreadPool::PostTaskAndReply(
-       FROM_HERE, {base::MayBlock(), task_priority},
-       base::BindOnce(&PrintToPdfCallback, print_data_, print_to_pdf_path_),
-@@ -491,6 +553,7 @@ void PdfPrinterHandler::PostPrintToPdfTask() {
-   if (print_callback_) {
-     std::move(print_callback_).Run(base::Value());
-   }
-+#endif
- }
- 
- void PdfPrinterHandler::OnGotUniqueFileName(const base::FilePath& path) {
 diff --git a/chrome/browser/ui/webui/print_preview/print_preview_handler.cc b/chrome/browser/ui/webui/print_preview/print_preview_handler.cc
 index 2e6b0af9cd..fd608f29ec 100644
 --- a/chrome/browser/ui/webui/print_preview/print_preview_handler.cc
@@ -16285,6 +16752,458 @@ index ad0cfcdfd9..14dfaf290d 100644
  
  namespace web_app {
  
+diff --git a/chrome/browser/webauthn/authenticator_request_dialog_controller.cc b/chrome/browser/webauthn/authenticator_request_dialog_controller.cc
+index cbcde9c6e6..f8ccbf0591 100644
+--- a/chrome/browser/webauthn/authenticator_request_dialog_controller.cc
++++ b/chrome/browser/webauthn/authenticator_request_dialog_controller.cc
+@@ -3,6 +3,7 @@
+ // found in the LICENSE file.
+ 
+ #include "chrome/browser/webauthn/authenticator_request_dialog_controller.h"
++#include "device/fido/cable/phone_cable.h"
+ 
+ #include <algorithm>
+ #include <array>
+@@ -1100,6 +1101,12 @@ void AuthenticatorRequestDialogController::OnCableConnectingTimerComplete() {
+ 
+ void AuthenticatorRequestDialogController::EnsureBleAdapterIsPoweredAndContinue(
+     base::OnceClosure action) {
++  // On OHOS the QR sheet handles Bluetooth permission, power changes
++  // and retry. It withholds the QR until the scanner has started.
++  if (device::cablev2::phone::IsSupported() && model_->cable_qr_string) {
++    std::move(action).Run();
++    return;
++  }
+   after_ble_adapter_powered_ = std::move(action);
+   if (transport_availability_.ble_status ==
+       BleStatus::kPendingPermissionRequest) {
+diff --git a/chrome/browser/webauthn/chrome_authenticator_request_delegate.cc b/chrome/browser/webauthn/chrome_authenticator_request_delegate.cc
+index 6c8b888328..5f572bce46 100644
+--- a/chrome/browser/webauthn/chrome_authenticator_request_delegate.cc
++++ b/chrome/browser/webauthn/chrome_authenticator_request_delegate.cc
+@@ -16,6 +16,13 @@
+ #include <vector>
+ 
+ #include "base/check.h"
++#include "chrome/browser/ui/views/webauthn/ohos_passkey_picker.h"
++#include "chrome/browser/webauthn/authenticator_request_scheduler.h"
++#include "components/constrained_window/constrained_window_views.h"
++#include "content/public/browser/phone_passkey_offer.h"
++#include "ohos/adapter/device_user_auth/device_user_auth.h"
++#include "ui/base/models/dialog_model.h"
++#include "ui/views/widget/widget.h"
+ #include "base/check_op.h"
+ #include "base/compiler_specific.h"
+ #include "base/containers/span.h"
+@@ -130,6 +137,68 @@ using TransportAvailabilityInfo =
+ 
+ namespace {
+ 
++// The UI never receives the challenge, credential IDs or authenticator output.
++// Keep the chooser scoped to this tab and dismiss it when the request ends.
++class OhosPasskeyChooser final : public content::PhonePasskeyChooser {
++ public:
++  void Notify(content::WebContents* tab, const char* event) override {
++    ohos::adapter::device_user_auth::DeviceUserAuthAdapter::PasskeyNotice(event);
++  }
++
++  base::ScopedClosureRunner Choose(content::WebContents* tab,
++                                   const std::string& rp_id,
++                                   bool create,
++                                   bool system,
++                                   bool google,
++                                   bool external,
++                                   Reply reply) override {
++    auto* profile = Profile::FromBrowserContext(tab->GetBrowserContext());
++    if (create) {
++      google = google && profile->GetPrefs()->GetBoolean(
++          password_manager::prefs::kCredentialsEnableService) &&
++          profile->GetPrefs()->GetBoolean(
++              password_manager::prefs::kCredentialsEnablePasskeys);
++    } else if (google) {
++      auto* model = PasskeyModelFactory::GetForProfile(profile);
++      if (model && model->IsReady()) {
++        auto keys = model->GetPasskeys(
++            rp_id, webauthn::PasskeyModel::ShadowedCredentials::kExclude);
++        google = std::ranges::any_of(keys, [](const auto& credential) {
++          return !credential.hidden();
++        });
++      }
++    }
++    // Without a platform provider, leave device selection to Chromium.
++    if (!system || (!google && !external)) {
++      base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
++          FROM_HERE, base::BindOnce(std::move(reply),
++              system ? Destination::kSystem : Destination::kBrowser));
++      return {};
++    }
++    auto finish = base::BindRepeating(
++        [](std::shared_ptr<Reply> reply, Destination choice) {
++          if (*reply) {
++            base::SequencedTaskRunner::GetCurrentDefault()->PostTask(
++                FROM_HERE, base::BindOnce(std::move(*reply), choice));
++          }
++        }, std::make_shared<Reply>(std::move(reply)));
++    auto* request = AuthenticatorRequestScheduler::GetRequestDelegate(tab);
++    if (!request || request->dialog_model()->relying_party_id != rp_id) {
++      finish.Run(Destination::kCancel);
++      return {};
++    }
++    auto* widget = constrained_window::ShowWebModal(
++        ohos_passkey_picker::Build(request->dialog_model(), create, google,
++                                   external, finish),
++        tab);
++    return base::ScopedClosureRunner(base::BindOnce(
++        [](base::WeakPtr<views::Widget> widget) {
++          if (widget && !widget->IsClosed())
++            widget->Close();
++        }, widget->GetWeakPtr()));
++  }
++};
++
+ ChromeAuthenticatorRequestDelegate::TestObserver* g_observer = nullptr;
+ 
+ static constexpr char kGoogleRpId[] = "google.com";
+@@ -434,6 +503,11 @@ ChromeAuthenticatorRequestDelegate::ChromeAuthenticatorRequestDelegate(
+           GetRenderFrameHost())),
+       barrier_(
+           std::make_unique<UiReadinessBarrier>(this, dialog_model_.get())) {
++  auto* tab = content::WebContents::FromRenderFrameHost(render_frame_host);
++  if (tab && !content::PhonePasskeyChooser::For(tab)) {
++    content::PhonePasskeyChooser::Install(
++        tab, std::make_unique<OhosPasskeyChooser>());
++  }
+   dialog_model_->observers.AddObserver(this);
+   if (g_observer) {
+     g_observer->Created(this);
+@@ -710,6 +784,7 @@ void ChromeAuthenticatorRequestDelegate::ConfigureDiscoveries(
+     // Creating credentials in GPM can be disabled by policy, but get() is
+     // always allowed.
+     const bool enclave_create_enabled =
++        dialog_controller_->ui_presentation() != UIPresentation::kPasskeyUpgrade &&
+         profile()->GetPrefs()->GetBoolean(
+             password_manager::prefs::kCredentialsEnableService) &&
+         profile()->GetPrefs()->GetBoolean(
+diff --git a/chrome/browser/webauthn/enclave_manager.cc b/chrome/browser/webauthn/enclave_manager.cc
+index 4dbaf49411..cfc23da23b 100644
+--- a/chrome/browser/webauthn/enclave_manager.cc
++++ b/chrome/browser/webauthn/enclave_manager.cc
+@@ -58,6 +58,9 @@
+ #include "chrome/browser/browser_process.h"
+ #include "chrome/browser/webauthn/enclave_manager_interface.h"
+ #include "chrome/browser/webauthn/gpm_pin_crypto.h"
++#include "chrome/browser/webauthn/phone_gpm_uv.h"
++#include "ohos/adapter/device_user_auth/device_user_auth.h"
++#include "base/task/bind_post_task.h"
+ #include "chrome/browser/webauthn/proto/enclave_local_state.pb.h"
+ #include "chrome/browser/webauthn/unexportable_key_utils.h"
+ #include "chrome/browser/webauthn/webauthn_metrics_util.h"
+@@ -129,6 +132,30 @@ namespace enclave = device::enclave;
+ using trusted_vault::TrustedVaultKeyAndVersion;
+ using webauthn_pb::EnclaveLocalState;
+ 
++namespace chrome::phone_gpm {
++
++void Request(std::string operation, std::string alias, std::string data,
++             Reply callback) {
++  // AKI callbacks run on the ArkUI thread. Only resolve or dispose of the
++  // Chromium callback on its owning sequence, including the timeout path.
++  auto pending = std::make_shared<Reply>(std::move(callback));
++  auto deliver = base::BindRepeating(
++      [](std::shared_ptr<Reply> pending, std::string response) {
++        if (*pending)
++          std::move(*pending).Run(std::move(response));
++      }, pending);
++  base::SequencedTaskRunner::GetCurrentDefault()->PostDelayedTask(
++      FROM_HERE, base::BindOnce(deliver, std::string()), base::Seconds(90));
++  ohos::adapter::device_user_auth::DeviceUserAuthAdapter::VerifyPasskey(
++      base::Token::CreateRandom().ToString(), std::move(operation),
++      std::move(alias), std::move(data),
++      [reply = base::BindPostTaskToCurrentDefault(deliver)](std::string value) {
++        reply.Run(std::move(value));
++      });
++}
++
++}  // namespace chrome::phone_gpm
++
+ namespace {
+ 
+ std::string ToString(EnclaveManager::ActionForUMA action) {
+@@ -767,7 +794,7 @@ base::flat_set<GaiaId> GetGaiaIDs(
+ 
+ std::string UserVerifyingLabelToString(crypto::UserVerifyingKeyLabel label) {
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
+-    BUILDFLAG(IS_CHROMEOS)
++    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
+   return label;
+ #else
+   return std::string("placeholder");
+@@ -777,7 +804,7 @@ std::string UserVerifyingLabelToString(crypto::UserVerifyingKeyLabel label) {
+ std::optional<crypto::UserVerifyingKeyLabel> UserVerifyingKeyLabelFromString(
+     std::string saved_label) {
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
+-    BUILDFLAG(IS_CHROMEOS)
++    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
+   return saved_label;
+ #else
+   return std::nullopt;
+@@ -979,38 +1006,9 @@ base::flat_map<int32_t, std::vector<uint8_t>> GetNewSecretsToStore(
+   return new_secrets;
+ }
+ 
+-#if BUILDFLAG(IS_CHROMEOS)
+-UserVerifyingKeyProviderConfigChromeos MakeUserVerifyingKeyConfig(
+-    EnclaveManager::UVKeyOptions options) {
+-  UserVerifyingKeyProviderConfigChromeos config{options.dialog_controller,
+-                                                /*window=*/nullptr,
+-                                                options.rp_id};
+-  if (options.render_frame_host_id) {
+-    auto* rfh = content::RenderFrameHost::FromID(options.render_frame_host_id);
+-    // This is ultimately invoked from GpmEnclaveController, which can't outlive
+-    // the RFH where the request originated.
+-    CHECK(rfh);
+-    config.window = rfh->GetNativeView()->GetToplevelWindow();
+-  }
+-  return config;
+-}
+-#else
+-crypto::UserVerifyingKeyProvider::Config MakeUserVerifyingKeyConfig(
+-    EnclaveManager::UVKeyOptions options) {
+-  crypto::UserVerifyingKeyProvider::Config config;
+-#if BUILDFLAG(IS_MAC)
+-  config.keychain_access_group =
+-      EnclaveManager::kEnclaveKeysKeychainAccessGroup;
+-  config.lacontext = std::move(options.local_auth_token);
+-#endif  // BUILDFLAG(IS_MAC)
+-  return config;
+-}
+-#endif
+-
+ std::unique_ptr<crypto::UserVerifyingKeyProvider>
+ GetUserVerifyingKeyProviderForSigning(EnclaveManager::UVKeyOptions options) {
+-  return GetWebAuthnUserVerifyingKeyProvider(
+-      MakeUserVerifyingKeyConfig(std::move(options)));
++  return std::make_unique<chrome::phone_gpm::Provider>();
+ }
+ 
+ std::unique_ptr<crypto::UserVerifyingKeyProvider>
+@@ -1018,8 +1016,7 @@ GetUserVerifyingKeyProviderForCreateAndDeleteOnly() {
+   // Passing an empty UVKeyOptions suffices to call
+   // `GenerateUserVerifyingSigningKey()` and `DeleteUserVerifyingSigningKey()`,
+   // but you must not attempt to generate a signature.
+-  return GetWebAuthnUserVerifyingKeyProvider(
+-      MakeUserVerifyingKeyConfig(EnclaveManager::UVKeyOptions{}));
++  return std::make_unique<chrome::phone_gpm::Provider>();
+ }
+ 
+ std::pair<int32_t, std::vector<uint8_t>> GetCurrentWrappedSecretForUser(
+@@ -3596,7 +3593,7 @@ void EnclaveManager::GetIdentityKeyForSignature(
+                  unexportable_keys::RefCountedUnexportableSigningKey>)>
+              callback,
+          std::unique_ptr<crypto::UnexportableSigningKey> key) {
+-        if (!enclave_manager ||
++        if (!enclave_manager || !enclave_manager->primary_account_info_ ||
+             enclave_manager->primary_account_info_->account_id != account_id) {
+           std::move(callback).Run(nullptr);
+           return;
+@@ -3737,7 +3734,7 @@ void EnclaveManager::GetUserVerifyingKeyForSignature(
+              callback,
+          base::expected<std::unique_ptr<crypto::UserVerifyingSigningKey>,
+                         crypto::UserVerifyingKeyCreationError> maybe_key) {
+-        if (!enclave_manager ||
++        if (!enclave_manager || !enclave_manager->primary_account_info_ ||
+             enclave_manager->primary_account_info_->account_id != account_id) {
+           FIDO_LOG(ERROR) << "Primary user no longer available for UV key "
+                              "signature generation";
+@@ -3747,7 +3744,13 @@ void EnclaveManager::GetUserVerifyingKeyForSignature(
+         if (!maybe_key.has_value()) {
+           FIDO_LOG(ERROR) << "UV key retrieval failed with error "
+                           << static_cast<int>(maybe_key.error());
+-          enclave_manager->ClearRegistration();
++          // A locked or unavailable HUKS key must not remove the PIN path.
++          std::move(callback).Run(nullptr);
++          return;
++        }
++        if (!enclave_manager->user_ ||
++            enclave_manager->user_->uv_public_key() !=
++                VecToString(maybe_key.value()->GetPublicKey())) {
+           std::move(callback).Run(nullptr);
+           return;
+         }
+@@ -4039,7 +4042,7 @@ EnclaveManager::UvKeyState EnclaveManager::uv_key_state(
+     PlatformUvSupport platform_uv_support) const {
+   CHECK(IsReady());
+ 
+-  if (base::FeatureList::IsEnabled(
++  if (has_wrapped_pin() || base::FeatureList::IsEnabled(
+           device::kWebAuthnCreatePinWhenSystemUvDisabled)) {
+     if (platform_uv_support == PlatformUvSupport::kNoUvKey) {
+       // Cannot use any UV keys if there is no UV key support.
+@@ -4114,19 +4117,7 @@ void EnclaveManager::RecoverWithICloudKeychain(
+ 
+ // static
+ void EnclaveManager::AreUserVerifyingKeysSupported(Callback callback) {
+-  if (base::FeatureList::IsEnabled(
+-          device::kWebAuthnUseInsecureSoftwareUnexportableKeys)) {
+-    base::SingleThreadTaskRunner::GetCurrentDefault()->PostTask(
+-        FROM_HERE, base::BindOnce(std::move(callback), true));
+-    return;
+-  }
+-#if BUILDFLAG(IS_CHROMEOS)
+-  // ChromeOS doesn't have HW-backed UV keys, but uses a software provider.
+-  std::move(callback).Run(true);
+-#else
+-  crypto::AreUserVerifyingKeysSupported(
+-      MakeUserVerifyingKeyConfig(/*options=*/{}), std::move(callback));
+-#endif
++  chrome::phone_gpm::CheckSupport(std::move(callback));
+ }
+ 
+ std::unique_ptr<signin::PrimaryAccountAccessTokenFetcher>
+diff --git a/chrome/browser/webauthn/phone_gpm_uv.h b/chrome/browser/webauthn/phone_gpm_uv.h
+new file mode 100644
+index 0000000000..b30ca6dac1
+--- /dev/null
++++ b/chrome/browser/webauthn/phone_gpm_uv.h
+@@ -0,0 +1,138 @@
++// Copyright 2026 The Chromium Authors
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++#ifndef CHROME_BROWSER_WEBAUTHN_PHONE_GPM_UV_H_
++#define CHROME_BROWSER_WEBAUTHN_PHONE_GPM_UV_H_
++
++#include <algorithm>
++#include <memory>
++#include <string>
++#include <vector>
++
++#include "base/base64.h"
++#include "base/functional/bind.h"
++#include "base/token.h"
++#include "crypto/ecdsa_utils.h"
++#include "crypto/keypair.h"
++#include "crypto/sign.h"
++#include "crypto/user_verifying_key.h"
++
++namespace chrome::phone_gpm {
++
++// The UI bridge carries only opaque key names, SPKIs, challenges and signatures.
++// Auth tokens stay in the HUKS session. A success boolean cannot sign a request.
++using Reply = base::OnceCallback<void(std::string)>;
++void Request(std::string operation, std::string alias, std::string data,
++             Reply callback);
++
++inline void CheckSupport(base::OnceCallback<void(bool)> callback) {
++  Request("available", {}, {}, base::BindOnce(
++      [](base::OnceCallback<void(bool)> done, std::string response) {
++        std::move(done).Run(response == "yes");
++      }, std::move(callback)));
++}
++
++class SigningKey final : public crypto::UserVerifyingSigningKey {
++ public:
++  SigningKey(std::string alias, std::vector<uint8_t> spki)
++      : alias_(std::move(alias)), spki_(std::move(spki)) {}
++
++  const crypto::UserVerifyingKeyLabel& GetKeyLabel() const override {
++    return alias_;
++  }
++
++  std::vector<uint8_t> GetPublicKey() const override { return spki_; }
++
++  // Keep Chromium's conservative default for IsHardwareBacked(). Having the
++  // HUKS API alone does not attest a particular device's hardware security.
++  void Sign(base::span<const uint8_t> data,
++            UserVerifyingKeySignatureCallback callback) override {
++    using Error = crypto::UserVerifyingKeySigningError;
++    if (data.size() != 64) {
++      std::move(callback).Run(base::unexpected(Error::kPlatformApiError));
++      return;
++    }
++    Request("sign", alias_, base::Base64Encode(data),
++            base::BindOnce(&SigningKey::Finish, spki_,
++                           std::vector<uint8_t>(data.begin(), data.end()),
++                           std::move(callback)));
++  }
++
++ private:
++  static void Finish(std::vector<uint8_t> spki, std::vector<uint8_t> data,
++                     UserVerifyingKeySignatureCallback callback,
++                     std::string response) {
++    using Error = crypto::UserVerifyingKeySigningError;
++    auto key = crypto::keypair::PublicKey::FromSubjectPublicKeyInfo(spki);
++    auto signature = base::Base64Decode(response);
++    if (key && key->IsEcP256() && signature) {
++      if (signature->size() == 64) {
++        signature = crypto::ConvertEcdsaRawSignatureToDer(*key, *signature);
++      }
++      if (signature && crypto::sign::Verify(crypto::sign::ECDSA_SHA256, *key,
++                                           data, *signature)) {
++        std::move(callback).Run(std::move(*signature));
++        return;
++      }
++    }
++    std::move(callback).Run(base::unexpected(response == "cancel"
++        ? Error::kUserCancellation : Error::kPlatformApiError));
++  }
++
++  const std::string alias_;
++  const std::vector<uint8_t> spki_;
++};
++
++class Provider final : public crypto::UserVerifyingKeyProvider {
++ public:
++  void GenerateUserVerifyingSigningKey(
++      base::span<const crypto::sign::SignatureKind> algorithms,
++      UserVerifyingKeyCreationCallback callback) override {
++    if (!std::ranges::contains(algorithms, crypto::sign::ECDSA_SHA256)) {
++      std::move(callback).Run(base::unexpected(
++          crypto::UserVerifyingKeyCreationError::kNoMatchingAlgorithm));
++      return;
++    }
++    Read("create", "gpm_uv_" + base::Token::CreateRandom().ToString(),
++         std::move(callback));
++  }
++
++  void GetUserVerifyingSigningKey(
++      std::string alias, UserVerifyingKeyCreationCallback callback) override {
++    Read("get", std::move(alias), std::move(callback));
++  }
++
++  void DeleteUserVerifyingKey(std::string alias,
++                              base::OnceCallback<void(bool)> callback) override {
++    Request("delete", std::move(alias), {}, base::BindOnce(
++        [](base::OnceCallback<void(bool)> done, std::string result) {
++          std::move(done).Run(result == "yes");
++        }, std::move(callback)));
++  }
++
++ private:
++  static void Read(std::string operation, std::string alias,
++                   UserVerifyingKeyCreationCallback callback) {
++    Request(operation, alias, {}, base::BindOnce(
++        [](std::string name, UserVerifyingKeyCreationCallback done,
++           std::string response) {
++          auto spki = base::Base64Decode(response);
++          if (spki) {
++            auto key = crypto::keypair::PublicKey::FromSubjectPublicKeyInfo(*spki);
++            if (key && key->IsEcP256()) {
++              std::unique_ptr<crypto::UserVerifyingSigningKey> result =
++                  std::make_unique<SigningKey>(std::move(name), std::move(*spki));
++              std::move(done).Run(std::move(result));
++              return;
++            }
++          }
++          std::move(done).Run(base::unexpected(
++              crypto::UserVerifyingKeyCreationError::kPlatformApiError));
++        }, alias, std::move(callback)));
++  }
++};
++
++}  // namespace chrome::phone_gpm
++
++#endif  // CHROME_BROWSER_WEBAUTHN_PHONE_GPM_UV_H_
 diff --git a/chrome/chrome_paks.gni b/chrome/chrome_paks.gni
 index 918f760012..3fe5498fed 100644
 --- a/chrome/chrome_paks.gni
@@ -17573,6 +18492,239 @@ index 14cdd3f487..3d076c3698 100644
  #if BUILDFLAG(ENABLE_MEDIA_REMOTING_REDIRECTION)
    services.Add(RunRedirectionService);
  #endif  // BUILDFLAG(ENABLE_MEDIA_REMOTING_REDIRECTION)
+diff --git a/chrome/browser/resources/print_preview/ui/app.ts b/chrome/browser/resources/print_preview/ui/app.ts
+index 29e6c99e1a..6aa28c280f 100644
+--- a/chrome/browser/resources/print_preview/ui/app.ts
++++ b/chrome/browser/resources/print_preview/ui/app.ts
+@@ -376,7 +376,7 @@ export class PrintPreviewAppElement extends PrintPreviewAppElementBase {
+               this.destination_, this.openPdfInPreview_,
+               this.showSystemDialogBeforePrint_));
+       const onError = this.destination_.type === PrinterType.PDF_PRINTER ?
+-          this.onFileSelectionCancel_.bind(this) :
++          this.onPdfPrintError_.bind(this) :
+           this.onPrintFailed_.bind(this);
+       whenPrintDone.then(this.close_.bind(this), onError);
+     }
+@@ -410,7 +410,11 @@ export class PrintPreviewAppElement extends PrintPreviewAppElementBase {
+     }
+   }
+ 
+-  private onFileSelectionCancel_() {
++  private onPdfPrintError_(reason: string|number) {
++    if (reason === 'PDFPrintFailed') {
++      this.onPrintFailed_(reason);
++      return;
++    }
+     this.$.state.transitTo(State.READY);
+   }
+ 
+diff --git a/chrome/browser/ui/webui/print_preview/granted_pdf_writer_ohos.h b/chrome/browser/ui/webui/print_preview/granted_pdf_writer_ohos.h
+new file mode 100644
+index 0000000000..ec62afcaa5
+--- /dev/null
++++ b/chrome/browser/ui/webui/print_preview/granted_pdf_writer_ohos.h
+@@ -0,0 +1,94 @@
++// Copyright 2026 The Chromium Authors
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++#ifndef CHROME_BROWSER_UI_WEBUI_PRINT_PREVIEW_GRANTED_PDF_WRITER_OHOS_H_
++#define CHROME_BROWSER_UI_WEBUI_PRINT_PREVIEW_GRANTED_PDF_WRITER_OHOS_H_
++
++#include <errno.h>
++#include <fcntl.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++#include <algorithm>
++#include <array>
++#include <cstdint>
++#include <span>
++
++namespace printing::ohos_pdf {
++
++inline bool WriteBytes(int fd, off_t offset, std::span<const uint8_t> bytes) {
++  while (!bytes.empty()) {
++    ssize_t count = pwrite(fd, bytes.data(),
++                           std::min<size_t>(bytes.size(), 1024 * 1024), offset);
++    if (count < 0 && errno == EINTR) {
++      continue;
++    }
++    if (count <= 0) {
++      return false;
++    }
++    offset += count;
++    bytes = bytes.subspan(static_cast<size_t>(count));
++  }
++  return true;
++}
++
++inline bool CopyBytes(int from, int to, off_t length) {
++  std::array<uint8_t, 32768> buffer;
++  for (off_t position = 0; position < length;) {
++    ssize_t count = pread(from, buffer.data(),
++                          std::min<off_t>(length - position, buffer.size()),
++                          position);
++    if (count < 0 && errno == EINTR) {
++      continue;
++    }
++    if (count <= 0 || !WriteBytes(to, position, std::span(buffer).first(
++                                      static_cast<size_t>(count)))) {
++      return false;
++    }
++    position += count;
++  }
++  return true;
++}
++
++// DocumentViewPicker grants the selected file, not necessarily its directory.
++// Do not create, unlink or truncate the destination before securing its data.
++inline bool WriteGrantedPdf(const char* path, std::span<const uint8_t> data,
++                            int (*create_private_backup)()) {
++  if (data.empty()) {
++    return false;
++  }
++  int fd = open(path, O_RDWR | O_CLOEXEC | O_NOFOLLOW);
++  if (fd < 0) {
++    fd = open(path, O_WRONLY | O_CLOEXEC | O_NOFOLLOW);
++  }
++  if (fd < 0) {
++    return false;
++  }
++  struct stat info;
++  bool ready = fstat(fd, &info) == 0 && S_ISREG(info.st_mode);
++  int backup = -1;
++  if (ready && info.st_size > 0) {
++    backup = create_private_backup();
++    ready = backup >= 0 && CopyBytes(fd, backup, info.st_size) &&
++            fsync(backup) == 0;
++  }
++  bool saved = false;
++  if (ready) {
++    saved = WriteBytes(fd, 0, data) && ftruncate(fd, data.size()) == 0 &&
++            fsync(fd) == 0;
++    if (!saved && (info.st_size == 0 || CopyBytes(backup, fd, info.st_size))) {
++      if (ftruncate(fd, info.st_size) == 0) {
++        fsync(fd);
++      }
++    }
++  }
++  if (backup >= 0) {
++    close(backup);
++  }
++  return close(fd) == 0 && saved;
++}
++
++}  // namespace printing::ohos_pdf
++
++#endif  // CHROME_BROWSER_UI_WEBUI_PRINT_PREVIEW_GRANTED_PDF_WRITER_OHOS_H_
+diff --git a/chrome/browser/ui/webui/print_preview/pdf_printer_handler.cc b/chrome/browser/ui/webui/print_preview/pdf_printer_handler.cc
+index 2db770cbfe..9f6af2147b 100644
+--- a/chrome/browser/ui/webui/print_preview/pdf_printer_handler.cc
++++ b/chrome/browser/ui/webui/print_preview/pdf_printer_handler.cc
+@@ -50,6 +50,12 @@
+ #include "ui/shell_dialogs/selected_file_info.h"
+ #include "url/gurl.h"
+ 
++#if BUILDFLAG(IS_OHOS)
++#include "base/no_destructor.h"
++#include "base/synchronization/lock.h"
++#include "chrome/browser/ui/webui/print_preview/granted_pdf_writer_ohos.h"
++#endif
++
+ #if BUILDFLAG(IS_MAC)
+ #include "chrome/common/printing/printer_capabilities_mac.h"
+ #endif
+@@ -181,11 +187,53 @@ base::DictValue GetPdfCapabilities(
+   return std::move(capabilities).TakeDict();
+ }
+ 
++#if BUILDFLAG(IS_OHOS)
++int CreatePrivatePdfBackup() {
++  base::FilePath directory;
++  base::FilePath path;
++  if (!base::GetTempDir(&directory)) {
++    return -1;
++  }
++  auto fd = base::CreateAndOpenFdForTemporaryFileInDir(directory, {}, &path);
++  if (!fd.is_valid() || !base::DeleteFile(path)) {
++    return -1;
++  }
++  return fd.release();
++}
++
++bool WritePdfToSelectedDocument(scoped_refptr<base::RefCountedMemory> data,
++                                const base::FilePath& path) {
++  if (!data || !data->size()) {
++    return false;
++  }
++  // Two previews can target the same document while a save is in progress.
++  static base::NoDestructor<base::Lock> lock;
++  base::AutoLock guard(*lock);
++  if (download::WriteFileAtomicallyWithPermissions(path, *data)) {
++    return true;
++  }
++  return ohos_pdf::WriteGrantedPdf(path.value().c_str(), std::span(*data),
++                                   &CreatePrivatePdfBackup);
++}
++
++void FinishDocumentWrite(base::OnceClosure notify_saved,
++                         PrinterHandler::PrintCallback print_callback,
++                         bool saved) {
++  if (saved) {
++    std::move(notify_saved).Run();
++  }
++  if (print_callback) {
++    std::move(print_callback).Run(saved ? base::Value()
++                                       : base::Value("PDFPrintFailed"));
++  }
++}
++#else
+ // Callback that stores a PDF file on disk.
+ void PrintToPdfCallback(scoped_refptr<base::RefCountedMemory> data,
+                         const base::FilePath& path) {
+   download::WriteFileAtomicallyWithPermissions(path, *data);
+ }
++#endif
+ 
+ // Callback that runs after `PrintToPdfCallback()` returns.
+ void OnPdfPrintedCallback(const AccountId& account_id,
+@@ -291,6 +339,10 @@ void PdfPrinterHandler::StartPrint(
+   print_data_ = print_data;
+   if (!print_to_pdf_path_.empty()) {
+     // User has already selected a path, no need to show the dialog again.
++#if BUILDFLAG(IS_OHOS)
++    CHECK(!print_callback_, base::NotFatalUntil::M162);
++    print_callback_ = std::move(callback);
++#endif
+     PostPrintToPdfTask();
+     return;
+   }
+@@ -480,6 +532,16 @@ void PdfPrinterHandler::PostPrintToPdfTask() {
+   const base::TaskPriority task_priority =
+       SilentPrintingEnabled() ? base::TaskPriority::BEST_EFFORT
+                               : base::TaskPriority::USER_VISIBLE;
++#if BUILDFLAG(IS_OHOS)
++  auto notify_saved = base::BindOnce(&OnPdfPrintedCallback, GetAccountId(profile_),
++                                     print_to_pdf_path_, std::move(pdf_file_saved_closure_));
++  base::ThreadPool::PostTaskAndReplyWithResult(
++      FROM_HERE, {base::MayBlock(), task_priority},
++      base::BindOnce(&WritePdfToSelectedDocument, print_data_, print_to_pdf_path_),
++      base::BindOnce(&FinishDocumentWrite, std::move(notify_saved),
++                     std::move(print_callback_)));
++  print_to_pdf_path_.clear();
++#else
+   base::ThreadPool::PostTaskAndReply(
+       FROM_HERE, {base::MayBlock(), task_priority},
+       base::BindOnce(&PrintToPdfCallback, print_data_, print_to_pdf_path_),
+@@ -491,6 +553,7 @@ void PdfPrinterHandler::PostPrintToPdfTask() {
+   if (print_callback_) {
+     std::move(print_callback_).Run(base::Value());
+   }
++#endif
+ }
+ 
+ void PdfPrinterHandler::OnGotUniqueFileName(const base::FilePath& path) {
 diff --git a/chrome/browser/ui/views/tabs/tab_container.cc b/chrome/browser/ui/views/tabs/tab_container.cc
 index 77a9f492c7e996e0081e98e49c0998d66f67331c..8fc0f5860d2d0e506d2f96eb478f6f81a9a0ffbb 100644
 --- a/chrome/browser/ui/views/tabs/tab_container.cc
