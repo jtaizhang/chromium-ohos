@@ -153449,6 +153449,31 @@ index 07bc991019..30d3af77dd 100644
    return true;
  #else
    return false;
+diff --git a/media/mojo/clients/mojo_gpu_video_accelerator_factories.cc b/media/mojo/clients/mojo_gpu_video_accelerator_factories.cc
+index d1c7b0b449..613ddb7574 100644
+--- a/media/mojo/clients/mojo_gpu_video_accelerator_factories.cc
++++ b/media/mojo/clients/mojo_gpu_video_accelerator_factories.cc
+@@ -333,14 +333,16 @@ MojoGpuVideoAcceleratorFactories::VideoFrameOutputFormat(
+     return OutputFormat::NV12;
+   }
+
+-  // For ChromeOS, if above hardware support for NV12 is not present then
+-  // fallback to pixel upload.
+-#if !BUILDFLAG(IS_CHROMEOS)
++  // Fall back to pixel upload on ChromeOS and OHOS unless NV12 sampling
++  // was advertised above. On OHOS, support for individual RG textures
++  // does not imply that the GPU process can import a CPU-mappable NV12
++  // buffer. A failed import loses the context when video playback resumes.
++#if !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_OHOS)
+   if (capabilities.texture_rg) {
+     // Use NV12 for Mac, Windows, Linux and CastOS platforms.
+     return OutputFormat::NV12;
+   }
+-#endif  // !BUILDFLAG(IS_CHROMEOS)
++#endif  // !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_OHOS)
+
+   return OutputFormat::UNDEFINED;
+ #endif  // BUILDFLAG(IS_FUCHSIA)
 diff --git a/media/mojo/clients/mojo_video_decoder.cc b/media/mojo/clients/mojo_video_decoder.cc
 index 87d3d52cd2..2583d34623 100644
 --- a/media/mojo/clients/mojo_video_decoder.cc
