@@ -46,6 +46,30 @@ index cada4d794b..fc8b784f0c 100644
    proto_library("font_unique_name_table_proto") {
      sources = [ "font_unique_name_lookup/font_unique_name_table.proto" ]
    }
+diff --git a/third_party/blink/public/mojom/frame_sinks/embedded_frame_sink.mojom b/third_party/blink/public/mojom/frame_sinks/embedded_frame_sink.mojom
+index 65e05e4345..77469fbe6a 100644
+--- a/third_party/blink/public/mojom/frame_sinks/embedded_frame_sink.mojom
++++ b/third_party/blink/public/mojom/frame_sinks/embedded_frame_sink.mojom
+@@ -34,7 +34,19 @@ interface EmbeddedFrameSinkClient {
+ // for the embedder and then call CreateCompositorFrameSink() to get the
+ // embedded CompositorFrameSink. The EmbeddedFrameSinkClient will be notified
+ // about surface activations.
++[EnableIf=is_ohos]
++interface CoveredVideoFrameClient {
++  // True when the desktop is revealing the window. The page visibility
++  // notification may still be in transit to the renderer.
++  Release(bool revealing);
++};
++
+ interface EmbeddedFrameSinkProvider {
++  // Reject by dropping the client, or retain it for the covered window.
++  [EnableIf=is_ohos]
++  HoldLastVideoFrame(viz.mojom.FrameSinkId id,
++                     pending_remote<CoveredVideoFrameClient> client);
++
+   // Registers an embedded frame sink for |frame_sink_id|. The FrameSinkId of
+   // the parent must be specified at this time.
+   RegisterEmbeddedFrameSink(viz.mojom.FrameSinkId parent_frame_sink_id,
 diff --git a/third_party/blink/renderer/core/execution_context/navigator_base.cc b/third_party/blink/renderer/core/execution_context/navigator_base.cc
 index 83f427c5ec..7cd6946f04 100644
 --- a/third_party/blink/renderer/core/execution_context/navigator_base.cc
@@ -776,6 +800,203 @@ index 91aeebfea8..db58a1cebd 100644
    std::optional<Resource> resource =
        AcquireCachedResource(size, format, alpha_type, color_space);
    if (!resource) {
+diff --git a/third_party/blink/renderer/platform/graphics/test/mock_embedded_frame_sink_provider.h b/third_party/blink/renderer/platform/graphics/test/mock_embedded_frame_sink_provider.h
+index 4ad4d57f5f..732174b85b 100644
+--- a/third_party/blink/renderer/platform/graphics/test/mock_embedded_frame_sink_provider.h
++++ b/third_party/blink/renderer/platform/graphics/test/mock_embedded_frame_sink_provider.h
+@@ -28,6 +28,11 @@ class MockEmbeddedFrameSinkProvider
+     : public mojom::blink::EmbeddedFrameSinkProvider {
+  public:
+   // EmbeddedFrameSinkProvider implementation.
++#if BUILDFLAG(IS_OHOS)
++  void HoldLastVideoFrame(
++      const viz::FrameSinkId&,
++      mojo::PendingRemote<mojom::blink::CoveredVideoFrameClient>) override {}
++#endif
+   MOCK_METHOD3(
+       RegisterEmbeddedFrameSink,
+       void(const viz::FrameSinkId&,
+diff --git a/third_party/blink/renderer/platform/graphics/video_frame_submitter.cc b/third_party/blink/renderer/platform/graphics/video_frame_submitter.cc
+index 6d0152472e..0bfd888761 100644
+--- a/third_party/blink/renderer/platform/graphics/video_frame_submitter.cc
++++ b/third_party/blink/renderer/platform/graphics/video_frame_submitter.cc
+@@ -4,6 +4,12 @@
+ 
+ #include "third_party/blink/renderer/platform/graphics/video_frame_submitter.h"
+ 
++#if BUILDFLAG(IS_OHOS)
++#include <deviceinfo.h>
++#include <string_view>
++#endif
++
++
+ #include <cmath>
+ #include <optional>
+ #include <utility>
+@@ -183,6 +189,9 @@ VideoFrameSubmitter::~VideoFrameSubmitter() {
+ }
+ 
+ void VideoFrameSubmitter::StopUsingProvider() {
++#if BUILDFLAG(IS_OHOS)
++  frame_hold_.reset();
++#endif
+   DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
+   if (is_rendering_)
+     StopRendering();
+@@ -298,6 +307,22 @@ void VideoFrameSubmitter::SetIsSurfaceVisible(bool is_visible) {
+ 
+ void VideoFrameSubmitter::SetIsPageVisible(bool is_visible) {
+   DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
++#if BUILDFLAG(IS_OHOS)
++  if (is_visible && !is_page_visible_ && is_rendering_ &&
++      video_frame_provider_ && compositor_frame_sink_ && is_surface_visible_) {
++    static const bool desktop = [] {
++      const char* type = OH_GetDeviceType();
++      return type && std::string_view(type) == "2in1";
++    }();
++    if (desktop) {
++      // UpdateSubmissionState can submit synchronously. Refresh the frame
++      // first, using the same display window as a normal foreground tick.
++      const base::TimeTicks now = base::TimeTicks::Now();
++      const base::TimeDelta tick = viz::BeginFrameArgs::DefaultInterval();
++      video_frame_provider_->UpdateCurrentFrame(now + tick, now + 2 * tick);
++    }
++  }
++#endif
+   is_page_visible_ = is_visible;
+   UpdateSubmissionState();
+ }
+@@ -315,6 +340,9 @@ void VideoFrameSubmitter::SetForceSubmit(bool force_submit) {
+ }
+ 
+ void VideoFrameSubmitter::OnContextLost() {
++#if BUILDFLAG(IS_OHOS)
++  frame_hold_.reset();
++#endif
+   DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
+   receiver_.reset();
+ 
+@@ -500,6 +528,27 @@ void VideoFrameSubmitter::OnBeginFrame(
+   base::TimeTicks deadline_min = args.frame_time + vsync_interval;
+   base::TimeTicks deadline_max =
+       args.frame_time + args.interval + vsync_interval;
++#if BUILDFLAG(IS_OHOS)
++  // A covered desktop window can receive one BeginFrame per second.
++  // Its scheduling interval is unsuitable as a predicted display delay:
++  // the user can activate the window before that interval has elapsed.
++  if (args.interval >= base::Milliseconds(100) ||
++      vsync_interval >= base::Milliseconds(100)) {
++    static const bool is_desktop = [] {
++      const char* type = OH_GetDeviceType();
++      return type && std::string_view(type) == "2in1";
++    }();
++    if (is_desktop) {
++      const base::TimeDelta interval =
++          std::min(vsync_interval, viz::BeginFrameArgs::DefaultInterval());
++      deadline_min = args.frame_time + interval;
++      deadline_max = deadline_min + interval;
++      TRACE_EVENT2("media", "OHOS.ThrottledVideoDeadline", "interval_ms",
++                   args.interval.InMilliseconds(), "display_interval_ms",
++                   interval.InMilliseconds());
++    }
++  }
++#endif
+   // Default expected display time for tracing: the end of the BeginFrame
+   // deadline window (two intervals after frame_time). This is unrelated to how
+   // |average_delta_between_receive_and_present_| is computed: that EMA is built
+@@ -703,6 +752,11 @@ void VideoFrameSubmitter::StartSubmitting() {
+ 
+ void VideoFrameSubmitter::UpdateSubmissionState() {
+   DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
++#if BUILDFLAG(IS_OHOS)
++  if (ShouldSubmit() || is_page_visible_) {
++    frame_hold_.reset();
++  }
++#endif
+   if (!compositor_frame_sink_)
+     return;
+   const auto is_driving_frame_updates = IsDrivingFrameUpdates();
+@@ -765,8 +819,45 @@ void VideoFrameSubmitter::SubmitEmptyFrameIfNeeded() {
+   if (frame_size_.IsEmpty())
+     return;
+ 
++#if BUILDFLAG(IS_OHOS)
++  // A muted player may already have stopped rendering in response to being
++  // hidden. What matters here is whether there is a real image to preserve.
++  if (!is_page_visible_ && video_frame_provider_ && last_frame_id_ &&
++      (is_surface_visible_ || frame_hold_.is_bound())) {
++    if (!frame_hold_.is_bound()) {
++      mojo::Remote<mojom::blink::EmbeddedFrameSinkProvider> provider;
++      Platform::Current()->GetBrowserInterfaceBroker()->GetInterface(
++          provider.BindNewPipeAndPassReceiver());
++      provider->HoldLastVideoFrame(frame_sink_id_,
++                                   frame_hold_.BindNewPipeAndPassRemote());
++      frame_hold_.set_disconnect_handler(base::BindOnce(
++          &VideoFrameSubmitter::Release,
++          weak_ptr_factory_.GetWeakPtr(), false));
++    }
++    return;
++  }
++#endif
++  SubmitEmptyFrame();
++}
++
++#if BUILDFLAG(IS_OHOS)
++void VideoFrameSubmitter::Release(bool revealing) {
++  frame_hold_.reset();
++  if (!compositor_frame_sink_ || ShouldSubmit() || !last_frame_id_) {
++    return;
++  }
++  if (revealing) {
++    // The browser starts revealing the window before the renderer receives
++    // the page visibility IPC. Allow the normal foreground submit to win.
++    empty_frame_timer_.Start(
++        FROM_HERE, base::Milliseconds(500),
++        base::BindOnce(&VideoFrameSubmitter::SubmitEmptyFrameIfNeeded,
++                       base::Unretained(this)));
++    return;
++  }
+   SubmitEmptyFrame();
+ }
++#endif
+ 
+ bool VideoFrameSubmitter::SubmitFrame(
+     const viz::BeginFrameAck& begin_frame_ack,
+@@ -998,6 +1089,9 @@ viz::CompositorFrame VideoFrameSubmitter::CreateCompositorFrame(
+ }
+ 
+ void VideoFrameSubmitter::GenerateNewSurfaceId() {
++#if BUILDFLAG(IS_OHOS)
++  frame_hold_.reset();
++#endif
+   last_frame_id_.reset();
+ 
+   // We need a new id in the event of context loss.
+diff --git a/third_party/blink/renderer/platform/graphics/video_frame_submitter.h b/third_party/blink/renderer/platform/graphics/video_frame_submitter.h
+index 9fc3564382..9d2310c337 100644
+--- a/third_party/blink/renderer/platform/graphics/video_frame_submitter.h
++++ b/third_party/blink/renderer/platform/graphics/video_frame_submitter.h
+@@ -46,6 +46,9 @@ class PLATFORM_EXPORT VideoFrameSubmitter
+     : public WebVideoFrameSubmitter,
+       public viz::ContextLostObserver,
+       public gpu::GpuChannelLostObserver,
++#if BUILDFLAG(IS_OHOS)
++      public mojom::blink::CoveredVideoFrameClient,
++#endif
+       public viz::mojom::blink::CompositorFrameSinkClient {
+  public:
+   VideoFrameSubmitter(WebContextProviderCallback,
+@@ -249,6 +252,10 @@ class PLATFORM_EXPORT VideoFrameSubmitter
+   std::unique_ptr<cc::VideoPlaybackRoughnessReporter> roughness_reporter_;
+ 
+   base::OneShotTimer empty_frame_timer_;
++#if BUILDFLAG(IS_OHOS)
++  void Release(bool revealing) override;
++  mojo::Receiver<mojom::blink::CoveredVideoFrameClient> frame_hold_{this};
++#endif
+ 
+   std::optional<media::VideoFrame::ID> last_frame_id_;
+ 
 diff --git a/third_party/blink/renderer/platform/wtf/stack_util.cc b/third_party/blink/renderer/platform/wtf/stack_util.cc
 index 1d298b09c5..4e969b18f3 100644
 --- a/third_party/blink/renderer/platform/wtf/stack_util.cc

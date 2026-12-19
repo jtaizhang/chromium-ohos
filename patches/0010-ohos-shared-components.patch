@@ -115486,6 +115486,188 @@ index 524d48f1ad..2cf189bfd5 100644
    // If we need to redraw the frame, the whole output should be considered
    // damaged.
    if (needs_full_frame_redraw) {
+diff --git a/components/viz/service/display/display.cc b/components/viz/service/display/display.cc
+index be3f1de426..7f27a64713 100644
+--- a/components/viz/service/display/display.cc
++++ b/components/viz/service/display/display.cc
+@@ -419,6 +419,108 @@ void Display::SetLocalSurfaceId(const LocalSurfaceId& id,
+   damage_tracker_->SetNewRootSurface(current_surface_id_);
+ }
+ 
++#if BUILDFLAG(IS_OHOS)
++void Display::SetDesktopVideoCovered(bool covered, bool capturing) {
++  if (capturing) {
++    desktop_covered_ = false;
++    if (held_video_.is_valid()) {
++      FinishVideoReveal();
++    }
++    return;
++  }
++  if (covered == desktop_covered_) {
++    return;
++  }
++  desktop_covered_ = covered;
++  if (covered) {
++    video_reveal_timer_.Stop();
++    held_video_ = SurfaceId();
++    if (!aggregator_ || !current_surface_id_.is_valid() || output_is_secure_) {
++      return;
++    }
++    const auto now = base::TimeTicks::Now();
++    for (const auto& id : aggregator_->previous_contained_surfaces()) {
++      auto* child = surface_manager_->GetSurfaceForId(id);
++      if (!child || !child->HasActiveFrame() || id == current_surface_id_) {
++        continue;
++      }
++      const auto& inputs = child->GetActiveFrameMetadata().frame_interval_inputs;
++      const auto& info = inputs.content_interval_info;
++      if (info.size() == 1 && info.front().type == ContentFrameIntervalType::kVideo &&
++          !inputs.frame_time.is_null() &&
++          now - inputs.frame_time < base::Seconds(1) &&
++          !child->GetActiveFrame().resource_list.empty()) {
++        held_root_ = current_surface_id_;
++        held_video_ = id;
++        break;
++      }
++    }
++    return;
++  }
++  if (!held_video_.is_valid()) {
++    return;
++  }
++  auto* child = surface_manager_->GetSurfaceForId(held_video_);
++  if (held_root_ != current_surface_id_ || output_is_secure_) {
++    FinishVideoReveal();
++    return;
++  }
++  resume_index_ =
++      child && child->HasActiveFrame() ? child->GetActiveFrameIndex() : 0;
++  resume_updates_ = 0;
++  // The compositor can receive two video frames before the native window
++  // activation has reached the tab strip. Give both producers a chance to
++  // update while the previous whole-window image is still presented.
++  allow_video_reveal_after_ = base::TimeTicks::Now() + base::Milliseconds(110);
++  // Paused/ended video or an unresponsive renderer must not stall the UI.
++  video_reveal_timer_.Start(FROM_HERE, base::Milliseconds(480), this,
++                            &Display::FinishVideoReveal);
++}
++
++void Display::FinishVideoReveal() {
++  video_reveal_timer_.Stop();
++  held_video_ = SurfaceId();
++  if (aggregator_ && current_surface_id_.is_valid()) {
++    aggregator_->SetFullDamageForSurface(current_surface_id_);
++    damage_tracker_->SetRootSurfaceDamaged();
++  }
++}
++
++bool Display::DeferVideoSwap(bool copying) {
++  if (!held_video_.is_valid()) {
++    return false;
++  }
++  if (!copying && !output_is_secure_ && held_root_ == current_surface_id_) {
++    if (desktop_covered_) {
++      return true;
++    }
++    auto* video = surface_manager_->GetSurfaceForId(held_video_);
++    if (video && video->HasActiveFrame() &&
++        aggregator_->previous_contained_surfaces().contains(held_video_)) {
++      // On resume the decoder may submit its old queue head synchronously.
++      // Count distinct post-reveal images, never ticks or UI-only updates.
++      if (!video->GetActiveFrame().resource_list.empty() &&
++          resume_index_ != video->GetActiveFrameIndex()) {
++        resume_index_ = video->GetActiveFrameIndex();
++        ++resume_updates_;
++      }
++    } else {
++      resume_updates_ = 0;
++    }
++    // A suspended player can temporarily drop its surface. Do not present
++    // the page background in place of a frame during that interval.
++    if (video_reveal_timer_.IsRunning() &&
++        (resume_updates_ < 2 ||
++         base::TimeTicks::Now() < allow_video_reveal_after_)) {
++      return true;
++    }
++  }
++  video_reveal_timer_.Stop();
++  held_video_ = SurfaceId();
++  return false;
++}
++#endif
++
+ void Display::SetVisible(bool visible) {
+   SetVisible(visible ? mojom::DisplayVisibility::kVisible
+                      : mojom::DisplayVisibility::kInvisible);
+@@ -482,6 +584,10 @@ void Display::Resize(const gfx::Size& size) {
+   TRACE_EVENT0("viz", "Display::Resize");
+ 
+   current_surface_size_ = clamped_size_px;
++#if BUILDFLAG(IS_OHOS)
++  video_reveal_timer_.Stop();
++  held_video_ = SurfaceId();
++#endif
+ 
+   damage_tracker_->DisplayResized();
+ }
+@@ -960,6 +1066,14 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
+     TRACE_EVENT_INSTANT("viz", "Size mismatch.");
+ 
+   bool should_draw = have_copy_requests || (have_damage && size_matches);
++#if BUILDFLAG(IS_OHOS)
++  // Aggregation and draw acknowledgements continue so child producers can
++  // advance. Only presentation of intermediate whole-window images is held.
++  if (should_draw && DeferVideoSwap(have_copy_requests)) {
++    should_draw = false;
++    aggregator_->SetFullDamageForSurface(current_surface_id_);
++  }
++#endif
+   client_->DisplayWillDrawAndSwap(should_draw, &frame.render_pass_list);
+ 
+   std::optional<base::ElapsedTimer> draw_timer;
+diff --git a/components/viz/service/display/display.h b/components/viz/service/display/display.h
+index d3d03b1512..56e055d519 100644
+--- a/components/viz/service/display/display.h
++++ b/components/viz/service/display/display.h
+@@ -20,6 +20,9 @@
+ #include "base/task/single_thread_task_runner.h"
+ #include "base/threading/platform_thread.h"
+ #include "base/time/time.h"
++#if BUILDFLAG(IS_OHOS)
++#include "base/timer/timer.h"
++#endif
+ #include "components/viz/common/display/display_scheduler_draw_result.h"
+ #include "components/viz/common/frame_sinks/begin_frame_source.h"
+ #include "components/viz/common/gpu/context_lost_observer.h"
+@@ -127,6 +130,9 @@ class VIZ_SERVICE_EXPORT Display : public DisplaySchedulerClient,
+   // device_scale_factor is used to communicate to the external window system
+   // what scale this was rendered at.
+   void SetLocalSurfaceId(const LocalSurfaceId& id, float device_scale_factor);
++#if BUILDFLAG(IS_OHOS)
++  void SetDesktopVideoCovered(bool covered, bool capturing);
++#endif
+   void SetVisible(bool visible);
+   void SetVisible(mojom::DisplayVisibility visibility);
+   void Resize(const gfx::Size& new_size);
+@@ -320,6 +326,18 @@ class VIZ_SERVICE_EXPORT Display : public DisplaySchedulerClient,
+   gfx::DisplayColorSpaces display_color_spaces_;
+   mojom::DisplayVisibility visibility_ = mojom::DisplayVisibility::kInvisible;
+   bool output_is_secure_ = false;
++#if BUILDFLAG(IS_OHOS)
++  // Keep the existing front buffer. Do not read back or pin video resources.
++  void FinishVideoReveal();
++  bool DeferVideoSwap(bool copying);
++  bool desktop_covered_ = false;
++  SurfaceId held_root_;
++  SurfaceId held_video_;
++  uint32_t resume_index_ = 0;
++  unsigned resume_updates_ = 0;
++  base::TimeTicks allow_video_reveal_after_;
++  base::OneShotTimer video_reveal_timer_;
++#endif
+ 
+ #if DCHECK_IS_ON()
+   std::unique_ptr<gpu::ScopedAllowScheduleGpuTask>
 diff --git a/components/viz/service/display_embedder/skia_output_device_gl.cc b/components/viz/service/display_embedder/skia_output_device_gl.cc
 index 537a5ee7ec..f6bde7385a 100644
 --- a/components/viz/service/display_embedder/skia_output_device_gl.cc
@@ -115554,12 +115736,97 @@ index 3859789d76..f176d11958 100644
    base::WeakPtrFactory<SkiaOutputDeviceGL> weak_ptr_factory_{this};
  };
  
+diff --git a/components/viz/service/frame_sinks/compositor_frame_sink_support.cc b/components/viz/service/frame_sinks/compositor_frame_sink_support.cc
+index 58af94d026..b3b54e2a78 100644
+--- a/components/viz/service/frame_sinks/compositor_frame_sink_support.cc
++++ b/components/viz/service/frame_sinks/compositor_frame_sink_support.cc
+@@ -276,14 +276,28 @@ void CompositorFrameSinkSupport::SetBundle(const FrameSinkBundleId& bundle_id) {
+ }
+ 
+ base::TimeDelta CompositorFrameSinkSupport::begin_frame_interval() const {
++#if BUILDFLAG(IS_OHOS)
++  // Only a covered desktop window can override the video's normal cadence.
++  return std::max(throttler_.begin_frame_interval(), covered_window_interval_);
++#else
+   return throttler_.begin_frame_interval();
++#endif
+ }
+ 
+ void CompositorFrameSinkSupport::SetThrottleInterval(base::TimeDelta interval) {
++#if BUILDFLAG(IS_OHOS)
++  // Reset before applying fresh per-window rules, including on reveal.
++  covered_window_interval_ = base::TimeDelta();
++#endif
+   throttler_.SetThrottleInterval(interval);
+ }
+ 
+ void CompositorFrameSinkSupport::SetAllowThrottling(bool allowed) {
++#if BUILDFLAG(IS_OHOS)
++  if (!allowed) {
++    covered_window_interval_ = base::TimeDelta();
++  }
++#endif
+   throttler_.SetAllowThrottling(allowed);
+ }
+ 
+@@ -1598,6 +1612,24 @@ bool CompositorFrameSinkSupport::ShouldSendBeginFrame(
+     return RecordShouldSendBeginFrame("SendBlockedEmbedded", true);
+   }
+ 
++#if BUILDFLAG(IS_OHOS)
++  // Keep the window and independent video surfaces available to SceneBoard.
++  // A covered page can reuse its composited content until reveal. Above,
++  // first surfaces, blocked embedders and presentation feedback take priority.
++  if (covered_window_interval_.is_positive() && !is_root_ &&
++      pending_surfaces_.empty() &&
++      !surface_manager_->HasActiveEmbedderAwaitingNewerSurface(frame_sink_id_)) {
++    const auto* metadata = GetLastActivatedFrameMetadata();
++    if (metadata) {
++      const auto& info = metadata->frame_interval_inputs.content_interval_info;
++      if (std::none_of(info.begin(), info.end(), [](const auto& entry) {
++            return entry.type == ContentFrameIntervalType::kVideo;
++          })) {
++        return RecordShouldSendBeginFrame("CoveredDocument", false);
++      }
++    }
++  }
++#endif
+   if (should_throttle_as_requested) {
+     ++frames_throttled_since_last_;
+     return RecordShouldSendBeginFrame("ThrottleRequested", false);
+diff --git a/components/viz/service/frame_sinks/compositor_frame_sink_support.h b/components/viz/service/frame_sinks/compositor_frame_sink_support.h
+index 78659653c9..aca486bdee 100644
+--- a/components/viz/service/frame_sinks/compositor_frame_sink_support.h
++++ b/components/viz/service/frame_sinks/compositor_frame_sink_support.h
+@@ -168,6 +168,12 @@ class VIZ_SERVICE_EXPORT CompositorFrameSinkSupport
+   // throttled by other signals (e.g. cadence) unless SetAllowThrottling(false)
+   // is called.
+   void SetThrottleInterval(base::TimeDelta interval);
++#if BUILDFLAG(IS_OHOS)
++  // Applied after the global policy, before the capture exemption.
++  void SetCoveredWindowInterval(base::TimeDelta interval) {
++    covered_window_interval_ = interval;
++  }
++#endif
+ 
+   // If |allowed| is false, the begin frame interval will be base::TimeDelta()
+   // regardless of any other throttling.
+@@ -421,6 +427,9 @@ class VIZ_SERVICE_EXPORT CompositorFrameSinkSupport
+   std::optional<FrameSinkBundleId> bundle_id_;
+ 
+   const bool is_root_;
++#if BUILDFLAG(IS_OHOS)
++  base::TimeDelta covered_window_interval_;
++#endif
+ 
+   // Device scale factor associated with this CompositorFrameSinkSupport.
+   // Default value is 1.0.
 diff --git a/components/viz/service/frame_sinks/external_begin_frame_source_ohos.cc b/components/viz/service/frame_sinks/external_begin_frame_source_ohos.cc
 new file mode 100644
-index 0000000000..e0b8ed882f
+index 0000000000..2a4c95e4cc
 --- /dev/null
 +++ b/components/viz/service/frame_sinks/external_begin_frame_source_ohos.cc
-@@ -0,0 +1,162 @@
+@@ -0,0 +1,219 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -115590,6 +115857,8 @@ index 0000000000..e0b8ed882f
 + */
 +
 +#include "components/viz/service/frame_sinks/external_begin_frame_source_ohos.h"
++
++#include <string_view>
 +
 +#include <native_vsync/native_vsync.h>
 +
@@ -115635,7 +115904,12 @@ index 0000000000..e0b8ed882f
 +
 +  const base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();
 +
-+  if (OH_GetSdkApiVersion() >= API_VERSION_14 &&
++  // SceneBoard can reduce a covered window's associated clock to 1 Hz.
++  // Desktop Aura throttles the covered frame-sink hierarchy instead, so it
++  // can resume at the display cadence without replaying old window frames.
++  const char* type = OH_GetDeviceType();
++  const bool desktop = type && std::string_view(type) == "2in1";
++  if (!desktop && OH_GetSdkApiVersion() >= API_VERSION_14 &&
 +      surface_id_ != std::numeric_limits<std::uint64_t>::max() &&
 +      !command_line->HasSwitch(switches::KDisableOcclusionFeature)) {
 +    LOG(INFO) << "ExternalBeginFrameSourceOHOS surfaceId: " << surface_id_;
@@ -115694,12 +115968,62 @@ index 0000000000..e0b8ed882f
 +  OnBeginFrame(begin_frame_args);
 +  user_data_.reset(user_data);
 +
-+  if (!vsync_notification_enabled_ || user_data == nullptr) {
++  if (!vsync_notification_enabled_ || !user_data_) {
 +    return;
 +  }
-+  OH_NativeVSync_RequestFrame(native_vsync_,
-+                              ExternalBeginFrameSourceOHOS::OnVSync,
-+                              (void*)(user_data_.release()));
++  // A covered window needs an up-to-date buffer, but does not need every
++  // display tick. Request a real native tick near the next paint deadline.
++  // Do not schedule synthetic frames or change the display refresh rate.
++  if (covered_interval_.is_positive()) {
++    // Let Viz present a freshly submitted child surface on the next tick
++    // instead of holding it until the next low-frequency video update.
++    // Existing sink throttling prevents another video update on this tick.
++    if (next_covered_frame_.is_null() ||
++        frame_time >= next_covered_frame_ - vsync_period / 2) {
++      next_covered_frame_ = frame_time + covered_interval_;
++      RequestNextVSync();
++      return;
++    }
++    const base::TimeDelta delay =
++        next_covered_frame_ - base::TimeTicks::Now() - vsync_period / 2;
++    next_covered_frame_ = base::TimeTicks();
++    if (delay.is_positive()) {
++      next_request_.Start(FROM_HERE, delay, this,
++                          &ExternalBeginFrameSourceOHOS::RequestNextVSync);
++      return;
++    }
++  }
++  RequestNextVSync();
++}
++
++void ExternalBeginFrameSourceOHOS::RequestNextVSync() {
++  if (!vsync_notification_enabled_ || !user_data_) {
++    return;
++  }
++  // While a request is in flight, the callback owns user_data_.
++  const int32_t status = OH_NativeVSync_RequestFrame(
++      native_vsync_, ExternalBeginFrameSourceOHOS::OnVSync,
++      static_cast<void*>(user_data_.get()));
++  if (status == 0) {
++    static_cast<void>(user_data_.release());
++  } else {
++    // A transient failure must not leave a visible window without a clock.
++    next_request_.Start(FROM_HERE, base::Milliseconds(100), this,
++                        &ExternalBeginFrameSourceOHOS::RequestNextVSync);
++  }
++}
++
++void ExternalBeginFrameSourceOHOS::SetCoveredInterval(base::TimeDelta interval) {
++  if (covered_interval_ == interval) {
++    return;
++  }
++  covered_interval_ = interval;
++  next_covered_frame_ = base::TimeTicks();
++  if (next_request_.IsRunning()) {
++    // A reveal or capture must not wait out the covered interval.
++    next_request_.Stop();
++    RequestNextVSync();
++  }
 +}
 +
 +void ExternalBeginFrameSourceOHOS::OnNeedsBeginFrames(bool needs_begin_frames) {
@@ -115715,19 +116039,19 @@ index 0000000000..e0b8ed882f
 +  }
 +
 +  vsync_notification_enabled_ = enabled;
-+  if (vsync_notification_enabled_ && user_data_ != nullptr) {
-+    OH_NativeVSync_RequestFrame(native_vsync_,
-+                                ExternalBeginFrameSourceOHOS::OnVSync,
-+                                (void*)(user_data_.release()));
++  next_request_.Stop();
++  next_covered_frame_ = base::TimeTicks();
++  if (enabled) {
++    RequestNextVSync();
 +  }
 +}
 +}  // namespace viz
 diff --git a/components/viz/service/frame_sinks/external_begin_frame_source_ohos.h b/components/viz/service/frame_sinks/external_begin_frame_source_ohos.h
 new file mode 100644
-index 0000000000..5c4817c06d
+index 0000000000..893fb8fbc7
 --- /dev/null
 +++ b/components/viz/service/frame_sinks/external_begin_frame_source_ohos.h
-@@ -0,0 +1,66 @@
+@@ -0,0 +1,73 @@
 +/*
 + * Copyright (c) 2024 Huawei Device Co., Ltd.
 + * Licensed under the Apache License, Version 2.0 (the "License");
@@ -115753,6 +116077,7 @@ index 0000000000..5c4817c06d
 + #include <native_vsync/native_vsync.h>
 + 
 + #include "base/time/time.h"
++#include "base/timer/timer.h"
 + #include "components/viz/common/frame_sinks/begin_frame_source.h"
 + #include "components/viz/common/surfaces/frame_sink_id.h"
 + #include "components/viz/service/frame_sinks/frame_sink_manager_impl.h"
@@ -115775,9 +116100,15 @@ index 0000000000..5c4817c06d
 +
 +   // ExternalBeginFrameSourceClient implementation.
 +   void OnNeedsBeginFrames(bool needs_begin_frames) override;
++  void SetCoveredInterval(base::TimeDelta interval);
 +
 +  private:
 +   void SetEnabled(bool enabled);
++  void RequestNextVSync();
++
++  base::TimeDelta covered_interval_;
++  base::TimeTicks next_covered_frame_;
++  base::OneShotTimer next_request_;
 +
 +   BeginFrameArgsGenerator begin_frame_args_generator_;
 +   bool vsync_notification_enabled_;
@@ -115795,8 +116126,61 @@ index 0000000000..5c4817c06d
 +
 + #endif
 \ No newline at end of file
+diff --git a/components/viz/service/frame_sinks/frame_sink_manager_impl.cc b/components/viz/service/frame_sinks/frame_sink_manager_impl.cc
+index e6bce9966d..7023c7f90c 100644
+--- a/components/viz/service/frame_sinks/frame_sink_manager_impl.cc
++++ b/components/viz/service/frame_sinks/frame_sink_manager_impl.cc
+@@ -3,6 +3,10 @@
+ // found in the LICENSE file.
+ 
+ #include "components/viz/service/frame_sinks/frame_sink_manager_impl.h"
++#if BUILDFLAG(IS_OHOS)
++#include <deviceinfo.h>
++#include <string_view>
++#endif
+ 
+ #include <stddef.h>
+ #include <stdint.h>
+@@ -1343,6 +1347,15 @@ void FrameSinkManagerImpl::ApplyThrottlingRules(
+       RecurseChildren(id, [this](const FrameSinkId& frame_sink_id) {
+         if (auto* support = GetFrameSinkForId(frame_sink_id)) {
+           support->SetThrottleInterval(throttle_interval_);
++#if BUILDFLAG(IS_OHOS)
++          static const bool desktop = [] {
++            const char* type = OH_GetDeviceType();
++            return type && std::string_view(type) == "2in1";
++          }();
++          if (desktop) {
++            support->SetCoveredWindowInterval(throttle_interval_);
++          }
++#endif
+         }
+       });
+     }
+@@ -1370,6 +1383,21 @@ void FrameSinkManagerImpl::UpdateThrottling() {
+   }
+ 
+   ApplyThrottlingRules(frame_sink_ids_to_throttle_, captured_frame_sink_ids_);
++#if BUILDFLAG(IS_OHOS)
++  static const bool desktop = [] {
++    const char* type = OH_GetDeviceType();
++    return type && std::string_view(type) == "2in1";
++  }();
++  if (desktop) {
++    for (auto& [id, root] : root_sink_map_) {
++      const bool covered = captured_frame_sink_ids_.empty() &&
++                           frame_sink_ids_to_throttle_.contains(id);
++      const auto interval = std::max(throttle_interval_, base::Hertz(8));
++      root->SetCoveredInterval(covered ? interval : base::TimeDelta(),
++                               !captured_frame_sink_ids_.empty());
++    }
++  }
++#endif
+ }
+ 
+ bool FrameSinkManagerImpl::ThrottleIntervalHasEffect() const {
 diff --git a/components/viz/service/frame_sinks/root_compositor_frame_sink_impl.cc b/components/viz/service/frame_sinks/root_compositor_frame_sink_impl.cc
-index 690de85b80..a190956fa6 100644
+index 690de85b80..1ecc251847 100644
 --- a/components/viz/service/frame_sinks/root_compositor_frame_sink_impl.cc
 +++ b/components/viz/service/frame_sinks/root_compositor_frame_sink_impl.cc
 @@ -47,6 +47,10 @@
@@ -115821,6 +116205,60 @@ index 690de85b80..a190956fa6 100644
  #else
  #if BUILDFLAG(IS_CHROMEOS)
      hw_support_for_multiple_refresh_rates =
+@@ -285,6 +293,10 @@ RootCompositorFrameSinkImpl::Create(
+       std::move(external_begin_frame_source), std::move(display),
+       hw_support_for_multiple_refresh_rates,
+       params->enable_video_conference_matcher));
++#if BUILDFLAG(IS_OHOS)
++  // A remote BeginFrame controller supplies a different source type.
++  impl->has_ohos_vsync_ = !external_begin_frame_source_mojo;
++#endif
+ 
+   if (hint_session_factory &&
+       base::FeatureList::IsEnabled(features::kEnableADPFPendingRendererMain)) {
+@@ -390,6 +402,18 @@ void RootCompositorFrameSinkImpl::SetVSyncDisplayID(int64_t display_id) {
+ }
+ #endif
+ 
++#if BUILDFLAG(IS_OHOS)
++void RootCompositorFrameSinkImpl::SetCoveredInterval(
++    base::TimeDelta interval,
++    bool capturing) {
++  display_->SetDesktopVideoCovered(interval.is_positive(), capturing);
++  if (has_ohos_vsync_ && external_begin_frame_source_) {
++    static_cast<ExternalBeginFrameSourceOHOS*>(external_begin_frame_source_.get())
++        ->SetCoveredInterval(interval);
++  }
++}
++#endif
++
+ void RootCompositorFrameSinkImpl::SetOutputIsSecure(bool secure) {
+   display_->SetOutputIsSecure(secure);
+ }
+diff --git a/components/viz/service/frame_sinks/root_compositor_frame_sink_impl.h b/components/viz/service/frame_sinks/root_compositor_frame_sink_impl.h
+index 639903fbe9..10f9390b2c 100644
+--- a/components/viz/service/frame_sinks/root_compositor_frame_sink_impl.h
++++ b/components/viz/service/frame_sinks/root_compositor_frame_sink_impl.h
+@@ -128,6 +128,9 @@ class VIZ_SERVICE_EXPORT RootCompositorFrameSinkImpl
+ 
+ #if BUILDFLAG(IS_ANDROID)
+   base::ScopedClosureRunner GetCacheBackBufferCb();
++#endif
++#if BUILDFLAG(IS_OHOS)
++  void SetCoveredInterval(base::TimeDelta interval, bool capturing);
+ #endif
+   ExternalBeginFrameSource* external_begin_frame_source() {
+     return external_begin_frame_source_.get();
+@@ -213,6 +216,9 @@ class VIZ_SERVICE_EXPORT RootCompositorFrameSinkImpl
+   std::unique_ptr<SyntheticBeginFrameSource> synthetic_begin_frame_source_;
+   // If non-null, |synthetic_begin_frame_source_| will not exist.
+   std::unique_ptr<ExternalBeginFrameSource> external_begin_frame_source_;
++#if BUILDFLAG(IS_OHOS)
++  bool has_ohos_vsync_ = false;
++#endif
+   // Should be destroyed before begin frame sources since it can issue callbacks
+   // to the BFS.
+   std::unique_ptr<Display> display_;
 diff --git a/components/webapps/isolated_web_apps/BUILD.gn b/components/webapps/isolated_web_apps/BUILD.gn
 index 5a053848fc..8d3443f48e 100644
 --- a/components/webapps/isolated_web_apps/BUILD.gn
@@ -119568,6 +120006,141 @@ index 2dc65b8855..47f7351b5a 100644
    // Ignore if the native window was occluded.
    // Windows needs the frame host to display tab previews.
    if (cause == HiddenCause::kOccluded)
+diff --git a/content/browser/renderer_host/embedded_frame_sink_impl.h b/content/browser/renderer_host/embedded_frame_sink_impl.h
+index 8997f4b1d7..e2f6fc3a42 100644
+--- a/content/browser/renderer_host/embedded_frame_sink_impl.h
++++ b/content/browser/renderer_host/embedded_frame_sink_impl.h
+@@ -46,6 +46,11 @@ class EmbeddedFrameSinkImpl : public viz::HostFrameSinkClient {
+   ~EmbeddedFrameSinkImpl() override;
+ 
+   const viz::FrameSinkId& frame_sink_id() const { return frame_sink_id_; }
++#if BUILDFLAG(IS_OHOS)
++  const viz::FrameSinkId& parent_frame_sink_id() const {
++    return parent_frame_sink_id_;
++  }
++#endif
+   const viz::LocalSurfaceId& local_surface_id() const {
+     return local_surface_id_;
+   }
+diff --git a/content/browser/renderer_host/embedded_frame_sink_provider_impl.cc b/content/browser/renderer_host/embedded_frame_sink_provider_impl.cc
+index 6e86378f92..91e22424f4 100644
+--- a/content/browser/renderer_host/embedded_frame_sink_provider_impl.cc
++++ b/content/browser/renderer_host/embedded_frame_sink_provider_impl.cc
+@@ -10,8 +10,98 @@
+ #include "components/viz/host/host_frame_sink_manager.h"
+ #include "content/browser/renderer_host/embedded_frame_sink_impl.h"
+ 
++#if BUILDFLAG(IS_OHOS)
++#include <deviceinfo.h>
++
++#include <string_view>
++
++#include "content/browser/renderer_host/frame_tree.h"
++#include "content/browser/renderer_host/render_frame_host_impl.h"
++#include "content/browser/renderer_host/render_widget_host_impl.h"
++#include "content/public/browser/render_widget_host_iterator.h"
++#include "content/public/browser/web_contents.h"
++#include "content/public/browser/web_contents_observer.h"
++#include "content/public/browser/web_contents_user_data.h"
++#endif
++
+ namespace content {
+ 
++#if BUILDFLAG(IS_OHOS)
++namespace {
++
++// At most one existing video surface per covered WebContents. Holding the
++// frame does not request BeginFrames or keep the renderer widget visible.
++class CoveredVideoFrame : public WebContentsObserver,
++                          public WebContentsUserData<CoveredVideoFrame> {
++ public:
++  explicit CoveredVideoFrame(WebContents* contents)
++      : WebContentsObserver(contents), WebContentsUserData(*contents) {}
++
++  void Hold(mojo::PendingRemote<blink::mojom::CoveredVideoFrameClient> client) {
++    if (!client_) {
++      client_.Bind(std::move(client));
++      client_.reset_on_disconnect();
++    }
++  }
++
++ private:
++  friend class WebContentsUserData<CoveredVideoFrame>;
++  WEB_CONTENTS_USER_DATA_KEY_DECL();
++
++  void Release(bool revealing = false) {
++    if (client_) {
++      client_->Release(revealing);
++      client_.reset();
++    }
++  }
++  void OnVisibilityChanged(Visibility visibility) override {
++    if (visibility != Visibility::OCCLUDED) {
++      Release(visibility == Visibility::VISIBLE);
++    }
++  }
++  void PrimaryPageChanged(Page&) override { Release(); }
++  void WebContentsDestroyed() override { Release(); }
++  mojo::Remote<blink::mojom::CoveredVideoFrameClient> client_;
++};
++
++WEB_CONTENTS_USER_DATA_KEY_IMPL(CoveredVideoFrame);
++
++}  // namespace
++
++void EmbeddedFrameSinkProviderImpl::HoldLastVideoFrame(
++    const viz::FrameSinkId& id,
++    mojo::PendingRemote<blink::mojom::CoveredVideoFrameClient> client) {
++  static const bool is_desktop = [] {
++    const char* type = OH_GetDeviceType();
++    return type && std::string_view(type) == "2in1";
++  }();
++  auto it = frame_sink_map_.find(id);
++  if (is_desktop && id.client_id() == renderer_client_id_ &&
++      it != frame_sink_map_.end()) {
++    // FrameSinkIds are not necessarily the renderer routing IDs. Resolve the
++    // registered parent, including out-of-process iframe widgets.
++    auto hosts = RenderWidgetHost::GetRenderWidgetHosts();
++    while (auto* host = hosts->GetNextHost()) {
++      if (host->GetFrameSinkId() != it->second->parent_frame_sink_id()) {
++        continue;
++      }
++      auto* tree = static_cast<RenderWidgetHostImpl*>(host)->frame_tree();
++      if (tree && tree->is_primary()) {
++        auto* contents = WebContents::FromRenderFrameHost(tree->GetMainFrame());
++        if (contents && !contents->IsBeingDestroyed() &&
++            contents->GetVisibility() == Visibility::OCCLUDED) {
++          CoveredVideoFrame::GetOrCreateForWebContents(contents)->Hold(
++              std::move(client));
++          return;
++        }
++      }
++      break;
++    }
++  }
++}
++#endif
++
++
+ EmbeddedFrameSinkProviderImpl::EmbeddedFrameSinkProviderImpl(
+     viz::HostFrameSinkManager* host_frame_sink_manager,
+     uint32_t renderer_client_id)
+diff --git a/content/browser/renderer_host/embedded_frame_sink_provider_impl.h b/content/browser/renderer_host/embedded_frame_sink_provider_impl.h
+index 8a3ed94bf1..52e4154f71 100644
+--- a/content/browser/renderer_host/embedded_frame_sink_provider_impl.h
++++ b/content/browser/renderer_host/embedded_frame_sink_provider_impl.h
+@@ -42,6 +42,11 @@ class CONTENT_EXPORT EmbeddedFrameSinkProviderImpl
+       mojo::PendingReceiver<blink::mojom::EmbeddedFrameSinkProvider> receiver);
+ 
+   // blink::mojom::EmbeddedFrameSinkProvider implementation.
++#if BUILDFLAG(IS_OHOS)
++  void HoldLastVideoFrame(const viz::FrameSinkId& id,
++                          mojo::PendingRemote<blink::mojom::CoveredVideoFrameClient>
++                              client) override;
++#endif
+   void RegisterEmbeddedFrameSink(
+       const viz::FrameSinkId& parent_frame_sink_id,
+       const viz::FrameSinkId& frame_sink_id,
 diff --git a/content/browser/renderer_host/input/motion_event_web.cc b/content/browser/renderer_host/input/motion_event_web.cc
 index a11e201bfa..8092c1e429 100644
 --- a/content/browser/renderer_host/input/motion_event_web.cc
@@ -120796,14 +121369,18 @@ index 2aad8b4ad4..12ccc07bbb 100644
        // shutting down the service, we lose caching of the supported formats,
        // and re-querying these can take several seconds on certain Android
 diff --git a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_contents/web_contents_impl.cc
-index b065c47a91..11c8adf8a4 100644
+index a2638c29d4..e315331861 100644
 --- a/content/browser/web_contents/web_contents_impl.cc
 +++ b/content/browser/web_contents/web_contents_impl.cc
-@@ -4,6 +4,12 @@
+@@ -4,6 +4,16 @@
  
  #include "content/browser/web_contents/web_contents_impl.h"
  
 +#if BUILDFLAG(IS_OHOS)
++#include <deviceinfo.h>
++#include "ui/compositor/compositor.h"
++#include "ui/compositor/compositor_lock.h"
++
 +#include "ohos/adapter/xcomponent/adapter/window_adapter.h"
 +#include "ui/aura/window.h"
 +#include "ui/aura/window_tree_host.h"
@@ -120812,7 +121389,50 @@ index b065c47a91..11c8adf8a4 100644
  #include <stddef.h>
  
  #include <algorithm>
-@@ -1456,6 +1462,9 @@ WebContentsImpl::WebContentsImpl(BrowserContext* browser_context)
+@@ -90,6 +100,9 @@
+ #include "content/browser/host_zoom_map_impl.h"
+ #include "content/browser/media/audio_stream_monitor.h"
+ #include "content/browser/media/media_web_contents_observer.h"
++#if BUILDFLAG(IS_OHOS)
++#include "content/browser/media/session/media_session_impl.h"
++#endif
+ #include "content/browser/memory/scheduler_loop_quarantine_web_contents_observer.h"
+ #include "content/browser/permissions/permission_controller_impl.h"
+ #include "content/browser/permissions/permission_util.h"
+@@ -288,6 +301,32 @@ namespace content {
+ 
+ namespace {
+ 
++#if BUILDFLAG(IS_OHOS)
++bool IsOhosDesktop() {
++  static const bool is_desktop = [] {
++    const char* type = OH_GetDeviceType();
++    return type && std::string_view(type) == "2in1";
++  }();
++  return is_desktop;
++}
++
++void RefreshOccludedVideoVisibility(WebContents& contents) {
++  if (contents.IsBeingDestroyed() ||
++      contents.GetVisibility() != Visibility::OCCLUDED || !IsOhosDesktop()) {
++    return;
++  }
++  // A stopped notification may come from a player being erased. Read the
++  // aggregate video count after the observer finishes updating its player map.
++  GetUIThreadTaskRunner({})->PostTask(
++      FROM_HERE, base::BindOnce([](base::WeakPtr<WebContents> contents) {
++        if (contents && !contents->IsBeingDestroyed() &&
++            contents->GetVisibility() == Visibility::OCCLUDED) {
++          contents->WasOccluded();
++        }
++      }, contents.GetWeakPtr()));
++}
++#endif
++
+ // These values are persisted to logs. Entries should not be renumbered and
+ // numeric values should never be reused.
+ //
+@@ -1478,6 +1517,9 @@ WebContentsImpl::WebContentsImpl(BrowserContext* browser_context)
  }
  
  WebContentsImpl::~WebContentsImpl() {
@@ -120822,7 +121442,7 @@ index b065c47a91..11c8adf8a4 100644
    base::trace_event::TraceSessionObserverList::RemoveObserver(this);
    TRACE_EVENT0("content", "WebContentsImpl::~WebContentsImpl");
    if (tracing_track_) {
-@@ -3972,6 +3981,14 @@ void WebContentsImpl::DidChangeVisibleSecurityState() {
+@@ -3996,6 +4038,14 @@ void WebContentsImpl::DidChangeVisibleSecurityState() {
  const blink::web_pref::WebPreferences WebContentsImpl::ComputeWebPreferences(
      RenderFrameHostImpl* main_frame) {
    OPTIONAL_TRACE_EVENT0("browser", "WebContentsImpl::ComputeWebPreferences");
@@ -120837,7 +121457,95 @@ index b065c47a91..11c8adf8a4 100644
    CHECK(main_frame->is_main_frame());
  
    blink::web_pref::WebPreferences prefs;
-@@ -13458,4 +13475,30 @@ void WebContentsImpl::EmitTracingSlice(const std::string& title) {
+@@ -5300,6 +5350,19 @@ PageVisibilityState WebContentsImpl::CalculatePageVisibilityState(
+              has_picture_in_picture_document_) {
+     return PageVisibilityState::kHiddenButPainting;
+   }
++#if BUILDFLAG(IS_OHOS)
++  if (visibility == Visibility::OCCLUDED && IsOhosDesktop() &&
++      media_web_contents_observer_ && GetCurrentlyPlayingVideoCount() > 0) {
++    // Without an active audio session the hidden path can suspend the
++    // entire pipeline, briefly exposing an empty player on resume. Keep
++    // the throttled compositor for that case only. This does not affect
++    // switching tabs, nor the normal handling of a user-initiated pause.
++    const auto* session = MediaSessionImpl::FromWebContents(this);
++    if (!session || !session->IsActive() || session->GetMuteStatus()) {
++      return PageVisibilityState::kHiddenButPainting;
++    }
++  }
++#endif
+   return PageVisibilityState::kHidden;
+ }
+ 
+@@ -5387,7 +5450,37 @@ void WebContentsImpl::UpdateVisibilityAndNotifyPageAndView(
+     ForEachRenderViewHost(view_mask, update_frame_tree_visibility);
+   }
+ 
++#if BUILDFLAG(IS_OHOS)
++  // A playing background tab still has its saved surface. Defer the Aura
++  // commit that selects it until the renderer has drawn after being shown.
++  // A busy or unresponsive renderer must never block the browser controls.
++  std::unique_ptr<ui::CompositorLock> video_tab_reveal;
++  if (visibility_ == Visibility::HIDDEN &&
++      new_visibility == Visibility::VISIBLE && IsOhosDesktop() &&
++      media_web_contents_observer_ && GetCurrentlyPlayingVideoCount() > 0) {
++    auto* window = GetTopLevelNativeWindow();
++    if (window && window->GetHost() && window->GetHost()->compositor()) {
++      video_tab_reveal = window->GetHost()->compositor()->GetCompositorLock(
++          nullptr, base::Milliseconds(50));
++    }
++  }
++#endif
+   SetPrimaryMainFrameViewVisibility(new_visibility);
++#if BUILDFLAG(IS_OHOS)
++  if (video_tab_reveal) {
++    GetPrimaryMainFrame()->InsertVisualStateCallback(base::BindOnce(
++        [](std::unique_ptr<ui::CompositorLock> lock, bool painted) {
++          if (painted) {
++            // The video is an independently submitted child surface. Give
++            // its first foreground submission one tick to join the page.
++            base::SingleThreadTaskRunner::GetCurrentDefault()->PostDelayedTask(
++                FROM_HERE, base::DoNothingWithBoundArgs(std::move(lock)),
++                base::Hertz(60));
++          }
++        },
++        std::move(video_tab_reveal)));
++  }
++#endif
+ 
+   if (page_visibility == PageVisibilityState::kHidden) {
+     // Similar to when showing the page, we only hide the page after
+@@ -12456,6 +12549,9 @@ void WebContentsImpl::MediaStartedPlaying(
+     const WebContentsObserver::MediaPlayerInfo& media_info,
+     const MediaPlayerId& id) {
+   OPTIONAL_TRACE_EVENT0("content", "WebContentsImpl::MediaStartedPlaying");
++#if BUILDFLAG(IS_OHOS)
++  RefreshOccludedVideoVisibility(*this);
++#endif
+   observers_.NotifyObservers(&WebContentsObserver::MediaStartedPlaying,
+                              media_info, id);
+ }
+@@ -12465,6 +12561,9 @@ void WebContentsImpl::MediaStoppedPlaying(
+     const MediaPlayerId& id,
+     WebContentsObserver::MediaStoppedReason reason) {
+   OPTIONAL_TRACE_EVENT0("content", "WebContentsImpl::MediaStoppedPlaying");
++#if BUILDFLAG(IS_OHOS)
++  RefreshOccludedVideoVisibility(*this);
++#endif
+   observers_.NotifyObservers(&WebContentsObserver::MediaStoppedPlaying,
+                              media_info, id, reason);
+ }
+@@ -12472,6 +12571,9 @@ void WebContentsImpl::MediaStoppedPlaying(
+ void WebContentsImpl::MediaMetadataChanged(
+     const WebContentsObserver::MediaPlayerInfo& media_info,
+     const MediaPlayerId& id) {
++#if BUILDFLAG(IS_OHOS)
++  RefreshOccludedVideoVisibility(*this);
++#endif
+   observers_.NotifyObservers(&WebContentsObserver::MediaMetadataChanged,
+                              media_info, id);
+ }
+@@ -13495,4 +13597,30 @@ void WebContentsImpl::EmitTracingSlice(const std::string& title) {
                });
  }
  
