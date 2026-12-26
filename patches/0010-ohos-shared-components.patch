@@ -17,10 +17,10 @@ index 8cb7251594..c7981db536 100644
      typeface_.Write(*this) =
          skia::MakeTypefaceFromName("monospace", SkFontStyle::Bold());
 diff --git a/components/autofill/content/renderer/autofill_agent.cc b/components/autofill/content/renderer/autofill_agent.cc
-index 809e951eb5..1b4b3a932d 100644
+index 39336a1ba4..c3143631b4 100644
 --- a/components/autofill/content/renderer/autofill_agent.cc
 +++ b/components/autofill/content/renderer/autofill_agent.cc
-@@ -1682,6 +1682,52 @@ bool AutofillAgent::ShouldThrottleAskForValuesToFill(
+@@ -1684,6 +1684,52 @@ bool AutofillAgent::ShouldThrottleAskForValuesToFill(
    return false;
  }
  
@@ -73,7 +73,7 @@ index 809e951eb5..1b4b3a932d 100644
  void AutofillAgent::ShowSuggestions(
      const WebFormControlElement& element,
      AutofillSuggestionTriggerSource trigger_source,
-@@ -1766,6 +1812,18 @@ void AutofillAgent::ShowSuggestions(
+@@ -1767,6 +1813,18 @@ void AutofillAgent::ShowSuggestions(
    }
    auto& [form, field] = *form_and_field;
  
@@ -93,10 +93,10 @@ index 809e951eb5..1b4b3a932d 100644
      return;
    }
 diff --git a/components/autofill/content/renderer/password_autofill_agent.cc b/components/autofill/content/renderer/password_autofill_agent.cc
-index d33d43378a..6723c26ef8 100644
+index 2b3a5b979d..3523d7570a 100644
 --- a/components/autofill/content/renderer/password_autofill_agent.cc
 +++ b/components/autofill/content/renderer/password_autofill_agent.cc
-@@ -1657,6 +1657,20 @@ void PasswordAutofillAgent::ApplyFillDataOnParsingCompletion(
+@@ -1663,6 +1663,20 @@ void PasswordAutofillAgent::ApplyFillDataOnParsingCompletion(
      return;
    }
  
@@ -118,7 +118,7 @@ index d33d43378a..6723c26ef8 100644
    StoreDataForFillOnAccountSelect(form_data, username_element,
                                    password_element);
 diff --git a/components/autofill/core/browser/BUILD.gn b/components/autofill/core/browser/BUILD.gn
-index 659d266af9..e3e8493284 100644
+index 1947e43bf4..9596033328 100644
 --- a/components/autofill/core/browser/BUILD.gn
 +++ b/components/autofill/core/browser/BUILD.gn
 @@ -1616,7 +1616,7 @@ static_library("browser") {
@@ -797,7 +797,7 @@ index 21bff545c7..c441f4054c 100644
  using google_breakpad::ExceptionHandler;
  
 diff --git a/components/crash/content/browser/crash_handler_host_linux.h b/components/crash/content/browser/crash_handler_host_linux.h
-index 5022fc11f0..c5fdd5b6ae 100644
+index db693cdc1b..55eb37741d 100644
 --- a/components/crash/content/browser/crash_handler_host_linux.h
 +++ b/components/crash/content/browser/crash_handler_host_linux.h
 @@ -22,7 +22,7 @@
@@ -867,10 +867,10 @@ index 0941e78cef..b53336f44e 100644
      const char* const** allowed_annotations,
      void** target_module,
 diff --git a/components/crash/core/app/crash_reporter_client.h b/components/crash/core/app/crash_reporter_client.h
-index 70f0b4c8d4..b913175948 100644
+index be5f79de63..f61a44ae4c 100644
 --- a/components/crash/core/app/crash_reporter_client.h
 +++ b/components/crash/core/app/crash_reporter_client.h
-@@ -177,7 +177,14 @@ class CrashReporterClient {
+@@ -178,7 +178,14 @@ class CrashReporterClient {
    virtual bool ShouldWriteMinidumpToLog();
  #endif
  
@@ -1590,7 +1590,7 @@ index d3fdd11fd1..1a6d73461b 100644
  
  # Make sure that breakpad use is limited to is_castos here so that there's no
 diff --git a/components/crash/core/common/crash_key.h b/components/crash/core/common/crash_key.h
-index 98a794e971..0fab909f80 100644
+index c86fe4adfe..f86a218665 100644
 --- a/components/crash/core/common/crash_key.h
 +++ b/components/crash/core/common/crash_key.h
 @@ -143,7 +143,14 @@ template <uint32_t MaxLength>
@@ -1609,10 +1609,10 @@ index 98a794e971..0fab909f80 100644
    // A constructor tag that can be used to initialize a C array of crash keys.
    enum class Tag { kArray };
 diff --git a/components/device_signals/core/browser/BUILD.gn b/components/device_signals/core/browser/BUILD.gn
-index bb75be74a3..66d9c8848e 100644
+index 607f0ab83d..df1975ae2c 100644
 --- a/components/device_signals/core/browser/BUILD.gn
 +++ b/components/device_signals/core/browser/BUILD.gn
-@@ -78,7 +78,7 @@ static_library("browser") {
+@@ -85,7 +85,7 @@ static_library("browser") {
        "//components/safe_browsing/android:safe_browsing_api_handler",
        "//components/safe_browsing/android:safe_browsing_api_handler_util",
      ]
@@ -1621,7 +1621,7 @@ index bb75be74a3..66d9c8848e 100644
      public += [
        "agent_signals_collector.h",
        "certificate_signals_collector.h",
-@@ -115,6 +115,11 @@ static_library("browser") {
+@@ -122,6 +122,11 @@ static_library("browser") {
    if (is_android) {
      sources += [ "android/browser_utils_android.cc" ]
    }
@@ -2914,10 +2914,10 @@ index 97706ec6c6..cc28bfcf14 100644
  #if BUILDFLAG(IS_WIN)
  // The search promotion was accepted by the user.
 diff --git a/components/feature_engagement/public/feature_configurations.cc b/components/feature_engagement/public/feature_configurations.cc
-index 3449766232..cbe0b61488 100644
+index a055301f62..ac4a853a57 100644
 --- a/components/feature_engagement/public/feature_configurations.cc
 +++ b/components/feature_engagement/public/feature_configurations.cc
-@@ -102,7 +102,7 @@ std::optional<FeatureConfig> CreateNewUserGestureInProductHelpConfig(
+@@ -105,7 +105,7 @@ std::optional<FeatureConfig> CreateNewUserGestureInProductHelpConfig(
  
  std::optional<FeatureConfig> GetClientSideFeatureConfig(
      const base::Feature* feature) {
@@ -2926,7 +2926,7 @@ index 3449766232..cbe0b61488 100644
      BUILDFLAG(IS_CHROMEOS)
    if (kIPHPasswordsManagementBubbleAfterSaveFeature.name == feature->name) {
      FeatureConfig config;
-@@ -632,7 +632,7 @@ std::optional<FeatureConfig> GetClientSideFeatureConfig(
+@@ -635,7 +635,7 @@ std::optional<FeatureConfig> GetClientSideFeatureConfig(
      return config;
    }
  
@@ -2935,7 +2935,7 @@ index 3449766232..cbe0b61488 100644
    // BUILDFLAG(IS_CHROMEOS)
  
  #if !BUILDFLAG(IS_ANDROID)
-@@ -2598,7 +2598,7 @@ std::optional<FeatureConfig> GetClientSideFeatureConfig(
+@@ -2661,7 +2661,7 @@ std::optional<FeatureConfig> GetClientSideFeatureConfig(
  // CONFIGURATION_ANDROID_END
  #endif  // BUILDFLAG(IS_ANDROID)
  
@@ -2944,7 +2944,7 @@ index 3449766232..cbe0b61488 100644
      BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA)
  
    if (kIPHAutofillCreditCardBenefitFeature.name == feature->name) {
-@@ -2694,7 +2694,7 @@ std::optional<FeatureConfig> GetClientSideFeatureConfig(
+@@ -2757,7 +2757,7 @@ std::optional<FeatureConfig> GetClientSideFeatureConfig(
      return config;
    }
  
@@ -2954,7 +2954,7 @@ index 3449766232..cbe0b61488 100644
    // BUILDFLAG(IS_FUCHSIA)
  
 diff --git a/components/feature_engagement/public/feature_constants.cc b/components/feature_engagement/public/feature_constants.cc
-index 23d0f6e329..839a559f49 100644
+index 360281b055..0e625fd0fe 100644
 --- a/components/feature_engagement/public/feature_constants.cc
 +++ b/components/feature_engagement/public/feature_constants.cc
 @@ -34,7 +34,7 @@ bool IsOnDeviceStorageEnabled() {
@@ -2966,7 +2966,7 @@ index 23d0f6e329..839a559f49 100644
      BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA)
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
  BASE_FEATURE(kEsbDownloadRowPromoFeature,
-@@ -341,7 +341,7 @@ BASE_FEATURE(kIPHBackNavigationMenuFeature,
+@@ -356,7 +356,7 @@ BASE_FEATURE(kIPHBackNavigationMenuFeature,
  BASE_FEATURE(kIPHBookmarkBarSimplifiedFeature,
               "IPH_BookmarkBarSimplified",
               base::FEATURE_ENABLED_BY_DEFAULT);
@@ -2975,7 +2975,7 @@ index 23d0f6e329..839a559f49 100644
          // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA)
  
  #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
-@@ -1017,7 +1017,7 @@ BASE_FEATURE(kIPHiOSActiveDaysTrackingFeature,
+@@ -1044,7 +1044,7 @@ BASE_FEATURE(kIPHiOSActiveDaysTrackingFeature,
  
  #endif  // BUILDFLAG(IS_IOS)
  
@@ -2984,7 +2984,7 @@ index 23d0f6e329..839a559f49 100644
      BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA)
  BASE_FEATURE(kIPHAutofillAtMemoryFeature,
               "IPH_AutofillAtMemory",
-@@ -1068,7 +1068,7 @@ BASE_FEATURE(kIPHAutofillWalletDirectOffersFeature,
+@@ -1097,7 +1097,7 @@ BASE_FEATURE(kIPHAutofillWalletDirectOffersFeature,
               "IPH_AutofillWalletDirectOffers",
               base::FEATURE_ENABLED_BY_DEFAULT);
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) ||
@@ -2993,7 +2993,7 @@ index 23d0f6e329..839a559f49 100644
          // BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA)
  
  #if BUILDFLAG(IS_CHROMEOS)
-@@ -1080,7 +1080,7 @@ BASE_FEATURE(kIPHGoogleOneOfferNotificationFeature,
+@@ -1109,7 +1109,7 @@ BASE_FEATURE(kIPHGoogleOneOfferNotificationFeature,
               base::FEATURE_DISABLED_BY_DEFAULT);
  #endif
  
@@ -3002,7 +3002,7 @@ index 23d0f6e329..839a559f49 100644
      BUILDFLAG(IS_CHROMEOS)
  // This can be enabled by default, as the DesktopPWAsLinkCapturing
  // flag is needed for the IPH linked to this feature to work, and
-@@ -1095,10 +1095,10 @@ BASE_FEATURE(kIPHDesktopPWAsLinkCapturingLaunch,
+@@ -1124,10 +1124,10 @@ BASE_FEATURE(kIPHDesktopPWAsLinkCapturingLaunch,
  BASE_FEATURE(kIPHDesktopPWAsLinkCapturingLaunchAppInTab,
               "IPH_DesktopPWAsLinkCapturingLaunchAppInTab",
               base::FEATURE_ENABLED_BY_DEFAULT);
@@ -3015,7 +3015,7 @@ index 23d0f6e329..839a559f49 100644
  BASE_FEATURE(kIPHSignInBenefitsFeature,
               "IPH_SignInBenefits",
               base::FEATURE_DISABLED_BY_DEFAULT);
-@@ -1110,7 +1110,7 @@ BASE_FEATURE(kIPHSignInBenefitsNewSigninFeature,
+@@ -1139,7 +1139,7 @@ BASE_FEATURE(kIPHSignInBenefitsNewSigninFeature,
  BASE_FEATURE(kIPHSupervisedUserProfileSigninFeature,
               "IPH_SupervisedUserProfileSignin",
               base::FEATURE_ENABLED_BY_DEFAULT);
@@ -3025,7 +3025,7 @@ index 23d0f6e329..839a559f49 100644
  #if !BUILDFLAG(IS_ANDROID)
  BASE_FEATURE(kIPHiOSPasswordPromoDesktopFeature,
 diff --git a/components/feature_engagement/public/feature_constants.h b/components/feature_engagement/public/feature_constants.h
-index b3bb863c8a..b52ae144a0 100644
+index 3036e07e08..77516d3742 100644
 --- a/components/feature_engagement/public/feature_constants.h
 +++ b/components/feature_engagement/public/feature_constants.h
 @@ -33,7 +33,7 @@ FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHDemoMode);
@@ -3037,7 +3037,7 @@ index b3bb863c8a..b52ae144a0 100644
      BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA)
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
  FEATURE_CONSTANTS_DECLARE_FEATURE(kEsbDownloadRowPromoFeature);
-@@ -171,7 +171,7 @@ FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHWebUiHelpBubbleTestFeature);
+@@ -176,7 +176,7 @@ FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHWebUiHelpBubbleTestFeature);
  FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHPriceTrackingInSidePanelFeature);
  FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHBackNavigationMenuFeature);
  FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHBookmarkBarSimplifiedFeature);
@@ -3046,7 +3046,7 @@ index b3bb863c8a..b52ae144a0 100644
          // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA)
  
  #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
-@@ -460,7 +460,7 @@ FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHiOSActiveDaysTrackingFeature);
+@@ -471,7 +471,7 @@ FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHiOSActiveDaysTrackingFeature);
  
  #endif  // BUILDFLAG(IS_IOS)
  
@@ -3055,7 +3055,7 @@ index b3bb863c8a..b52ae144a0 100644
      BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA)
  FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHAutofillAtMemoryFeature);
  FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHAutofillBnplAffirmOrZipSuggestionFeature);
-@@ -484,7 +484,7 @@ FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHAutofillEnableLoyaltyCardsFeature);
+@@ -496,7 +496,7 @@ FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHAutofillEnableLoyaltyCardsFeature);
  FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHAutofillDownstreamCardAwarenessFeature);
  FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHAutofillOmniboxPaymentChipFeature);
  FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHAutofillWalletDirectOffersFeature);
@@ -3064,7 +3064,7 @@ index b3bb863c8a..b52ae144a0 100644
          // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) ||
          // BUILDFLAG(IS_FUCHSIA)
  
-@@ -493,18 +493,18 @@ FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHGrowthFramework);
+@@ -505,18 +505,18 @@ FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHGrowthFramework);
  FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHGoogleOneOfferNotificationFeature);
  #endif
  
@@ -3770,7 +3770,7 @@ index c281acfe9b..d58db90fe7 100644
      Wait();
      ASSERT_TRUE(base::PathExists(GetPath()));
 diff --git a/components/omnibox/browser/document_suggestions_service.cc b/components/omnibox/browser/document_suggestions_service.cc
-index fb957fc547..e93a1c521b 100644
+index 0f2bc3641a..68bf06727f 100644
 --- a/components/omnibox/browser/document_suggestions_service.cc
 +++ b/components/omnibox/browser/document_suggestions_service.cc
 @@ -108,7 +108,11 @@ void DocumentSuggestionsService::CreateDocumentSuggestionsRequest(
@@ -4923,10 +4923,10 @@ index db20eae3b9..c7e8832452 100644
  
  void LeakDetectionCheckImpl::OnLookupSingleLeakResponse(
 diff --git a/components/password_manager/core/browser/password_autofill_manager.cc b/components/password_manager/core/browser/password_autofill_manager.cc
-index f023de0ff4..237baec017 100644
+index 58127fd5f5..47f5dfde1e 100644
 --- a/components/password_manager/core/browser/password_autofill_manager.cc
 +++ b/components/password_manager/core/browser/password_autofill_manager.cc
-@@ -999,7 +999,8 @@ void PasswordAutofillManager::OnPasswordCredentialSuggestionAccepted(
+@@ -1000,7 +1000,8 @@ void PasswordAutofillManager::OnPasswordCredentialSuggestionAccepted(
        &PasswordAutofillManager::OnBiometricReauthCompleted,
        weak_ptr_factory_.GetWeakPtr(), std::move(fill_suggestion_callback));
  
@@ -5306,7 +5306,7 @@ index feb3e6e143..d3bac28605 100644
  inline constexpr char kRelaunchChromeBubbleDismissedCounter[] =
      "password_manager.relaunch_chrome_bubble_dismissed_counter";
 diff --git a/components/password_manager_strings.grdp b/components/password_manager_strings.grdp
-index 9e68561526..ea14121cb7 100644
+index 42a6bc7611..c0e9659bd6 100644
 --- a/components/password_manager_strings.grdp
 +++ b/components/password_manager_strings.grdp
 @@ -240,6 +240,29 @@
@@ -5582,7 +5582,7 @@ index f724bf914a..32e73f2093 100644
  gen_policy_templates_mac = is_mac
  gen_policy_templates_ios = is_ios
 diff --git a/components/policy/core/common/BUILD.gn b/components/policy/core/common/BUILD.gn
-index c2ceef2f47..ce42e205b9 100644
+index eced8541a3..62ae05e684 100644
 --- a/components/policy/core/common/BUILD.gn
 +++ b/components/policy/core/common/BUILD.gn
 @@ -403,6 +403,13 @@ source_set("internal") {
@@ -5600,7 +5600,7 @@ index c2ceef2f47..ce42e205b9 100644
  
  static_library("test_support") {
 diff --git a/components/policy/core/common/cloud/cloud_policy_util.cc b/components/policy/core/common/cloud/cloud_policy_util.cc
-index 1fb1b09ff3..4da23b545d 100644
+index 8cbeb56d67..4bef1176a9 100644
 --- a/components/policy/core/common/cloud/cloud_policy_util.cc
 +++ b/components/policy/core/common/cloud/cloud_policy_util.cc
 @@ -24,7 +24,7 @@
@@ -8102,7 +8102,7 @@ index d0912e6372..2f2f52fc68 100644
  static_library("renderer") {
    sources = [
 diff --git a/components/regional_capabilities/regional_capabilities_service.cc b/components/regional_capabilities/regional_capabilities_service.cc
-index b1d74e7c06..1715375b86 100644
+index 5c6cd8893d..b0f7bb9e2b 100644
 --- a/components/regional_capabilities/regional_capabilities_service.cc
 +++ b/components/regional_capabilities/regional_capabilities_service.cc
 @@ -460,7 +460,8 @@ bool RegionalCapabilitiesService::IsInAnySearchEngineChoiceScreenRegion(
@@ -8116,7 +8116,7 @@ index b1d74e7c06..1715375b86 100644
  bool RegionalCapabilitiesService::IsInAnySearchEngineChoiceScreenRegion(
      Client& client) {
 diff --git a/components/regional_capabilities/regional_capabilities_service.h b/components/regional_capabilities/regional_capabilities_service.h
-index a02161a143..f31ef91bec 100644
+index 0add9faf2b..45ab8b18d3 100644
 --- a/components/regional_capabilities/regional_capabilities_service.h
 +++ b/components/regional_capabilities/regional_capabilities_service.h
 @@ -132,7 +132,8 @@ class RegionalCapabilitiesService : public KeyedService {
@@ -113600,10 +113600,10 @@ index 70bc2b4b6f..93a2dd8714 100644
  #if BUILDFLAG(IS_ANDROID)
  BASE_FEATURE(kSupportForcedSigninPolicy, base::FEATURE_ENABLED_BY_DEFAULT);
 diff --git a/components/signin/public/base/signin_switches.h b/components/signin/public/base/signin_switches.h
-index 8746baf4e8..92e4ba05ee 100644
+index af6b7c1aae..cd26b3c4ad 100644
 --- a/components/signin/public/base/signin_switches.h
 +++ b/components/signin/public/base/signin_switches.h
-@@ -68,7 +68,7 @@ BASE_DECLARE_FEATURE(kAiSubscriptionAvatarRingFollowup);
+@@ -69,7 +69,7 @@ BASE_DECLARE_FEATURE(kAiSubscriptionAvatarRingFollowup);
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kAvoidAutoTriggerListAccountsOnStale);
  
@@ -113612,7 +113612,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // A HaTS survey flag for the survey to gather user feedback before any changes
  // to the FRE as part of Chrome Desktop FRE Refresh project.
  //
-@@ -76,7 +76,7 @@ BASE_DECLARE_FEATURE(kAvoidAutoTriggerListAccountsOnStale);
+@@ -77,7 +77,7 @@ BASE_DECLARE_FEATURE(kAvoidAutoTriggerListAccountsOnStale);
  // survey.
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kBeforeFirstRunDesktopRefreshSurvey);
@@ -113621,7 +113621,7 @@ index 8746baf4e8..92e4ba05ee 100644
  
  #if BUILDFLAG(ENABLE_BOUND_SESSION_CREDENTIALS)
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
-@@ -136,7 +136,7 @@ COMPONENT_EXPORT(SIGNIN_SWITCHES)
+@@ -137,7 +137,7 @@ COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE_PARAM(double, kChromeAndroidIdentitySurveyWebProbability);
  #endif  // BUILDFLAG(IS_ANDROID)
  
@@ -113630,7 +113630,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // Enables surveys to measure the effectiveness of the identity model.
  // These surveys would be displayed after interactions such as signin, profile
  // switching, etc. Please keep sorted alphabetically.
-@@ -211,16 +211,16 @@ BASE_DECLARE_FEATURE_PARAM(
+@@ -212,16 +212,16 @@ BASE_DECLARE_FEATURE_PARAM(
      double,
      kChromeIdentitySurveySwitchProfileFromProfilePickerProbability);
  // LINT.ThenChange(//chrome/browser/signin/signin_hats_util.cc)
@@ -113650,7 +113650,7 @@ index 8746baf4e8..92e4ba05ee 100644
  
  #if BUILDFLAG(IS_CHROMEOS)
  // If enabled, the primary account consent level on ChromeOS is set to kSignin
-@@ -245,7 +245,7 @@ COMPONENT_EXPORT(SIGNIN_SWITCHES)
+@@ -246,7 +246,7 @@ COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kCrossDeviceSigninDismissModals);
  #endif  // BUILDFLAG(IS_IOS)
  
@@ -113659,7 +113659,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // Feature flag to enable cross-device sign-in promo.
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kCrossDeviceSigninFromDesktop);
-@@ -264,7 +264,7 @@ BASE_DECLARE_FEATURE(kCrossDeviceSigninFromDesktopFollowup);
+@@ -265,7 +265,7 @@ BASE_DECLARE_FEATURE(kCrossDeviceSigninFromDesktopFollowup);
  // the What's New page.
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  extern const base::FeatureParam<bool> kCrossDeviceSigninFromDesktopWhatsNew;
@@ -113668,7 +113668,7 @@ index 8746baf4e8..92e4ba05ee 100644
  
  #if BUILDFLAG(ENABLE_DICE_SUPPORT)
  // Feature flag to send `version=2` in the `X-Chrome-ID-Consistency-Request`
-@@ -280,7 +280,7 @@ COMPONENT_EXPORT(SIGNIN_SWITCHES)
+@@ -281,7 +281,7 @@ COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kDiceLinkedAccounts);
  #endif  // BUILDFLAG(ENABLE_DICE_SUPPORT)
  
@@ -113677,7 +113677,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // Controls whether the First Run animations are disabled or not. If the feature
  // is enabled, animations in the First Run are disabled, otherwise they're
  // enabled. It should be only used for the testing purposes (e.g. pixel tests)
-@@ -290,7 +290,7 @@ BASE_DECLARE_FEATURE(kDiceLinkedAccounts);
+@@ -291,7 +291,7 @@ BASE_DECLARE_FEATURE(kDiceLinkedAccounts);
  // starts, otherwise the animations will start.
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kDisableFirstRunAnimationsForTesting);
@@ -113686,7 +113686,7 @@ index 8746baf4e8..92e4ba05ee 100644
  
  #if BUILDFLAG(IS_IOS)
  // Feature flag controlling whether Chrome should avoid adding SID/LSID cookies
-@@ -533,7 +533,7 @@ extern const base::FeatureParam<base::TimeDelta>
+@@ -539,7 +539,7 @@ extern const base::FeatureParam<base::TimeDelta>
      kPolicyDisclaimerRegistrationRetryDelay;
  #endif
  
@@ -113695,7 +113695,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // This feature controls showing the visually refreshed enterprise signin
  // dialogs, i.e. all the screens served by `ManagedUserProfileNoticeUI`
  // (enterprise profile welcome/creation, OIDC and the device signals
-@@ -555,7 +555,7 @@ BASE_DECLARE_FEATURE(kEnterpriseSigninDialogsRefresh);
+@@ -561,7 +561,7 @@ BASE_DECLARE_FEATURE(kEnterpriseSigninDialogsRefresh);
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  bool IsEnterpriseSigninDialogsRefreshEnabled(
      bool is_in_search_engine_choice_region);
@@ -113704,7 +113704,7 @@ index 8746baf4e8..92e4ba05ee 100644
  
  #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
  // Controls whether the navigation performed by
-@@ -570,7 +570,7 @@ BASE_DECLARE_FEATURE(kExtensionWebAuthFlowInitiatorOrigin);
+@@ -576,7 +576,7 @@ BASE_DECLARE_FEATURE(kExtensionWebAuthFlowInitiatorOrigin);
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kFetchAccountCapabilitiesOnRestart);
  
@@ -113713,7 +113713,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // This feature controls running visually refreshed first run and profile
  // creation flows, including the choice screen, for users in search engine
  // choice screen regions. This feature is no-op if `kFirstRunDesktopRefresh` is
-@@ -581,9 +581,9 @@ BASE_DECLARE_FEATURE(kFetchAccountCapabilitiesOnRestart);
+@@ -587,9 +587,9 @@ BASE_DECLARE_FEATURE(kFetchAccountCapabilitiesOnRestart);
  // instead.
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kFirstRunDesktopChoiceScreenRefresh);
@@ -113725,7 +113725,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // This feature controls running visually refreshed first run and profile
  // creation flows for users outside of the search engine choice regions. To
  // enable the refresh in search engine choice screen regions,
-@@ -599,9 +599,9 @@ BASE_DECLARE_FEATURE(kFirstRunDesktopRefresh);
+@@ -605,9 +605,9 @@ BASE_DECLARE_FEATURE(kFirstRunDesktopRefresh);
  // flags).
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  bool IsFirstRunDesktopRefreshEnabled(bool is_in_search_engine_choice_region);
@@ -113737,7 +113737,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // A HaTS survey flag for the survey to gather user feedback after the changes
  // introduced with `kFirstRunDesktopRefresh`.
  //
-@@ -609,9 +609,9 @@ bool IsFirstRunDesktopRefreshEnabled(bool is_in_search_engine_choice_region);
+@@ -615,9 +615,9 @@ bool IsFirstRunDesktopRefreshEnabled(bool is_in_search_engine_choice_region);
  // survey.
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kFirstRunDesktopRefreshSurvey);
@@ -113749,7 +113749,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // It enables the first run revamp (introduce new UIs and additional effects).
  // This feature is no-op if `kFirstRunDesktopRefresh` is disabled.
  //
-@@ -625,9 +625,9 @@ BASE_DECLARE_FEATURE(kFirstRunDesktopRevamp);
+@@ -631,9 +631,9 @@ BASE_DECLARE_FEATURE(kFirstRunDesktopRevamp);
  // `kFirstRunDesktopChoiceScreenRefresh` flags).
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  bool IsFirstRunDesktopRevampEnabled(bool is_in_search_engine_choice_region);
@@ -113761,7 +113761,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // A HaTS survey flag for the survey to gather user feedback after the changes
  // introduced with `kFirstRunDesktopRevamp` for users who are not eligible for
  // the Feature Showcase.
-@@ -636,16 +636,16 @@ bool IsFirstRunDesktopRevampEnabled(bool is_in_search_engine_choice_region);
+@@ -642,16 +642,16 @@ bool IsFirstRunDesktopRevampEnabled(bool is_in_search_engine_choice_region);
  // survey.
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kFirstRunDesktopRevampNoFeatureShowcaseSurvey);
@@ -113782,7 +113782,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // A HaTS survey flag for the survey to gather user feedback after the changes
  // introduced with `kFirstRunDesktopRevamp` for users who are eligible for the
  // Feature Showcase.
-@@ -654,9 +654,9 @@ BASE_DECLARE_FEATURE(kFirstRunDesktopRevampSound);
+@@ -660,9 +660,9 @@ BASE_DECLARE_FEATURE(kFirstRunDesktopRevampSound);
  // survey.
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kFirstRunDesktopRevampSurvey);
@@ -113794,7 +113794,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // This feature controls whether Gemini step can be shown in the feature
  // showcase. This feature is no-op if IsFirstRunDesktopRevamp() equals false.
  //
-@@ -664,7 +664,7 @@ BASE_DECLARE_FEATURE(kFirstRunDesktopRevampSurvey);
+@@ -670,7 +670,7 @@ BASE_DECLARE_FEATURE(kFirstRunDesktopRevampSurvey);
  // --force-fre-feature-showcase-steps (which should be used only for testing).
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kFirstRunFeatureShowcaseGeminiStep);
@@ -113803,7 +113803,7 @@ index 8746baf4e8..92e4ba05ee 100644
  
  #if BUILDFLAG(IS_ANDROID)
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
-@@ -766,7 +766,7 @@ COMPONENT_EXPORT(SIGNIN_SWITCHES)
+@@ -772,7 +772,7 @@ COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kOpenSystemAccountSettingsDirectly);
  #endif  // BUILDFLAG(IS_ANDROID)
  
@@ -113812,7 +113812,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // It enables the pre first run desktop refresh (changes to the onboarding flow
  // prior to the core first run).
  //
-@@ -783,9 +783,9 @@ BASE_DECLARE_FEATURE(kPreFirstRunDesktopRefresh);
+@@ -789,9 +789,9 @@ BASE_DECLARE_FEATURE(kPreFirstRunDesktopRefresh);
  // `kFirstRunDesktopRefresh` and `kFirstRunDesktopChoiceScreenRefresh` flags).
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  bool IsPreFirstRunDesktopRefreshEnabled();
@@ -113824,7 +113824,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // A HaTS survey flag for the survey to gather user feedback after the changes
  // introduced with `kPreFirstRunDesktopRefresh` for users who are not eligible
  // for the Feature Showcase.
-@@ -794,9 +794,9 @@ bool IsPreFirstRunDesktopRefreshEnabled();
+@@ -800,9 +800,9 @@ bool IsPreFirstRunDesktopRefreshEnabled();
  // survey.
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kPreFirstRunDesktopRefreshNoFeatureShowcaseSurvey);
@@ -113836,7 +113836,7 @@ index 8746baf4e8..92e4ba05ee 100644
  // A HaTS survey flag for the survey to gather user feedback after the changes
  // introduced with `kPreFirstRunDesktopRefresh` for users who are eligible for
  // the Feature Showcase.
-@@ -805,14 +805,14 @@ BASE_DECLARE_FEATURE(kPreFirstRunDesktopRefreshNoFeatureShowcaseSurvey);
+@@ -811,14 +811,14 @@ BASE_DECLARE_FEATURE(kPreFirstRunDesktopRefreshNoFeatureShowcaseSurvey);
  // survey.
  COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kPreFirstRunDesktopRefreshSurvey);
@@ -113854,7 +113854,7 @@ index 8746baf4e8..92e4ba05ee 100644
  
  #if BUILDFLAG(IS_ANDROID)
  // Shows the Signin Button Profile Disc in the toolbar on all pages, rather than
-@@ -882,11 +882,11 @@ COMPONENT_EXPORT(SIGNIN_SWITCHES)
+@@ -888,11 +888,11 @@ COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kSigninLevelUpButton);
  #endif  // BUILDFLAG(IS_ANDROID)
  
@@ -113868,7 +113868,7 @@ index 8746baf4e8..92e4ba05ee 100644
  
  // Feature flag used for testing purposes only:
  //
-@@ -942,11 +942,11 @@ COMPONENT_EXPORT(SIGNIN_SWITCHES)
+@@ -948,11 +948,11 @@ COMPONENT_EXPORT(SIGNIN_SWITCHES)
  BASE_DECLARE_FEATURE(kSupportAddSessionEmailPrefill);
  #endif
  
@@ -115219,7 +115219,7 @@ index 0000000000..a85121ab4d
 +#endif  // COMPONENTS_TRACING_COMMON_HITRACE_EXPORT_OHOS_H_
 \ No newline at end of file
 diff --git a/components/trusted_vault/trusted_vault_connection_impl.cc b/components/trusted_vault/trusted_vault_connection_impl.cc
-index 2431181618..8313fda4d6 100644
+index fe35544811..b3aa3d5cf3 100644
 --- a/components/trusted_vault/trusted_vault_connection_impl.cc
 +++ b/components/trusted_vault/trusted_vault_connection_impl.cc
 @@ -107,6 +107,9 @@ GetLocalPhysicalDeviceType() {
@@ -115301,7 +115301,7 @@ index debaa8a3e8..17f3c65388 100644
  
    // Possible form factors Chrome is running on.
 diff --git a/components/variations/service/variations_field_trial_creator_unittest.cc b/components/variations/service/variations_field_trial_creator_unittest.cc
-index c7cf1fef86..e188cb0849 100644
+index f69a9aa74f..3bfcce1e59 100644
 --- a/components/variations/service/variations_field_trial_creator_unittest.cc
 +++ b/components/variations/service/variations_field_trial_creator_unittest.cc
 @@ -1977,6 +1977,15 @@ constexpr Study::FormFactor kAllFormFactors[] = {
@@ -115321,10 +115321,10 @@ index c7cf1fef86..e188cb0849 100644
      "H4sIAAAAAAAA/4TPT2vCQBAF8Gz+Z0qh7K20lVAvcxdkLzksVmRjLVqDPQ6xXTQoSakJ/"
      "fplrbeAe34zP96D4Xox2b115cfvWlZSqp1ScpVlw/FsLCfL0Wj1ozI+BV92bSNY/"
 diff --git a/components/variations/service/variations_service.cc b/components/variations/service/variations_service.cc
-index 18d0c48c93..4c1d825a2f 100644
+index a0dbba7cc3..0cc3b204a4 100644
 --- a/components/variations/service/variations_service.cc
 +++ b/components/variations/service/variations_service.cc
-@@ -156,6 +156,8 @@ std::string GetPlatformString() {
+@@ -162,6 +162,8 @@ std::string GetPlatformString() {
    // Default BSD and SOLARIS to Linux to not break those builds, although these
    // platforms are not officially supported by Chrome.
    return "linux";
@@ -115375,10 +115375,10 @@ index 1788e9131e..921972bf06 100644
  
  }  // namespace variations
 diff --git a/components/viz/client/frame_eviction_manager.cc b/components/viz/client/frame_eviction_manager.cc
-index 4033491bd141..b515447b8872 100644
+index 4033491bd1..b515447b88 100644
 --- a/components/viz/client/frame_eviction_manager.cc
 +++ b/components/viz/client/frame_eviction_manager.cc
-@@ -113,11 +113,20 @@
+@@ -113,11 +113,20 @@ void FrameEvictionManager::UnlockFrame(FrameEvictionManagerClient* frame) {
    }
  }
  
@@ -115400,7 +115400,7 @@ index 4033491bd141..b515447b8872 100644
        base::BindOnce(&FrameEvictionManager::CullOldUnlockedFrames,
                       base::Unretained(this)));
  }
-@@ -189,7 +198,7 @@
+@@ -189,7 +198,7 @@ void FrameEvictionManager::CullOldUnlockedFrames() {
    auto now = clock_->NowTicks();
    while (!unlocked_frames_.empty() &&
           (should_cull_all ||
@@ -115410,10 +115410,10 @@ index 4033491bd141..b515447b8872 100644
      auto* frame = unlocked_frames_.back().first;
      frame->EvictCurrentFrame();
 diff --git a/components/viz/client/frame_eviction_manager.h b/components/viz/client/frame_eviction_manager.h
-index 1d4a945b07d1..987d999f50a1 100644
+index 1d4a945b07..987d999f50 100644
 --- a/components/viz/client/frame_eviction_manager.h
 +++ b/components/viz/client/frame_eviction_manager.h
-@@ -73,6 +73,7 @@
+@@ -73,6 +73,7 @@ class VIZ_CLIENT_EXPORT FrameEvictionManager
    void UnlockFrame(FrameEvictionManagerClient*);
  
    size_t GetMaxNumberOfSavedFrames() const;
@@ -115421,7 +115421,7 @@ index 1d4a945b07d1..987d999f50a1 100644
  
    // For testing only
    void set_max_number_of_saved_frames(size_t max_number_of_saved_frames) {
-@@ -144,6 +145,7 @@
+@@ -144,6 +145,7 @@ class VIZ_CLIENT_EXPORT FrameEvictionManager
    // Argument of the last CullUnlockedFrames call while paused.
    std::optional<size_t> pending_unlocked_frame_limit_;
  
@@ -115430,10 +115430,10 @@ index 1d4a945b07d1..987d999f50a1 100644
    raw_ptr<const base::TickClock> clock_ = base::DefaultTickClock::GetInstance();
  
 diff --git a/components/viz/client/frame_eviction_manager_unittest.cc b/components/viz/client/frame_eviction_manager_unittest.cc
-index 1d27c91fcdaa..6c7fc1743631 100644
+index 1d27c91fcd..6c7fc17436 100644
 --- a/components/viz/client/frame_eviction_manager_unittest.cc
 +++ b/components/viz/client/frame_eviction_manager_unittest.cc
-@@ -172,6 +172,20 @@
+@@ -172,6 +172,20 @@ TEST_P(FrameEvictionManagerTest, PeriodicCulling) {
  
    task_runner->FastForwardBy(FrameEvictionManager::kPeriodicCullingDelay);
    EXPECT_FALSE(frame2.has_frame());
@@ -115475,7 +115475,7 @@ index f26d694210..9bee8e79a3 100644
      sources += [
        "display/overlay_processor_delegated_support.cc",
 diff --git a/components/viz/service/display/direct_renderer.cc b/components/viz/service/display/direct_renderer.cc
-index 524d48f1ad..2cf189bfd5 100644
+index fdb00a9aea..e41a3d8819 100644
 --- a/components/viz/service/display/direct_renderer.cc
 +++ b/components/viz/service/display/direct_renderer.cc
 @@ -410,6 +410,7 @@ void DirectRenderer::DrawFrame(
@@ -116312,10 +116312,10 @@ index e4affc527d..e89094e9e2 100644
  
    // Flags marked with this are internal to the flags system. Never set this on
 diff --git a/content/app/BUILD.gn b/content/app/BUILD.gn
-index d9b662aab3..a8e3cc6204 100644
+index aaac8741f2..2870264be9 100644
 --- a/content/app/BUILD.gn
 +++ b/content/app/BUILD.gn
-@@ -85,6 +85,9 @@ source_set("content_main_runner_app") {
+@@ -84,6 +84,9 @@ source_set("content_main_runner_app") {
    if (build_tflite_with_xnnpack) {
      deps += [ "//third_party/cpuinfo" ]
    }
@@ -116375,10 +116375,10 @@ index 5efc20926c..ceec709fa8 100644
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 diff --git a/content/app/initialize_mojo_core.cc b/content/app/initialize_mojo_core.cc
-index f1a2c78d42..a3098dba21 100644
+index 4421c65d9e..c67d941edd 100644
 --- a/content/app/initialize_mojo_core.cc
 +++ b/content/app/initialize_mojo_core.cc
-@@ -49,13 +49,14 @@ void InitializeMojoCore() {
+@@ -48,13 +48,14 @@ void InitializeMojoCore() {
      config.force_direct_shared_memory_allocation = true;
  #endif
  
@@ -116396,10 +116396,10 @@ index f1a2c78d42..a3098dba21 100644
          sandbox::policy::SandboxTypeFromCommandLine(command_line);
      config.direct_unsafe_shared_memory_allocation =
 diff --git a/content/browser/BUILD.gn b/content/browser/BUILD.gn
-index 4e929a8d7c..9ba9486bc3 100644
+index 5beda3489b..945d88d30a 100644
 --- a/content/browser/BUILD.gn
 +++ b/content/browser/BUILD.gn
-@@ -248,6 +248,7 @@ source_set("browser") {
+@@ -260,6 +260,7 @@ source_set("browser") {
      "//gpu/vulkan:buildflags",
      "//media",
      "//media:media_buildflags",
@@ -116407,7 +116407,7 @@ index 4e929a8d7c..9ba9486bc3 100644
      "//media/capture",
      "//media/capture:capture_switches",
      "//media/midi",
-@@ -2853,6 +2854,18 @@ source_set("browser") {
+@@ -2872,6 +2873,18 @@ source_set("browser") {
      deps += [ "//sandbox" ]
    }
  
@@ -116426,7 +116426,7 @@ index 4e929a8d7c..9ba9486bc3 100644
    if (is_linux) {
      sources += [
        "accessibility/browser_accessibility_state_impl_auralinux.cc",
-@@ -3641,6 +3654,41 @@ source_set("browser") {
+@@ -3660,6 +3673,41 @@ source_set("browser") {
      deps += [ "//components/vrp_flags" ]
      public_deps += [ "//components/vrp_flags:mojom" ]
    }
@@ -118171,7 +118171,7 @@ index 7bda27d794..5d696a9a0f 100644
    cmd_line->CopySwitchesFrom(browser_command_line, kForwardSwitches);
  
 diff --git a/content/browser/browser_interface_binders.cc b/content/browser/browser_interface_binders.cc
-index ec3892a0c0..a7d25a0509 100644
+index 6e0f09d896..aa08680591 100644
 --- a/content/browser/browser_interface_binders.cc
 +++ b/content/browser/browser_interface_binders.cc
 @@ -113,6 +113,7 @@
@@ -118182,7 +118182,7 @@ index ec3892a0c0..a7d25a0509 100644
  #include "mojo/public/cpp/bindings/binder_map.h"
  #include "mojo/public/cpp/bindings/message.h"
  #include "mojo/public/cpp/bindings/pending_receiver.h"
-@@ -1278,7 +1279,8 @@ void PopulateBinderMapWithContext(
+@@ -1279,7 +1280,8 @@ void PopulateBinderMapWithContext(
        &BindRenderFrameHostImpl<
            &RenderFrameHostImpl::BindMediaInterfaceFactoryReceiver>);
  
@@ -118193,7 +118193,7 @@ index ec3892a0c0..a7d25a0509 100644
        &BindRenderFrameHostImpl<
            &RenderFrameHostImpl::BindKeySystemSupportReceiver>);
 diff --git a/content/browser/browser_main_loop.cc b/content/browser/browser_main_loop.cc
-index 81f984a64f..9b38784c8f 100644
+index f6db8a5c44..77adf4d9f2 100644
 --- a/content/browser/browser_main_loop.cc
 +++ b/content/browser/browser_main_loop.cc
 @@ -138,6 +138,10 @@
@@ -118236,7 +118236,7 @@ index 81f984a64f..9b38784c8f 100644
    // Prior to any processing happening on the IO thread, we create the
    // CDM service as it is predominantly used from the IO thread. This must
    // be called on the main thread since it involves file path checks.
-@@ -1553,6 +1559,11 @@ void BrowserMainLoop::PostCreateThreadsImpl() {
+@@ -1557,6 +1563,11 @@ void BrowserMainLoop::PostCreateThreadsImpl() {
    FontUniqueNameLookup::GetInstance();
  #endif
  
@@ -118437,10 +118437,10 @@ index 0000000000..c256ed8130
 +}  // namespace internal
 +}  // namespace content
 diff --git a/content/browser/compositor/viz_process_transport_factory.cc b/content/browser/compositor/viz_process_transport_factory.cc
-index 53219f0aae..5c795907d1 100644
+index 1e5c12f37a..fa1fd74cbd 100644
 --- a/content/browser/compositor/viz_process_transport_factory.cc
 +++ b/content/browser/compositor/viz_process_transport_factory.cc
-@@ -419,6 +419,9 @@ void VizProcessTransportFactory::OnEstablishedGpuChannel(
+@@ -416,6 +416,9 @@ void VizProcessTransportFactory::OnEstablishedGpuChannel(
    }
  
    root_params->frame_sink_id = compositor->frame_sink_id();
@@ -118603,7 +118603,7 @@ index 7b16e7c395..1aa0d23418 100644
  
    // Callback type for Watch(). |path| points to the file that was updated,
 diff --git a/content/browser/file_system_access/file_system_access_file_handle_impl.cc b/content/browser/file_system_access/file_system_access_file_handle_impl.cc
-index e4b3716e15..dcfd3416c7 100644
+index 2c0cc9536a..24fbbd177c 100644
 --- a/content/browser/file_system_access/file_system_access_file_handle_impl.cc
 +++ b/content/browser/file_system_access/file_system_access_file_handle_impl.cc
 @@ -61,6 +61,10 @@
@@ -118617,7 +118617,7 @@ index e4b3716e15..dcfd3416c7 100644
  using blink::mojom::FileSystemAccessStatus;
  using storage::BlobDataHandle;
  using storage::BlobImpl;
-@@ -741,6 +745,25 @@ void FileSystemAccessFileHandleImpl::StartCreateSwapFile(
+@@ -771,6 +775,25 @@ void FileSystemAccessFileHandleImpl::StartCreateSwapFile(
      } else {
        swap_url = url().CreateSibling(*opt_swap_name);
      }
@@ -119491,10 +119491,10 @@ index ec1f5a20dd..d93b3e0b1c 100644
        GetContentClient()->browser()->GetMediaObserver();
  
 diff --git a/content/browser/media/capture/desktop_capture_device.cc b/content/browser/media/capture/desktop_capture_device.cc
-index dbec4584f9..cf3f0f027f 100644
+index 9254294051..6795c46d84 100644
 --- a/content/browser/media/capture/desktop_capture_device.cc
 +++ b/content/browser/media/capture/desktop_capture_device.cc
-@@ -1328,6 +1328,12 @@ std::unique_ptr<media::VideoCaptureDevice> DesktopCaptureDevice::Create(
+@@ -1420,6 +1420,12 @@ std::unique_ptr<media::VideoCaptureDevice> DesktopCaptureDevice::Create(
  
    VLOG(1) << __func__ << "(source=" << source.ToString() << ")";
    auto options = desktop_capture::CreateDesktopCaptureOptions();
@@ -119711,7 +119711,7 @@ index adbbc03b96..3c8e7c8a76 100644
    AddOrRemovePlayer();
  }
 diff --git a/content/browser/media/session/media_session_impl.cc b/content/browser/media/session/media_session_impl.cc
-index 7cdef66816..a8c499ef9d 100644
+index 98a051632b..649be36ea9 100644
 --- a/content/browser/media/session/media_session_impl.cc
 +++ b/content/browser/media/session/media_session_impl.cc
 @@ -180,6 +180,8 @@ MediaSession* MediaSession::Get(WebContents* web_contents) {
@@ -119723,7 +119723,7 @@ index 7cdef66816..a8c499ef9d 100644
  // static
  MediaSession* MediaSession::GetIfExists(WebContents* contents) {
    return MediaSessionImpl::FromWebContents(contents);
-@@ -910,6 +912,8 @@ bool MediaSessionImpl::IsActive() const {
+@@ -912,6 +914,8 @@ bool MediaSessionImpl::IsActive() const {
    return audio_focus_state_ == State::ACTIVE;
  }
  
@@ -119959,10 +119959,10 @@ index 0000000000..113fda22f2
 +
 +#endif  // CONTENT_BROWSER_MEMORY_SWAP_METRICS_DRIVER_IMPL_OHOS_H_
 diff --git a/content/browser/picture_in_picture/video_picture_in_picture_window_controller_impl.cc b/content/browser/picture_in_picture/video_picture_in_picture_window_controller_impl.cc
-index 97bcf57e6b..a04c3c3f11 100644
+index f07ad0e7c3..695803ec9f 100644
 --- a/content/browser/picture_in_picture/video_picture_in_picture_window_controller_impl.cc
 +++ b/content/browser/picture_in_picture/video_picture_in_picture_window_controller_impl.cc
-@@ -209,6 +209,12 @@ void VideoPictureInPictureWindowControllerImpl::UpdatePlaybackState() {
+@@ -226,6 +226,12 @@ void VideoPictureInPictureWindowControllerImpl::UpdatePlaybackState() {
      playback_state = VideoOverlayWindow::PlaybackState::kEndOfVideo;
    }
  
@@ -119975,7 +119975,7 @@ index 97bcf57e6b..a04c3c3f11 100644
    window_->SetPlaybackState(playback_state);
  }
  
-@@ -582,6 +588,17 @@ void VideoPictureInPictureWindowControllerImpl::MediaSessionActionsChanged(
+@@ -607,6 +613,17 @@ void VideoPictureInPictureWindowControllerImpl::MediaSessionActionsChanged(
        media_session_action_next_slide_handled_);
    window_->SetPreviousSlideButtonVisibility(
        media_session_action_previous_slide_handled_);
@@ -119994,7 +119994,7 @@ index 97bcf57e6b..a04c3c3f11 100644
  
  void VideoPictureInPictureWindowControllerImpl::MediaSessionPositionChanged(
 diff --git a/content/browser/renderer_host/delegated_frame_host.cc b/content/browser/renderer_host/delegated_frame_host.cc
-index 2dc65b8855..47f7351b5a 100644
+index bae6522a45..22ba0c2c4d 100644
 --- a/content/browser/renderer_host/delegated_frame_host.cc
 +++ b/content/browser/renderer_host/delegated_frame_host.cc
 @@ -139,7 +139,7 @@ bool DelegatedFrameHost::HasSavedFrame() const {
@@ -120304,10 +120304,10 @@ index 5961f20e2f..1ddbcb5c95 100644
        const base::UnguessableToken& session_id,
        media::mojom::SubCaptureTargetType type,
 diff --git a/content/browser/renderer_host/media/media_stream_manager.cc b/content/browser/renderer_host/media/media_stream_manager.cc
-index b06811465f..df430588d4 100644
+index 2326a2d634..2f62b53079 100644
 --- a/content/browser/renderer_host/media/media_stream_manager.cc
 +++ b/content/browser/renderer_host/media/media_stream_manager.cc
-@@ -3262,7 +3262,7 @@ void MediaStreamManager::PanTiltZoomPermissionChecked(
+@@ -3267,7 +3267,7 @@ void MediaStreamManager::PanTiltZoomPermissionChecked(
      return;
    }
  
@@ -120317,10 +120317,10 @@ index b06811465f..df430588d4 100644
    //    effect, so a direct call to SetCapturedDisplaySurfaceFocus()
    //    before the scheduled task is executed would render the scheduled
 diff --git a/content/browser/renderer_host/navigation_request.cc b/content/browser/renderer_host/navigation_request.cc
-index fbd2863a17..2f0fb7656b 100644
+index d13520ee48..9750750892 100644
 --- a/content/browser/renderer_host/navigation_request.cc
 +++ b/content/browser/renderer_host/navigation_request.cc
-@@ -2728,11 +2728,19 @@ bool NavigationRequest::MaybeStartPrerenderingActivationChecks() {
+@@ -2808,11 +2808,19 @@ bool NavigationRequest::MaybeStartPrerenderingActivationChecks() {
        weak_factory_.GetWeakPtr(),
        CommitDeferringCondition::NavigationType::kPrerenderedPageActivation,
        candidate_prerender_host_id);
@@ -120344,7 +120344,7 @@ index fbd2863a17..2f0fb7656b 100644
  }
  
 diff --git a/content/browser/renderer_host/navigator.cc b/content/browser/renderer_host/navigator.cc
-index 77e6b27f41..54dbd85a54 100644
+index fe8f886656..fc22344e1a 100644
 --- a/content/browser/renderer_host/navigator.cc
 +++ b/content/browser/renderer_host/navigator.cc
 @@ -65,6 +65,10 @@
@@ -120417,10 +120417,10 @@ index e20db48c2f..2f55bc3800 100644
    // RenderFrameHost objects using this Navigator.
    NavigationControllerImpl controller_;
 diff --git a/content/browser/renderer_host/render_process_host_impl.cc b/content/browser/renderer_host/render_process_host_impl.cc
-index 766cd4bdab..8ac97dc2c6 100644
+index e9cacbec74..f9dd6d63ae 100644
 --- a/content/browser/renderer_host/render_process_host_impl.cc
 +++ b/content/browser/renderer_host/render_process_host_impl.cc
-@@ -3888,6 +3888,16 @@ void RenderProcessHostImpl::AppendRendererCommandLine(
+@@ -3904,6 +3904,16 @@ void RenderProcessHostImpl::AppendRendererCommandLine(
          switches::kDisableVideoCaptureUseGpuMemoryBuffer);
    }
  #endif  // BUILDFLAG(IS_LINUX)
@@ -120437,7 +120437,7 @@ index 766cd4bdab..8ac97dc2c6 100644
  }
  
  void RenderProcessHostImpl::PropagateBrowserCommandLineToRenderer(
-@@ -3896,6 +3906,13 @@ void RenderProcessHostImpl::PropagateBrowserCommandLineToRenderer(
+@@ -3912,6 +3922,13 @@ void RenderProcessHostImpl::PropagateBrowserCommandLineToRenderer(
    // Propagate the following switches to the renderer command line (along
    // with any associated values) if present in the browser command line.
    static const char* const kSwitchNames[] = {
@@ -120452,10 +120452,10 @@ index 766cd4bdab..8ac97dc2c6 100644
        sandbox::policy::switches::kDisableLandlockSandbox,
        sandbox::policy::switches::kDisableSeccompFilterSandbox,
 diff --git a/content/browser/renderer_host/render_process_host_impl.h b/content/browser/renderer_host/render_process_host_impl.h
-index 06cf8acb23..59ab4d3548 100644
+index a2f606e2bd..c7d22d9a50 100644
 --- a/content/browser/renderer_host/render_process_host_impl.h
 +++ b/content/browser/renderer_host/render_process_host_impl.h
-@@ -1326,7 +1326,7 @@ class CONTENT_EXPORT RenderProcessHostImpl
+@@ -1334,7 +1334,7 @@ class CONTENT_EXPORT RenderProcessHostImpl
    // if the request isn't handled on the IO thread.
    void OnBindHostReceiver(mojo::GenericPendingReceiver receiver);
  
@@ -120532,10 +120532,10 @@ index 7c7e8a4a82..609e03bfbf 100644
    virtual ~RenderViewHostDelegateView() {}
  };
 diff --git a/content/browser/renderer_host/render_widget_host_view_aura.cc b/content/browser/renderer_host/render_widget_host_view_aura.cc
-index 98303c3ef0..042e27ec19 100644
+index a6a1c7e688..f345cd411a 100644
 --- a/content/browser/renderer_host/render_widget_host_view_aura.cc
 +++ b/content/browser/renderer_host/render_widget_host_view_aura.cc
-@@ -115,6 +115,11 @@
+@@ -116,6 +116,11 @@
  #include "ui/wm/public/scoped_tooltip_disabler.h"
  #include "ui/wm/public/tooltip_client.h"
  
@@ -120547,7 +120547,7 @@ index 98303c3ef0..042e27ec19 100644
  #if BUILDFLAG(IS_WIN)
  #include <windows.h>
  
-@@ -138,9 +143,9 @@
+@@ -139,9 +144,9 @@
  
  #if BUILDFLAG(IS_LINUX)
  #include "ui/accessibility/platform/browser_accessibility_auralinux.h"
@@ -120559,7 +120559,7 @@ index 98303c3ef0..042e27ec19 100644
  #endif
  
  #if BUILDFLAG(IS_CHROMEOS)
-@@ -576,7 +581,7 @@ gfx::NativeViewAccessible RenderWidgetHostViewAura::GetNativeViewAccessible() {
+@@ -599,7 +604,7 @@ gfx::NativeViewAccessible RenderWidgetHostViewAura::GetNativeViewAccessible() {
      return ToBrowserAccessibilityWin(manager->GetBrowserAccessibilityRoot())
          ->GetCOM();
  
@@ -120568,7 +120568,7 @@ index 98303c3ef0..042e27ec19 100644
    ui::BrowserAccessibilityManager* manager =
        host()->GetOrCreateRootBrowserAccessibilityManager();
    if (manager && manager->GetBrowserAccessibilityRoot())
-@@ -1722,9 +1727,30 @@ base::i18n::TextDirection RenderWidgetHostViewAura::GetTextDirection() const {
+@@ -1763,9 +1768,30 @@ base::i18n::TextDirection RenderWidgetHostViewAura::GetTextDirection() const {
  }
  
  int RenderWidgetHostViewAura::GetTextInputFlags() const {
@@ -120602,7 +120602,7 @@ index 98303c3ef0..042e27ec19 100644
  }
  
  bool RenderWidgetHostViewAura::CanComposeInline() const {
-@@ -2086,6 +2112,10 @@ void RenderWidgetHostViewAura::EnsureCaretNotInRect(
+@@ -2127,6 +2153,10 @@ void RenderWidgetHostViewAura::EnsureCaretNotInRect(
    // If keyboard is disabled, reset the insets_.
    if (keyboard_occluded_bounds_.IsEmpty()) {
      SetInsets(gfx::Insets());
@@ -120613,7 +120613,7 @@ index 98303c3ef0..042e27ec19 100644
    } else {
      UpdateInsetsWithVirtualKeyboardEnabled();
    }
-@@ -3996,4 +4026,29 @@ void RenderWidgetHostViewAura::ForwardArabicIndicCharEventWithLatencyInfo(
+@@ -4067,4 +4097,29 @@ void RenderWidgetHostViewAura::ForwardArabicIndicCharEventWithLatencyInfo(
  }
  #endif  // BUILDFLAG(IS_WIN)
  
@@ -120644,10 +120644,10 @@ index 98303c3ef0..042e27ec19 100644
 +
  }  // namespace content
 diff --git a/content/browser/renderer_host/render_widget_host_view_aura.h b/content/browser/renderer_host/render_widget_host_view_aura.h
-index 43e396e1f1..c3ed4a372e 100644
+index 16150b4a17..f4cdc607f6 100644
 --- a/content/browser/renderer_host/render_widget_host_view_aura.h
 +++ b/content/browser/renderer_host/render_widget_host_view_aura.h
-@@ -292,6 +292,11 @@ class CONTENT_EXPORT RenderWidgetHostViewAura
+@@ -289,6 +289,11 @@ class CONTENT_EXPORT RenderWidgetHostViewAura
                                       gfx::Rect* rect) const override;
    bool HasCompositionText() const override;
    ui::TextInputClient::FocusReason GetFocusReason() const override;
@@ -120659,7 +120659,7 @@ index 43e396e1f1..c3ed4a372e 100644
    bool GetTextRange(gfx::Range* range) const override;
    bool GetCompositionTextRange(gfx::Range* range) const override;
    bool GetEditableSelectionRange(gfx::Range* range) const override;
-@@ -741,6 +746,10 @@ class CONTENT_EXPORT RenderWidgetHostViewAura
+@@ -749,6 +754,10 @@ class CONTENT_EXPORT RenderWidgetHostViewAura
  
    void SetTooltipText(const std::u16string& tooltip_text);
  
@@ -121334,7 +121334,7 @@ index 0000000000..197a88eaab
 +}
 +}  // namespace content
 diff --git a/content/browser/storage_partition_impl.cc b/content/browser/storage_partition_impl.cc
-index 09f5b2b581..f43ca162e1 100644
+index 969d2800a1..353f5a8eec 100644
 --- a/content/browser/storage_partition_impl.cc
 +++ b/content/browser/storage_partition_impl.cc
 @@ -32,6 +32,9 @@
@@ -121369,7 +121369,7 @@ index 2aad8b4ad4..12ccc07bbb 100644
        // shutting down the service, we lose caching of the supported formats,
        // and re-querying these can take several seconds on certain Android
 diff --git a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_contents/web_contents_impl.cc
-index a2638c29d4..e315331861 100644
+index e9a95b02d6..322dcd3333 100644
 --- a/content/browser/web_contents/web_contents_impl.cc
 +++ b/content/browser/web_contents/web_contents_impl.cc
 @@ -4,6 +4,16 @@
@@ -121429,10 +121429,10 @@ index a2638c29d4..e315331861 100644
 +}
 +#endif
 +
- // These values are persisted to logs. Entries should not be renumbered and
- // numeric values should never be reused.
- //
-@@ -1478,6 +1517,9 @@ WebContentsImpl::WebContentsImpl(BrowserContext* browser_context)
+ // Killswitch for forbidding synchronous WebContents destruction while canceling
+ // dialogs.
+ BASE_FEATURE(kPreventWebContentsDestructionDuringDialogCancel,
+@@ -1509,6 +1548,9 @@ WebContentsImpl::WebContentsImpl(BrowserContext* browser_context)
  }
  
  WebContentsImpl::~WebContentsImpl() {
@@ -121442,7 +121442,7 @@ index a2638c29d4..e315331861 100644
    base::trace_event::TraceSessionObserverList::RemoveObserver(this);
    TRACE_EVENT0("content", "WebContentsImpl::~WebContentsImpl");
    if (tracing_track_) {
-@@ -3996,6 +4038,14 @@ void WebContentsImpl::DidChangeVisibleSecurityState() {
+@@ -4033,6 +4075,14 @@ void WebContentsImpl::DidChangeVisibleSecurityState() {
  const blink::web_pref::WebPreferences WebContentsImpl::ComputeWebPreferences(
      RenderFrameHostImpl* main_frame) {
    OPTIONAL_TRACE_EVENT0("browser", "WebContentsImpl::ComputeWebPreferences");
@@ -121457,7 +121457,7 @@ index a2638c29d4..e315331861 100644
    CHECK(main_frame->is_main_frame());
  
    blink::web_pref::WebPreferences prefs;
-@@ -5300,6 +5350,19 @@ PageVisibilityState WebContentsImpl::CalculatePageVisibilityState(
+@@ -5345,6 +5395,19 @@ PageVisibilityState WebContentsImpl::CalculatePageVisibilityState(
               has_picture_in_picture_document_) {
      return PageVisibilityState::kHiddenButPainting;
    }
@@ -121477,7 +121477,7 @@ index a2638c29d4..e315331861 100644
    return PageVisibilityState::kHidden;
  }
  
-@@ -5387,7 +5450,37 @@ void WebContentsImpl::UpdateVisibilityAndNotifyPageAndView(
+@@ -5432,7 +5495,37 @@ void WebContentsImpl::UpdateVisibilityAndNotifyPageAndView(
      ForEachRenderViewHost(view_mask, update_frame_tree_visibility);
    }
  
@@ -121515,7 +121515,7 @@ index a2638c29d4..e315331861 100644
  
    if (page_visibility == PageVisibilityState::kHidden) {
      // Similar to when showing the page, we only hide the page after
-@@ -12456,6 +12549,9 @@ void WebContentsImpl::MediaStartedPlaying(
+@@ -12564,6 +12657,9 @@ void WebContentsImpl::MediaStartedPlaying(
      const WebContentsObserver::MediaPlayerInfo& media_info,
      const MediaPlayerId& id) {
    OPTIONAL_TRACE_EVENT0("content", "WebContentsImpl::MediaStartedPlaying");
@@ -121525,7 +121525,7 @@ index a2638c29d4..e315331861 100644
    observers_.NotifyObservers(&WebContentsObserver::MediaStartedPlaying,
                               media_info, id);
  }
-@@ -12465,6 +12561,9 @@ void WebContentsImpl::MediaStoppedPlaying(
+@@ -12573,6 +12669,9 @@ void WebContentsImpl::MediaStoppedPlaying(
      const MediaPlayerId& id,
      WebContentsObserver::MediaStoppedReason reason) {
    OPTIONAL_TRACE_EVENT0("content", "WebContentsImpl::MediaStoppedPlaying");
@@ -121535,7 +121535,7 @@ index a2638c29d4..e315331861 100644
    observers_.NotifyObservers(&WebContentsObserver::MediaStoppedPlaying,
                               media_info, id, reason);
  }
-@@ -12472,6 +12571,9 @@ void WebContentsImpl::MediaStoppedPlaying(
+@@ -12580,6 +12679,9 @@ void WebContentsImpl::MediaStoppedPlaying(
  void WebContentsImpl::MediaMetadataChanged(
      const WebContentsObserver::MediaPlayerInfo& media_info,
      const MediaPlayerId& id) {
@@ -121545,7 +121545,7 @@ index a2638c29d4..e315331861 100644
    observers_.NotifyObservers(&WebContentsObserver::MediaMetadataChanged,
                               media_info, id);
  }
-@@ -13495,4 +13597,30 @@ void WebContentsImpl::EmitTracingSlice(const std::string& title) {
+@@ -13603,4 +13705,30 @@ void WebContentsImpl::EmitTracingSlice(const std::string& title) {
                });
  }
  
@@ -121577,7 +121577,7 @@ index a2638c29d4..e315331861 100644
 +
  }  // namespace content
 diff --git a/content/browser/web_contents/web_contents_impl.h b/content/browser/web_contents/web_contents_impl.h
-index 928d746f12..99a00ba7a8 100644
+index 47a842cad2..98c61a0715 100644
 --- a/content/browser/web_contents/web_contents_impl.h
 +++ b/content/browser/web_contents/web_contents_impl.h
 @@ -1438,6 +1438,15 @@ class CONTENT_EXPORT WebContentsImpl
@@ -121596,7 +121596,7 @@ index 928d746f12..99a00ba7a8 100644
    // Update the web contents visibility.
    void UpdateWebContentsVisibility(Visibility visibility) override;
  
-@@ -2977,6 +2986,11 @@ class CONTENT_EXPORT WebContentsImpl
+@@ -2989,6 +2998,11 @@ class CONTENT_EXPORT WebContentsImpl
    // True while `SetColorProviderSource()` is updating the observed source.
    bool is_setting_color_provider_source_ = false;
  
@@ -121609,7 +121609,7 @@ index 928d746f12..99a00ba7a8 100644
    base::WeakPtrFactory<WebContentsImpl> weak_factory_{this};
  };
 diff --git a/content/browser/web_contents/web_contents_view_aura.cc b/content/browser/web_contents/web_contents_view_aura.cc
-index 1ef552b30e..4c025c0f0b 100644
+index d93547da49..0cc9cc8c74 100644
 --- a/content/browser/web_contents/web_contents_view_aura.cc
 +++ b/content/browser/web_contents/web_contents_view_aura.cc
 @@ -190,7 +190,8 @@ class WebDragSourceAura : public content::WebContentsObserver,
@@ -121632,7 +121632,7 @@ index 1ef552b30e..4c025c0f0b 100644
    // We set the file contents before the URL because the URL also sets file
    // contents (to a .URL shortcut).  We want to prefer file content data over
    // a shortcut so we add it first.
-@@ -1832,6 +1834,11 @@ void WebContentsViewAura::PerformDropCallback(
+@@ -1854,6 +1856,11 @@ void WebContentsViewAura::PerformDropCallback(
    }
  #endif
  
@@ -121645,7 +121645,7 @@ index 1ef552b30e..4c025c0f0b 100644
  }
  
 diff --git a/content/browser/webauth/authenticator_common_impl.cc b/content/browser/webauth/authenticator_common_impl.cc
-index 9e4649349b..74c97418af 100644
+index 9e4649349b..88be03abf4 100644
 --- a/content/browser/webauth/authenticator_common_impl.cc
 +++ b/content/browser/webauth/authenticator_common_impl.cc
 @@ -3,6 +3,7 @@
@@ -121679,7 +121679,7 @@ index 9e4649349b..74c97418af 100644
    std::string client_data_json;
    url::Origin caller_origin;
    std::string relying_party_id;
-@@ -886,6 +896,105 @@ std::unique_ptr<AuthenticatorCommon> AuthenticatorCommon::Create(
+@@ -886,6 +896,112 @@ std::unique_ptr<AuthenticatorCommon> AuthenticatorCommon::Create(
        AuthenticatorCommonImpl::ServingRequestsFor::kInternalUses);
  }
  
@@ -121747,8 +121747,15 @@ index 9e4649349b..74c97418af 100644
 +          return;
 +        }
 +        state.phone_prompt = true;
++        std::string_view user_name;
++        if (create) {
++          const auto& user = std::get<device::CtapMakeCredentialRequest>(
++              state.ctap_request).user;
++          if (user.name)
++            user_name = *user.name;
++        }
 +        state.phone_offer = chooser->Choose(
-+            tab, state.relying_party_id, create, system, google,
++            tab, state.relying_party_id, create, user_name, system, google,
 +            state.phone_external, base::BindOnce(
 +                [](base::WeakPtr<AuthenticatorCommonImpl> self, RequestKey key,
 +                   WeakDocumentPtr document, bool google,
@@ -121785,7 +121792,7 @@ index 9e4649349b..74c97418af 100644
  AuthenticatorCommonImpl::AuthenticatorCommonImpl(
      RenderFrameHost* render_frame_host,
      ServingRequestsFor serving_requests_for)
-@@ -1522,12 +1631,61 @@ void AuthenticatorCommonImpl::ContinueMakeCredentialAfterRpIdCheck(
+@@ -1522,12 +1638,61 @@ void AuthenticatorCommonImpl::ContinueMakeCredentialAfterRpIdCheck(
          device::AttestationConveyancePreference::kEnterpriseApprovedByBrowser;
    }
    ctap_make_credential_request->attestation_preference = attestation;
@@ -121851,7 +121858,7 @@ index 9e4649349b..74c97418af 100644
  }
  
  void AuthenticatorCommonImpl::
-@@ -2071,6 +2229,12 @@ void AuthenticatorCommonImpl::ContinueGetAssertionAfterRpIdCheck(
+@@ -2071,6 +2236,12 @@ void AuthenticatorCommonImpl::ContinueGetAssertionAfterRpIdCheck(
  
    req_state_->request_delegate->SetCredentialIdFilter(
        public_key_options->allow_credentials);
@@ -121864,7 +121871,7 @@ index 9e4649349b..74c97418af 100644
    if (options->mediation == Mediation::CONDITIONAL) {
      // Conditional mediation requests can only be fulfilled by discoverable
      // credentials. The provided allowCredentials list is stripped and will be
-@@ -2157,12 +2321,79 @@ void AuthenticatorCommonImpl::ContinueGetAssertionAfterRpIdCheck(
+@@ -2157,12 +2328,79 @@ void AuthenticatorCommonImpl::ContinueGetAssertionAfterRpIdCheck(
    ctap_get_assertion_options->large_blob_write =
        public_key_options->extensions->large_blob_write;
    ctap_get_assertion_options->hints = std::move(public_key_options->hints);
@@ -121948,7 +121955,7 @@ index 9e4649349b..74c97418af 100644
  }
  
  void AuthenticatorCommonImpl::
-@@ -2246,15 +2477,7 @@ void AuthenticatorCommonImpl::GetClientCapabilities(
+@@ -2246,15 +2484,7 @@ void AuthenticatorCommonImpl::GetClientCapabilities(
  
  void AuthenticatorCommonImpl::IsHybridTransportSupported(
      base::OnceCallback<void(bool)> callback) {
@@ -121965,7 +121972,7 @@ index 9e4649349b..74c97418af 100644
  }
  
  void AuthenticatorCommonImpl::IsUvpaaAvailableInternal(
-@@ -2319,6 +2542,14 @@ void AuthenticatorCommonImpl::ContinueIsUvpaaAfterOverrideCheck(
+@@ -2319,6 +2549,14 @@ void AuthenticatorCommonImpl::ContinueIsUvpaaAfterOverrideCheck(
  #elif BUILDFLAG(IS_WIN) || BUILDFLAG(IS_CHROMEOS)
    IsUVPlatformAuthenticatorAvailable(std::move(uma_decorated_callback));
  #else
@@ -121980,7 +121987,7 @@ index 9e4649349b..74c97418af 100644
    std::move(uma_decorated_callback).Run(false);
  #endif
  }
-@@ -2991,6 +3222,10 @@ void AuthenticatorCommonImpl::BeginRequestTimeout(
+@@ -2991,6 +3229,10 @@ void AuthenticatorCommonImpl::BeginRequestTimeout(
  }
  
  void AuthenticatorCommonImpl::OnTimeout() {
@@ -122005,10 +122012,10 @@ index df5745f783..b430fddb78 100644
        bool available);
 diff --git a/content/browser/webauth/phone_passkeys.h b/content/browser/webauth/phone_passkeys.h
 new file mode 100644
-index 0000000000..afe4e38e18
+index 0000000000..68f8407b79
 --- /dev/null
 +++ b/content/browser/webauth/phone_passkeys.h
-@@ -0,0 +1,411 @@
+@@ -0,0 +1,440 @@
 +// HarmonyOS system passkeys. The browser process must have the web FIDO2 grant.
 +#ifndef CONTENT_BROWSER_WEBAUTH_PHONE_PASSKEYS_H_
 +#define CONTENT_BROWSER_WEBAUTH_PHONE_PASSKEYS_H_
@@ -122031,6 +122038,7 @@ index 0000000000..afe4e38e18
 +#include "crypto/hash.h"
 +#include "device/fido/attestation_object.h"
 +#include "device/fido/authenticator_data.h"
++#include "device/fido/public/fido_transport_protocol.h"
 +#include "net/base/url_util.h"
 +#include "third_party/blink/public/mojom/webauthn/authenticator.mojom.h"
 +#include "url/origin.h"
@@ -122158,14 +122166,42 @@ index 0000000000..afe4e38e18
 +      base::Minutes(10)).InMilliseconds());
 +}
 +
-+// Transport hints are optional but credential IDs must never be dropped.
++// The NDK and Chromium assign different numbers to internal and hybrid.
++inline std::optional<FIDO2_AuthenticatorTransport> Transport(
++    device::FidoTransportProtocol value) {
++  using Protocol = device::FidoTransportProtocol;
++  switch (value) {
++    case Protocol::kInternal: return FIDO2_INTERNAL;
++    case Protocol::kHybrid: return FIDO2_HYBRID;
++    case Protocol::kUsbHumanInterfaceDevice: return FIDO2_USB;
++    case Protocol::kBluetoothLowEnergy: return FIDO2_BLE;
++    case Protocol::kNearFieldCommunication: return FIDO2_NFC;
++    case Protocol::kSmartCard: return FIDO2_SMART_CARD;
++    case Protocol::kDeprecatedAoa: break;
++  }
++  return std::nullopt;
++}
++
++// Preserve every ID. Both the descriptors and their transport arrays must
++// outlive the synchronous NDK call. The request owns the ID buffers.
 +struct Descriptors {
 +  std::vector<FIDO2_PublicKeyCredentialDescriptor> entries;
++  std::vector<std::vector<FIDO2_AuthenticatorTransport>> transports;
 +  FIDO2_PublicKeyCredentialDescriptorArray Bind(
 +      std::vector<device::PublicKeyCredentialDescriptor>& list) {
++    entries.clear();
++    transports.clear();
 +    entries.reserve(list.size());
-+    for (auto& item : list)
-+      entries.push_back({FIDO2_PUBLIC_KEY, Input(item.id), {}});
++    transports.reserve(list.size());
++    for (auto& item : list) {
++      auto& hints = transports.emplace_back();
++      for (auto protocol : item.transports) {
++        if (auto hint = Transport(protocol))
++          hints.push_back(*hint);
++      }
++      entries.push_back({FIDO2_PUBLIC_KEY, Input(item.id),
++                         {base::checked_cast<uint32_t>(hints.size()), hints.data()}});
++    }
 +    return {base::checked_cast<uint32_t>(entries.size()), entries.data()};
 +  }
 +};
@@ -122421,7 +122457,7 @@ index 0000000000..afe4e38e18
 +
 +#endif  // CONTENT_BROWSER_WEBAUTH_PHONE_PASSKEYS_H_
 diff --git a/content/common/BUILD.gn b/content/common/BUILD.gn
-index e41489d4c9..cc4effe403 100644
+index 3339832ee0..5dead6d877 100644
 --- a/content/common/BUILD.gn
 +++ b/content/common/BUILD.gn
 @@ -388,6 +388,21 @@ source_set("common") {
@@ -122652,10 +122688,10 @@ index 0fa8e1cd11..f1daf51449 100644
    if (!in_process_gpu()) {
      mojo::PendingRemote<font_service::mojom::FontService> font_service;
 diff --git a/content/gpu/gpu_main.cc b/content/gpu/gpu_main.cc
-index 543e347e14..38f885ce0d 100644
+index 3448a2c75b..28fa8d717d 100644
 --- a/content/gpu/gpu_main.cc
 +++ b/content/gpu/gpu_main.cc
-@@ -122,6 +122,12 @@
+@@ -131,6 +131,12 @@
  #include "sandbox/policy/sandbox_type.h"
  #endif
  
@@ -122668,7 +122704,7 @@ index 543e347e14..38f885ce0d 100644
  #if BUILDFLAG(IS_MAC)
  #include "base/message_loop/message_pump_apple.h"
  #include "components/metal_util/device_removal.h"
-@@ -136,6 +142,10 @@ namespace content {
+@@ -145,6 +151,10 @@ namespace content {
  
  namespace {
  
@@ -122679,7 +122715,7 @@ index 543e347e14..38f885ce0d 100644
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
  bool StartSandboxLinux(gpu::GpuWatchdogThread*,
                         const gpu::GPUInfo*,
-@@ -208,6 +218,8 @@ class ContentSandboxHelper : public gpu::GpuSandboxHelper {
+@@ -220,6 +230,8 @@ class ContentSandboxHelper : public gpu::GpuSandboxHelper {
      TRACE_EVENT("gpu,startup", "gpu_main::EnsureSandboxInitialized");
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
      return StartSandboxLinux(watchdog_thread, gpu_info, gpu_prefs);
@@ -122688,7 +122724,7 @@ index 543e347e14..38f885ce0d 100644
  #elif BUILDFLAG(IS_WIN)
      return StartSandboxWindows(sandbox_info_);
  #elif BUILDFLAG(IS_MAC)
-@@ -631,6 +643,25 @@ bool StartSandboxWindows(const sandbox::SandboxInterfaceInfo* sandbox_info) {
+@@ -701,6 +713,25 @@ bool StartSandboxWindows(const sandbox::SandboxInterfaceInfo* sandbox_info) {
  }
  #endif  // BUILDFLAG(IS_WIN)
  
@@ -122715,10 +122751,10 @@ index 543e347e14..38f885ce0d 100644
  
  }  // namespace content
 diff --git a/content/public/browser/BUILD.gn b/content/public/browser/BUILD.gn
-index cd07115382..aadbfb400b 100644
+index 12b5c5e209..265affac7d 100644
 --- a/content/public/browser/BUILD.gn
 +++ b/content/public/browser/BUILD.gn
-@@ -734,6 +734,10 @@ source_set("browser_sources") {
+@@ -732,6 +732,10 @@ source_set("browser_sources") {
      configs += [ "//build/config/linux/atspi2" ]
    }
  
@@ -122822,10 +122858,10 @@ index 0000000000..ba5f70134c
 +
 +}  // namespace content
 diff --git a/content/public/browser/content_browser_client.cc b/content/public/browser/content_browser_client.cc
-index 4e9dde914b..d3319f419a 100644
+index d127c0082c..d19ec77fa3 100644
 --- a/content/public/browser/content_browser_client.cc
 +++ b/content/public/browser/content_browser_client.cc
-@@ -1845,6 +1845,12 @@ bool ContentBrowserClient::ShouldSkipBeforeUnloadDialog(
+@@ -1854,6 +1854,12 @@ bool ContentBrowserClient::ShouldSkipBeforeUnloadDialog(
    return false;
  }
  
@@ -122839,10 +122875,10 @@ index 4e9dde914b..d3319f419a 100644
  ContentBrowserClient::CreateResponsivenessCalculatorDelegate() {
    return nullptr;
 diff --git a/content/public/browser/content_browser_client.h b/content/public/browser/content_browser_client.h
-index a65c03cf1d..9d82d99d48 100644
+index afb78e0cca..c3a687ddd1 100644
 --- a/content/public/browser/content_browser_client.h
 +++ b/content/public/browser/content_browser_client.h
-@@ -3087,6 +3087,10 @@ class CONTENT_EXPORT ContentBrowserClient {
+@@ -3107,6 +3107,10 @@ class CONTENT_EXPORT ContentBrowserClient {
    // Checks if the BeforeUnload Dialog event should be skipped.
    virtual bool ShouldSkipBeforeUnloadDialog(content::RenderFrameHost* rfh);
  
@@ -122882,14 +122918,16 @@ index 070c3b83b4..a1d1996fc1 100644
      return std::make_unique<DesktopCapturerAsh>();
 diff --git a/content/public/browser/phone_passkey_offer.h b/content/public/browser/phone_passkey_offer.h
 new file mode 100644
-index 0000000000..9042ff0b3b
+index 0000000000..9dd3fee146
 --- /dev/null
 +++ b/content/public/browser/phone_passkey_offer.h
-@@ -0,0 +1,98 @@
+@@ -0,0 +1,101 @@
 +// One conditional passkey offer per phone tab. Only the label and row index
 +// reach ArkUI. The challenge and the single-use selection stay in content.
 +#ifndef CONTENT_PUBLIC_BROWSER_PHONE_PASSKEY_OFFER_H_
 +#define CONTENT_PUBLIC_BROWSER_PHONE_PASSKEY_OFFER_H_
++
++#include <string_view>
 +
 +#include "base/functional/bind.h"
 +#include "base/functional/callback_helpers.h"
@@ -122926,6 +122964,7 @@ index 0000000000..9042ff0b3b
 +  virtual base::ScopedClosureRunner Choose(WebContents* tab,
 +                                           const std::string& rp_id,
 +                                           bool create,
++                                           std::string_view user_name,
 +                                           bool system,
 +                                           bool google,
 +                                           bool external,
@@ -123050,10 +123089,10 @@ index 1c5e61a5aa..ab246f9678 100644
    virtual void ClearFocusedElement() = 0;
  
 diff --git a/content/public/common/BUILD.gn b/content/public/common/BUILD.gn
-index fb155147ca..b263b70741 100644
+index 5a468ca5bc..c5a34f9214 100644
 --- a/content/public/common/BUILD.gn
 +++ b/content/public/common/BUILD.gn
-@@ -283,6 +283,7 @@ source_set("common_sources") {
+@@ -278,6 +278,7 @@ source_set("common_sources") {
      "//third_party/blink/public:blink_headers",
      "//third_party/blink/public/mojom:mojom_platform_headers",
      "//tools/v8_context_snapshot:buildflags",
@@ -123125,10 +123164,10 @@ index 0e309e3b54..9da6b7af19 100644
    // the browser process to any type of child process. This is called once
    // in each child process during that process's initialization.
 diff --git a/content/public/common/content_features.cc b/content/public/common/content_features.cc
-index e02ff7a929..c3664ebe2e 100644
+index a33f8cf89a..ef717daf07 100644
 --- a/content/public/common/content_features.cc
 +++ b/content/public/common/content_features.cc
-@@ -1634,9 +1634,11 @@ enum class VideoCaptureServiceConfiguration {
+@@ -1645,9 +1645,11 @@ enum class VideoCaptureServiceConfiguration {
  };
  
  VideoCaptureServiceConfiguration GetVideoCaptureServiceConfiguration() {
@@ -123143,7 +123182,7 @@ index e02ff7a929..c3664ebe2e 100644
  #else
    return base::FeatureList::IsEnabled(
 diff --git a/content/public/common/content_features.h b/content/public/common/content_features.h
-index 40c122c296..491df43c25 100644
+index 18f938cd02..25e298bbcc 100644
 --- a/content/public/common/content_features.h
 +++ b/content/public/common/content_features.h
 @@ -50,6 +50,11 @@ CONTENT_EXPORT BASE_DECLARE_FEATURE(
@@ -123274,10 +123313,10 @@ index 85cd97be21..79aa51ed45 100644
    gfx::Range last_composition_range_;
    std::vector<gfx::Rect> last_composition_bounds_;
 diff --git a/content/public/test/test_launcher.cc b/content/public/test/test_launcher.cc
-index 4e3eb3db8f..be22d9fc34 100644
+index 3949e41286..1ee2d66986 100644
 --- a/content/public/test/test_launcher.cc
 +++ b/content/public/test/test_launcher.cc
-@@ -77,6 +77,9 @@
+@@ -80,6 +80,9 @@
  #include "sandbox/mac/seatbelt_exec.h"
  #endif
  
@@ -123287,7 +123326,7 @@ index 4e3eb3db8f..be22d9fc34 100644
  namespace content {
  
  namespace {
-@@ -471,6 +474,9 @@ int LaunchTests(TestLauncherDelegate* launcher_delegate,
+@@ -537,6 +540,9 @@ int LaunchTests(TestLauncherDelegate* launcher_delegate,
                  size_t parallel_jobs,
                  int argc,
                  char** argv) {
@@ -123402,7 +123441,7 @@ index 0000000000..ecb736c993
 +
 +}  // namespace content
 diff --git a/content/shell/BUILD.gn b/content/shell/BUILD.gn
-index 2886dc0847..3234f05b18 100644
+index 8b63714816..953dda9289 100644
 --- a/content/shell/BUILD.gn
 +++ b/content/shell/BUILD.gn
 @@ -20,6 +20,8 @@ import("//tools/grit/repack.gni")
@@ -123442,7 +123481,7 @@ index 2886dc0847..3234f05b18 100644
  static_library("content_shell_lib") {
    testonly = true
    sources = [
-@@ -1162,7 +1185,8 @@ group("content_shell_crash_test") {
+@@ -1163,7 +1186,8 @@ group("content_shell_crash_test") {
    if (is_win) {
      data_deps += [ "//build/win:copy_cdb_to_output" ]
    }
@@ -123550,10 +123589,10 @@ index 7fb8e85b05..92119e1074 100644
  }
  
 diff --git a/content/test/BUILD.gn b/content/test/BUILD.gn
-index 55748f1d95..57b9996546 100644
+index 89badd3354..175a250997 100644
 --- a/content/test/BUILD.gn
 +++ b/content/test/BUILD.gn
-@@ -3244,7 +3244,8 @@ test("content_unittests") {
+@@ -3259,7 +3259,8 @@ test("content_unittests") {
          [ "../services/isolated_xr_device/xr_sandbox_hook_linux_unittest.cc" ]
    }
  
@@ -123564,10 +123603,10 @@ index 55748f1d95..57b9996546 100644
        "$root_out_dir/content_shell.pak",
        "data/",
 diff --git a/device/BUILD.gn b/device/BUILD.gn
-index 2cdc91e243..139141e7f4 100644
+index 741410776e..48e283fa95 100644
 --- a/device/BUILD.gn
 +++ b/device/BUILD.gn
-@@ -122,6 +122,13 @@ test("device_unittests") {
+@@ -123,6 +123,13 @@ test("device_unittests") {
      ]
    }
  
@@ -123581,7 +123620,7 @@ index 2cdc91e243..139141e7f4 100644
    deps = [
      "//base",
      "//base/test:test_support",
-@@ -465,7 +472,7 @@ test("device_unittests") {
+@@ -466,7 +473,7 @@ test("device_unittests") {
  
    # Some gamepad tests require the HID service. Only build these tests on
    # platforms where the HID service is enabled.
@@ -129275,10 +129314,10 @@ index 0000000000..d9b6aa092b
 +
 +}  // namespace device
 diff --git a/extensions/browser/BUILD.gn b/extensions/browser/BUILD.gn
-index b1b2edd450..08c76e8544 100644
+index efcf11ac42..6610dde27f 100644
 --- a/extensions/browser/BUILD.gn
 +++ b/extensions/browser/BUILD.gn
-@@ -612,6 +612,17 @@ source_set("browser_sources") {
+@@ -615,6 +615,17 @@ source_set("browser_sources") {
      "zipfile_installer.h",
    ]
  
@@ -129533,7 +129572,7 @@ index 642115f8e6..724663c459 100644
    ExtensionsBrowserClient::Get()
        ->RecordCommandLineMetricsOnUnpackedInstallation(browser_context_,
 diff --git a/extensions/common/api/_api_features.json b/extensions/common/api/_api_features.json
-index 05c5eab980..5f0d8a0caf 100644
+index ab6f6d158a..34379620d6 100644
 --- a/extensions/common/api/_api_features.json
 +++ b/extensions/common/api/_api_features.json
 @@ -20,7 +20,7 @@
@@ -129588,7 +129627,7 @@ index 05c5eab980..5f0d8a0caf 100644
    },
    "bluetooth": [{
      "dependencies": ["manifest:bluetooth"],
-@@ -233,7 +233,7 @@
+@@ -232,7 +232,7 @@
          "chrome://os-feedback/*"
        ],
        // "desktop_android" is not supported.
@@ -129597,7 +129636,7 @@ index 05c5eab980..5f0d8a0caf 100644
      }
    ],
    "feedbackPrivate.openFeedback": {
-@@ -281,7 +281,7 @@
+@@ -280,7 +280,7 @@
        "channel": "stable",
        "contexts": ["privileged_extension"],
        // "desktop_android" is not supported.
@@ -129606,7 +129645,7 @@ index 05c5eab980..5f0d8a0caf 100644
      }, {
        "internal": true,
        "channel": "stable",
-@@ -317,7 +317,7 @@
+@@ -316,7 +316,7 @@
        // true.
        "requires_delegated_availability_check": true,
        // "desktop_android" is not supported.
@@ -129615,7 +129654,7 @@ index 05c5eab980..5f0d8a0caf 100644
      }
    ],
    "hid": {
-@@ -378,7 +378,7 @@
+@@ -377,7 +377,7 @@
      "dependencies": ["manifest:replacement_web_app"],
      "extension_types": ["extension", "platform_app"],
      // "desktop_android" is not supported. http://crbug.com/371332103
@@ -129624,7 +129663,7 @@ index 05c5eab980..5f0d8a0caf 100644
    },
    "management.uninstallSelf": {
      "dependencies": [],
-@@ -538,7 +538,7 @@
+@@ -537,7 +537,7 @@
      "dependencies": ["manifest:mime_types_handler"],
      "contexts": ["privileged_extension"],
      // "desktop_android" is not supported.
@@ -129633,7 +129672,7 @@ index 05c5eab980..5f0d8a0caf 100644
      // The public `mimeHandler` API made `mime_types_handler` available to
      // any extension, so this API needs its own allowlist. It holds the
      // hashed IDs of the extensions in `kMIMETypeHandlersAllowlist`.
-@@ -826,7 +826,7 @@
+@@ -825,7 +825,7 @@
      "dependencies": ["manifest:sockets"],
      "contexts": ["privileged_extension"],
      // "desktop_android" is not supported.
@@ -129642,7 +129681,7 @@ index 05c5eab980..5f0d8a0caf 100644
    },{
      "channel": "stable",
      "contexts": ["webui_untrusted"],
-@@ -834,13 +834,13 @@
+@@ -833,13 +833,13 @@
        "chrome-untrusted://terminal/*"
      ],
      // "desktop_android" is not supported.
@@ -129658,7 +129697,7 @@ index 05c5eab980..5f0d8a0caf 100644
    },{
      "channel": "stable",
      "contexts": ["webui_untrusted"],
-@@ -848,13 +848,13 @@
+@@ -847,13 +847,13 @@
        "chrome-untrusted://terminal/*"
      ],
      // "desktop_android" is not supported.
@@ -129674,7 +129713,7 @@ index 05c5eab980..5f0d8a0caf 100644
    },{
      "channel": "stable",
      "contexts": ["webui_untrusted"],
-@@ -862,7 +862,7 @@
+@@ -861,7 +861,7 @@
        "chrome-untrusted://terminal/*"
      ],
      // "desktop_android" is not supported.
@@ -129887,7 +129926,7 @@ index 8ce0b539c8..6350c81281 100644
    NOTREACHED();
  #endif
 diff --git a/gin/array_buffer.cc b/gin/array_buffer.cc
-index a87b06a928..4c7c4209ae 100644
+index e05152114e..2c65628983 100644
 --- a/gin/array_buffer.cc
 +++ b/gin/array_buffer.cc
 @@ -186,7 +186,7 @@ class ArrayBufferSharedMemoryMapper : public base::SharedMemoryMapper {
@@ -129976,10 +130015,10 @@ index 46a517bc00..c3cbc0348b 100644
  }
  
 diff --git a/gpu/command_buffer/service/BUILD.gn b/gpu/command_buffer/service/BUILD.gn
-index d686d2d81a..aefa04a5d5 100644
+index 33edf27467..29e3d08413 100644
 --- a/gpu/command_buffer/service/BUILD.gn
 +++ b/gpu/command_buffer/service/BUILD.gn
-@@ -509,7 +509,7 @@ target(link_target_type, "gles2_sources") {
+@@ -510,7 +510,7 @@ target(link_target_type, "gles2_sources") {
          "shared_image/dawn_gl_texture_representation.h",
        ]
      }
@@ -129988,7 +130027,7 @@ index d686d2d81a..aefa04a5d5 100644
        sources += [
          "shared_image/dawn_ozone_image_representation.cc",
          "shared_image/dawn_ozone_image_representation.h",
-@@ -564,6 +564,37 @@ target(link_target_type, "gles2_sources") {
+@@ -565,6 +565,37 @@ target(link_target_type, "gles2_sources") {
      }
    }
  
@@ -130290,10 +130329,10 @@ index 0000000000..fff9b1ad3f
 +
 +#endif  // GPU_COMMAND_BUFFER_SERVICE_ABSTRACT_TEXTURE_OHOS_H_
 diff --git a/gpu/command_buffer/service/dawn_context_provider.cc b/gpu/command_buffer/service/dawn_context_provider.cc
-index 1a0e8a6a28..f222b3fdc8 100644
+index 67aec2306d..6a5ae2c902 100644
 --- a/gpu/command_buffer/service/dawn_context_provider.cc
 +++ b/gpu/command_buffer/service/dawn_context_provider.cc
-@@ -492,7 +492,8 @@ wgpu::BackendType DawnContextProvider::GetDefaultBackendType() {
+@@ -504,7 +504,8 @@ wgpu::BackendType DawnContextProvider::GetDefaultBackendType() {
    }
  #if BUILDFLAG(IS_WIN)
    return wgpu::BackendType::D3D11;
@@ -133207,10 +133246,10 @@ index 6803b04246..bef48bb3ef 100644
      if (enable_webgpu_on_vk_via_gl_interop_) {
        // WebGPU usages will be handled by ExternalVkImageBackingFactory when
 diff --git a/gpu/command_buffer/service/shared_image/ozone_image_backing.cc b/gpu/command_buffer/service/shared_image/ozone_image_backing.cc
-index 6855b869a5..be3c773281 100644
+index 5570552e62..bb36681e28 100644
 --- a/gpu/command_buffer/service/shared_image/ozone_image_backing.cc
 +++ b/gpu/command_buffer/service/shared_image/ozone_image_backing.cc
-@@ -55,7 +55,9 @@
+@@ -57,7 +57,9 @@
  #if BUILDFLAG(USE_DAWN)
  #include "gpu/command_buffer/service/dawn_context_provider.h"
  #include "gpu/command_buffer/service/graphite_utils.h"
@@ -133220,7 +133259,7 @@ index 6855b869a5..be3c773281 100644
  #include "gpu/command_buffer/service/shared_image/skia_graphite_dawn_image_representation.h"
  #include "third_party/skia/include/gpu/graphite/Context.h"
  #include "third_party/skia/include/gpu/graphite/Image.h"
-@@ -160,7 +162,7 @@ std::unique_ptr<DawnImageRepresentation> OzoneImageBacking::ProduceDawn(
+@@ -162,7 +164,7 @@ std::unique_ptr<DawnImageRepresentation> OzoneImageBacking::ProduceDawn(
    // Creating a representation in GPU is not allowed when usage is CPU only.
    CHECK(!(usage().Has(SHARED_IMAGE_USAGE_CPU_ONLY_READ_WRITE)));
  
@@ -133229,7 +133268,7 @@ index 6855b869a5..be3c773281 100644
    wgpu::TextureFormat webgpu_format = ToDawnFormat(format());
    if (webgpu_format == wgpu::TextureFormat::Undefined) {
      return nullptr;
-@@ -169,7 +171,7 @@ std::unique_ptr<DawnImageRepresentation> OzoneImageBacking::ProduceDawn(
+@@ -171,7 +173,7 @@ std::unique_ptr<DawnImageRepresentation> OzoneImageBacking::ProduceDawn(
    return std::make_unique<DawnOzoneImageRepresentation>(
        manager, this, tracker, device, webgpu_format, std::move(view_formats),
        pixmap_);
@@ -133252,7 +133291,7 @@ index 520fabc944..06409aacd4 100644
  SharedImageBacking::ProduceLegacyOverlay(SharedImageManager* manager,
                                           MemoryTypeTracker* tracker) {
 diff --git a/gpu/command_buffer/service/shared_image/shared_image_backing.h b/gpu/command_buffer/service/shared_image/shared_image_backing.h
-index 2c95bba5ee..5595d33add 100644
+index 9722a137f7..29f8be3ae0 100644
 --- a/gpu/command_buffer/service/shared_image/shared_image_backing.h
 +++ b/gpu/command_buffer/service/shared_image/shared_image_backing.h
 @@ -355,7 +355,7 @@ class GPU_GLES2_EXPORT SharedImageBacking {
@@ -133265,10 +133304,10 @@ index 2c95bba5ee..5595d33add 100644
    ProduceLegacyOverlay(SharedImageManager* manager, MemoryTypeTracker* tracker);
  #endif
 diff --git a/gpu/command_buffer/service/shared_image/shared_image_representation.h b/gpu/command_buffer/service/shared_image/shared_image_representation.h
-index 436f2b1d28..18f3e8adbc 100644
+index 08b11c4842..3423d72ce3 100644
 --- a/gpu/command_buffer/service/shared_image/shared_image_representation.h
 +++ b/gpu/command_buffer/service/shared_image/shared_image_representation.h
-@@ -1085,7 +1085,7 @@ class GPU_GLES2_EXPORT OverlayImageRepresentation
+@@ -1061,7 +1061,7 @@ class GPU_GLES2_EXPORT OverlayImageRepresentation
  ///////////////////////////////////////////////////////////////////////////////
  // LegacyOverlayImageRepresentation
  
@@ -133361,7 +133400,7 @@ index 99495a97d7..a5c197308a 100644
    // the stream texture. See SetStreamTextureServiceId() for the details of
    // how |service_id| is used.
 diff --git a/gpu/command_buffer/service/webgpu_decoder_impl.cc b/gpu/command_buffer/service/webgpu_decoder_impl.cc
-index 6030a9f57c..6ef84d2518 100644
+index aac28018fd..9d04cc1a06 100644
 --- a/gpu/command_buffer/service/webgpu_decoder_impl.cc
 +++ b/gpu/command_buffer/service/webgpu_decoder_impl.cc
 @@ -29,6 +29,9 @@
@@ -133374,7 +133413,7 @@ index 6030a9f57c..6ef84d2518 100644
  #include "gpu/command_buffer/common/mailbox.h"
  #include "gpu/command_buffer/common/shared_image_usage.h"
  #include "gpu/command_buffer/common/webgpu_cmd_format.h"
-@@ -1036,6 +1039,7 @@ class WebGPUDecoderImpl final : public WebGPUDecoder {
+@@ -1038,6 +1041,7 @@ class WebGPUDecoderImpl final : public WebGPUDecoder {
    struct DeviceMetadata {
      wgpu::AdapterType adapterType;
      wgpu::BackendType backendType;
@@ -133382,7 +133421,7 @@ index 6030a9f57c..6ef84d2518 100644
    };
    struct DeviceHash {
      size_t operator()(const wgpu::Device& device) const {
-@@ -1525,6 +1529,9 @@ WGPUFuture WebGPUDecoderImpl::RequestDeviceImpl(
+@@ -1528,6 +1532,9 @@ WGPUFuture WebGPUDecoderImpl::RequestDeviceImpl(
        wgpu::FeatureName::SharedFenceSyncFD,
  #endif
  
@@ -133392,7 +133431,7 @@ index 6030a9f57c..6ef84d2518 100644
  #if BUILDFLAG(IS_ANDROID)
        wgpu::FeatureName::SharedTextureMemoryAHardwareBuffer,
        wgpu::FeatureName::SharedFenceSyncFD,
-@@ -1642,9 +1649,13 @@ WGPUFuture WebGPUDecoderImpl::RequestDeviceImpl(
+@@ -1662,9 +1669,13 @@ WGPUFuture WebGPUDecoderImpl::RequestDeviceImpl(
            // known devices on.
            wgpu::AdapterInfo info;
            adapter_obj.GetInfo(&info);
@@ -133409,7 +133448,7 @@ index 6030a9f57c..6ef84d2518 100644
          }
        });
    // The callback must have been called synchronously. We could allow async
-@@ -1859,7 +1870,14 @@ wgpu::Adapter WebGPUDecoderImpl::CreatePreferredAdapter(
+@@ -1899,7 +1910,14 @@ wgpu::Adapter WebGPUDecoderImpl::CreatePreferredAdapter(
      // SharedTextureMemory.
      supports_external_textures = native_adapter.SupportsExternalImages();
  #endif
@@ -133425,7 +133464,7 @@ index 6030a9f57c..6ef84d2518 100644
        return false;
      }
  
-@@ -2125,7 +2143,7 @@ WebGPUDecoderImpl::AssociateMailboxDawn(
+@@ -2165,7 +2183,7 @@ WebGPUDecoderImpl::AssociateMailboxDawn(
    }
  
  #if !BUILDFLAG(IS_WIN) && !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_APPLE) && \
@@ -133434,7 +133473,7 @@ index 6030a9f57c..6ef84d2518 100644
    if (usage & wgpu::TextureUsage::StorageBinding) {
      LOG(ERROR) << "AssociateMailbox: wgpu::TextureUsage::StorageBinding is NOT "
                    "supported yet on this platform.";
-@@ -2169,6 +2187,7 @@ WebGPUDecoderImpl::AssociateMailboxUsingSkiaFallback(
+@@ -2209,6 +2227,7 @@ WebGPUDecoderImpl::AssociateMailboxUsingSkiaFallback(
      return nullptr;
    }
  
@@ -133442,7 +133481,7 @@ index 6030a9f57c..6ef84d2518 100644
    return SharedImageRepresentationAndAccessSkiaFallback::Create(
        shared_context_state_, std::move(shared_image), dawn_instance_->Get(),
        device, usage, internal_usage, std::move(view_formats));
-@@ -2246,7 +2265,37 @@ error::Error WebGPUDecoderImpl::HandleAssociateMailboxImmediate(
+@@ -2286,7 +2305,37 @@ error::Error WebGPUDecoderImpl::HandleAssociateMailboxImmediate(
    std::unique_ptr<SharedImageRepresentationAndAccess> representation_and_access;
    auto it = known_device_metadata_.find(device);
    CHECK(it != known_device_metadata_.end());
@@ -133482,7 +133521,7 @@ index 6030a9f57c..6ef84d2518 100644
          mailbox, flags, device, usage, internal_usage, std::move(view_formats));
    } else {
 diff --git a/gpu/command_buffer/tests/gl_manager.cc b/gpu/command_buffer/tests/gl_manager.cc
-index a65dc5e047..62e7ab19ff 100644
+index 55d89eeb5e..3aae94f2f0 100644
 --- a/gpu/command_buffer/tests/gl_manager.cc
 +++ b/gpu/command_buffer/tests/gl_manager.cc
 @@ -316,7 +316,7 @@ size_t GLManager::GetSharedMemoryBytesAllocated() const {
@@ -133495,7 +133534,7 @@ index a65dc5e047..62e7ab19ff 100644
      if (!gpu_preferences_.use_passthrough_cmd_decoder) {
        base_share_group_ =
 diff --git a/gpu/command_buffer/tests/gl_oob_attrib_unittest.cc b/gpu/command_buffer/tests/gl_oob_attrib_unittest.cc
-index b8bfb210a7..90da013def 100644
+index 4c508419ca..3cd24f24e5 100644
 --- a/gpu/command_buffer/tests/gl_oob_attrib_unittest.cc
 +++ b/gpu/command_buffer/tests/gl_oob_attrib_unittest.cc
 @@ -41,6 +41,11 @@ TEST_F(GLOOBAttribTest, DrawUsingOOBMatrixAttrib) {
@@ -133511,7 +133550,7 @@ index b8bfb210a7..90da013def 100644
        "attribute mat3 attrib;\n"
        "varying vec4 color;\n"
 diff --git a/gpu/config/BUILD.gn b/gpu/config/BUILD.gn
-index 494759a1d4..34007938e9 100644
+index d780ec1a7a..240251565b 100644
 --- a/gpu/config/BUILD.gn
 +++ b/gpu/config/BUILD.gn
 @@ -46,7 +46,7 @@ action("process_json") {
@@ -133523,7 +133562,7 @@ index 494759a1d4..34007938e9 100644
      args += [ "android" ]
    } else if (is_chromeos) {
      args += [ "chromeos" ]
-@@ -194,10 +194,10 @@ component("config") {
+@@ -192,10 +192,10 @@ component("config") {
    if (is_ios) {
      sources += [ "gpu_info_collector_ios.mm" ]
    }
@@ -133577,7 +133616,7 @@ index 4ec9d453cc..12f9bea2f0 100644
  //    "version" is a VERSION structure (defined below).
  // 3. "vendor_id" is a string.  0 is reserved.
 diff --git a/gpu/config/gpu_finch_features.cc b/gpu/config/gpu_finch_features.cc
-index 41f4e5bbff..4903d47fb6 100644
+index f5b84ca097..1c93b7a197 100644
 --- a/gpu/config/gpu_finch_features.cc
 +++ b/gpu/config/gpu_finch_features.cc
 @@ -211,7 +211,8 @@ BASE_FEATURE(kSharedImageStubHighPriority, base::FEATURE_DISABLED_BY_DEFAULT);
@@ -133784,7 +133823,7 @@ index f3bf5b9e0e..932ee43bf6 100644
    }
  
 diff --git a/gpu/ipc/common/BUILD.gn b/gpu/ipc/common/BUILD.gn
-index 45b0f51e40..98978a2fea 100644
+index a9652ee40a..e2dfe280a6 100644
 --- a/gpu/ipc/common/BUILD.gn
 +++ b/gpu/ipc/common/BUILD.gn
 @@ -122,6 +122,10 @@ source_set("ipc_common_sources") {
@@ -133903,10 +133942,10 @@ index 89aed73f85..58533407fb 100644
  
   protected:
 diff --git a/gpu/vulkan/BUILD.gn b/gpu/vulkan/BUILD.gn
-index ebb321765a..074f6dc8a0 100644
+index 3af280a3e6..49cf249a57 100644
 --- a/gpu/vulkan/BUILD.gn
 +++ b/gpu/vulkan/BUILD.gn
-@@ -145,7 +145,7 @@ if (enable_vulkan) {
+@@ -139,7 +139,7 @@ if (enable_vulkan) {
      if (is_posix) {
        sources += [ "vulkan_util_posix.cc" ]
  
@@ -133915,7 +133954,7 @@ index ebb321765a..074f6dc8a0 100644
          sources += [ "vulkan_image_linux.cc" ]
        }
      }
-@@ -267,3 +267,14 @@ if (enable_vulkan) {
+@@ -261,3 +261,14 @@ if (enable_vulkan) {
      }
    }
  }
@@ -134028,7 +134067,7 @@ index 6824969ae3..e7a5a55f48 100644
  struct ParamTraits<long> {
    typedef long param_type;
 diff --git a/media/BUILD.gn b/media/BUILD.gn
-index 1919962dd1..5b83dd6d94 100644
+index e28543530b..14edf93532 100644
 --- a/media/BUILD.gn
 +++ b/media/BUILD.gn
 @@ -85,6 +85,13 @@ buildflag_header("media_buildflags") {
@@ -134085,10 +134124,10 @@ index 8667a1ba4f..611a13daaf 100644
    if (use_alsa) {
      libs += [ "asound" ]
 diff --git a/media/audio/audio_manager_base.cc b/media/audio/audio_manager_base.cc
-index 4676d2d494..4beda38ac3 100644
+index 49fc9c16d3..62f9e0dc49 100644
 --- a/media/audio/audio_manager_base.cc
 +++ b/media/audio/audio_manager_base.cc
-@@ -611,6 +611,18 @@ AudioOutputStream* AudioManagerBase::MakeAudioOutputStreamProxy(
+@@ -625,6 +625,18 @@ AudioOutputStream* AudioManagerBase::MakeAudioOutputStreamProxy(
          output_params.set_effects(params.effects() & output_params.effects());
        }
  
@@ -136212,10 +136251,10 @@ index 3255a21ea9..e4bee66708 100644
  
  MEDIA_EXPORT const char* GetDecoderName(AudioDecoderType type);
 diff --git a/media/base/media_switches.h b/media/base/media_switches.h
-index 85e5f08b56..86a53cfcf6 100644
+index 5115f6983a..e52f0a7c90 100644
 --- a/media/base/media_switches.h
 +++ b/media/base/media_switches.h
-@@ -389,6 +389,10 @@ MEDIA_EXPORT BASE_DECLARE_FEATURE(kSymphoniaOggDemuxing);
+@@ -393,6 +393,10 @@ MEDIA_EXPORT BASE_DECLARE_FEATURE(kSymphoniaOggDemuxing);
  MEDIA_EXPORT BASE_DECLARE_FEATURE(kSymphoniaRiffDemuxing);
  #endif  // BUILDFLAG(ENABLE_SYMPHONIA_DEMUXER)
  
@@ -148386,10 +148425,10 @@ index 8c74c41afa..437d28297a 100644
      &kVorbisCodecInfo,
      &kOpusCodecInfo,
 diff --git a/media/gpu/BUILD.gn b/media/gpu/BUILD.gn
-index 367121ab77..3abac8862d 100644
+index 8b1ccec716..5a609b7b15 100644
 --- a/media/gpu/BUILD.gn
 +++ b/media/gpu/BUILD.gn
-@@ -182,6 +182,38 @@ component("gpu") {
+@@ -179,6 +179,38 @@ component("gpu") {
      }
    }
  
@@ -153456,7 +153495,7 @@ index d1c7b0b449..613ddb7574 100644
 @@ -333,14 +333,16 @@ MojoGpuVideoAcceleratorFactories::VideoFrameOutputFormat(
      return OutputFormat::NV12;
    }
-
+ 
 -  // For ChromeOS, if above hardware support for NV12 is not present then
 -  // fallback to pixel upload.
 -#if !BUILDFLAG(IS_CHROMEOS)
@@ -153471,7 +153510,7 @@ index d1c7b0b449..613ddb7574 100644
    }
 -#endif  // !BUILDFLAG(IS_CHROMEOS)
 +#endif  // !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_OHOS)
-
+ 
    return OutputFormat::UNDEFINED;
  #endif  // BUILDFLAG(IS_FUCHSIA)
 diff --git a/media/mojo/clients/mojo_video_decoder.cc b/media/mojo/clients/mojo_video_decoder.cc
@@ -153582,7 +153621,7 @@ index 6928fdb93b..817f1b6453 100644
        const media::VideoFrameMetadata& input) {
      return input.ycbcr_info;
 diff --git a/media/mojo/services/BUILD.gn b/media/mojo/services/BUILD.gn
-index 138b2d91ac..eaaad249fb 100644
+index a8e44c6d26..19e0c7f72d 100644
 --- a/media/mojo/services/BUILD.gn
 +++ b/media/mojo/services/BUILD.gn
 @@ -114,6 +114,8 @@ component("services") {
@@ -153995,10 +154034,10 @@ index 0000000000..7b70b690af
 +#endif  // MEDIA_MOJO_SERVICES_OHOS_MOJO_UTIL_H_
 \ No newline at end of file
 diff --git a/media/renderers/audio_renderer_impl.cc b/media/renderers/audio_renderer_impl.cc
-index c07ee42870..fad0e69346 100644
+index 4b28c050a0..806630d5e4 100644
 --- a/media/renderers/audio_renderer_impl.cc
 +++ b/media/renderers/audio_renderer_impl.cc
-@@ -761,6 +761,13 @@ void AudioRendererImpl::OnDeviceInfoReceived(
+@@ -762,6 +762,13 @@ void AudioRendererImpl::OnDeviceInfoReceived(
        stream->audio_decoder_config().channel_layout_config();
  
    is_encrypted_ = stream->audio_decoder_config().is_encrypted();
@@ -154285,10 +154324,10 @@ index 72628416cf..cc12f9b00b 100644
      return base::subtle::PlatformSharedMemoryRegion();
    }
 diff --git a/mojo/public/tools/bindings/mojom.gni b/mojo/public/tools/bindings/mojom.gni
-index d197ba066e..9450411261 100644
+index d6016788ca..0809c02a71 100644
 --- a/mojo/public/tools/bindings/mojom.gni
 +++ b/mojo/public/tools/bindings/mojom.gni
-@@ -767,6 +767,8 @@ template("mojom") {
+@@ -774,6 +774,8 @@ template("mojom") {
        enabled_features += [ "is_mac" ]
      } else if (is_win) {
        enabled_features += [ "is_win" ]
@@ -154298,10 +154337,10 @@ index d197ba066e..9450411261 100644
  
      if (is_apple) {
 diff --git a/net/BUILD.gn b/net/BUILD.gn
-index a8427ec072..93257beead 100644
+index 5ef82d146a..737c420884 100644
 --- a/net/BUILD.gn
 +++ b/net/BUILD.gn
-@@ -1259,6 +1259,27 @@ component("net") {
+@@ -1278,6 +1278,27 @@ component("net") {
      "//third_party/simdutf",
    ]
  
@@ -155995,7 +156034,7 @@ index 0000000000..692a6c9a92
 +
 +#endif  // NET_CERT_CERT_VERIFY_PROC_OHOS_H_
 diff --git a/net/cert/cert_verify_proc_unittest.cc b/net/cert/cert_verify_proc_unittest.cc
-index 2c342505a9..0b49d7a0ec 100644
+index c76ebf6a97..098ab193c0 100644
 --- a/net/cert/cert_verify_proc_unittest.cc
 +++ b/net/cert/cert_verify_proc_unittest.cc
 @@ -77,6 +77,8 @@
@@ -157270,10 +157309,10 @@ index 0a56a243cd..23feac3af7 100644
    // Prefer res_ndestroy where available.
  #if BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_FREEBSD)
 diff --git a/net/features.gni b/net/features.gni
-index 3dd88c66dd..35a14c68ce 100644
+index e8c37c901d..0cbe853571 100644
 --- a/net/features.gni
 +++ b/net/features.gni
-@@ -70,7 +70,7 @@ declare_args() {
+@@ -67,7 +67,7 @@ declare_args() {
  
    # Platforms for which certificate verification can only be performed using
    # the builtin cert verifier with the Chrome Root Store.
@@ -157611,7 +157650,7 @@ index 0000000000..419622b732
 + 
 +#endif  // NET_PROXY_RESOLUTION_PROXY_CONFIG_SERVICE_OHOS_H
 diff --git a/net/socket/tcp_socket_posix.cc b/net/socket/tcp_socket_posix.cc
-index e8837a969d..4d27797ba8 100644
+index 298393b3f9..fe94c027a8 100644
 --- a/net/socket/tcp_socket_posix.cc
 +++ b/net/socket/tcp_socket_posix.cc
 @@ -86,7 +86,8 @@ bool SetTCPKeepAlive(int fd, bool enable, int delay) {
@@ -158614,7 +158653,7 @@ index beaf3b161d..cd935d7725 100644
      client_->OnDocumentComplete();
    } else {
 diff --git a/printing/BUILD.gn b/printing/BUILD.gn
-index d5acb39b97..6dc49af987 100644
+index 031e6a115a..5a3838ed25 100644
 --- a/printing/BUILD.gn
 +++ b/printing/BUILD.gn
 @@ -252,7 +252,7 @@ component("printing") {
@@ -159324,10 +159363,10 @@ index f2bd6409ee..8312ec5c82 100644
 +
  #endif  // SANDBOX_LINUX_SYSTEM_HEADERS_ARM64_LINUX_SYSCALLS_H_
 diff --git a/sandbox/policy/BUILD.gn b/sandbox/policy/BUILD.gn
-index 6d3e33f528..557f7c99aa 100644
+index d839db3d17..4040737029 100644
 --- a/sandbox/policy/BUILD.gn
 +++ b/sandbox/policy/BUILD.gn
-@@ -46,7 +46,7 @@ component("policy") {
+@@ -50,7 +50,7 @@ component("policy") {
        "//third_party/jni_zero",
      ]
    }
@@ -159336,7 +159375,7 @@ index 6d3e33f528..557f7c99aa 100644
      sources += [
        "linux/bpf_audio_policy_linux.cc",
        "linux/bpf_audio_policy_linux.h",
-@@ -101,7 +101,7 @@ component("policy") {
+@@ -105,7 +105,7 @@ component("policy") {
          "linux/bpf_hardware_video_decoding_policy_linux.h",
        ]
      }
@@ -159345,7 +159384,7 @@ index 6d3e33f528..557f7c99aa 100644
        # The XR Device Service (kXrCompositing) sandbox only exists on Linux.
        sources += [
          "linux/bpf_xr_policy_linux.cc",
-@@ -235,7 +235,7 @@ source_set("tests") {
+@@ -239,7 +239,7 @@ source_set("tests") {
      "//testing/gtest",
    ]
  
@@ -159355,7 +159394,7 @@ index 6d3e33f528..557f7c99aa 100644
      deps += [
        "//sandbox/linux:sandbox_linux_test_utils",
 diff --git a/sandbox/policy/features.cc b/sandbox/policy/features.cc
-index b9383231c3..bb84475482 100644
+index 8ffd72861b..fc410a6c76 100644
 --- a/sandbox/policy/features.cc
 +++ b/sandbox/policy/features.cc
 @@ -19,7 +19,7 @@ namespace sandbox::policy::features {
@@ -159395,7 +159434,7 @@ index b9383231c3..bb84475482 100644
  #if BUILDFLAG(IS_ANDROID)
  // Enables the experimental Android GPU sandbox using Landlock.
 diff --git a/sandbox/policy/features.h b/sandbox/policy/features.h
-index 107a2563c6..ff07f76da3 100644
+index 87afa79ca4..783fdeb010 100644
 --- a/sandbox/policy/features.h
 +++ b/sandbox/policy/features.h
 @@ -17,10 +17,10 @@ namespace sandbox::policy::features {
@@ -159855,7 +159894,7 @@ index abac51e79b..2a1004bad4 100644
  #if BUILDFLAG(IS_WIN)
    static bool Initialize(sandbox::mojom::Sandbox sandbox_type,
 diff --git a/services/BUILD.gn b/services/BUILD.gn
-index 589a30c732..4d7810c1d8 100644
+index b687efb7d9..e24dfc190b 100644
 --- a/services/BUILD.gn
 +++ b/services/BUILD.gn
 @@ -168,6 +168,21 @@ test("services_unittests") {
@@ -164886,10 +164925,10 @@ index ebc6e1788b..d22b06ec05 100644
      sources = [
        "network_sandbox_hook_linux.cc",
 diff --git a/services/network/network_context.h b/services/network/network_context.h
-index bc99d58e88..8e4f5908fb 100644
+index 80e390f15a..d49b1066e7 100644
 --- a/services/network/network_context.h
 +++ b/services/network/network_context.h
-@@ -467,6 +467,8 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkContext
+@@ -469,6 +469,8 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkContext
        const net::NetworkAnonymizationKey& network_anonymization_key,
        mojom::ResolveHostParametersPtr optional_parameters,
        mojo::PendingRemote<mojom::ResolveHostClient> response_client) override;
@@ -164899,10 +164938,10 @@ index bc99d58e88..8e4f5908fb 100644
        const std::optional<net::DnsConfigOverrides>& config_overrides,
        mojo::PendingReceiver<mojom::HostResolver> receiver) override;
 diff --git a/services/network/network_service_unittest.cc b/services/network/network_service_unittest.cc
-index 34d2fca506..ba3a550c71 100644
+index d1d3d6aff5..d05c68d7a6 100644
 --- a/services/network/network_service_unittest.cc
 +++ b/services/network/network_service_unittest.cc
-@@ -1477,7 +1477,7 @@ TEST_P(NetworkServiceCookieTest, CookieEncryptionProvider) {
+@@ -1501,7 +1501,7 @@ TEST_P(NetworkServiceCookieTest, CookieEncryptionProvider) {
        // crypto delegate on some platforms. On other platforms, there is no
        // cookie crypto as it's handled by the OS.
  #if !(BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -164925,10 +164964,10 @@ index e71dc39e2d..903e04c96a 100644
  #else
               base::FEATURE_DISABLED_BY_DEFAULT
 diff --git a/services/network/public/cpp/url_request_mojom_traits.h b/services/network/public/cpp/url_request_mojom_traits.h
-index 03653541a9..3c237ea399 100644
+index f956988065..7780f2eeb8 100644
 --- a/services/network/public/cpp/url_request_mojom_traits.h
 +++ b/services/network/public/cpp/url_request_mojom_traits.h
-@@ -477,6 +477,7 @@ struct COMPONENT_EXPORT(NETWORK_CPP_BASE)
+@@ -472,6 +472,7 @@ struct COMPONENT_EXPORT(NETWORK_CPP_BASE)
  
    static bool Read(network::mojom::URLRequestDataView data,
                     network::ResourceRequest* out);
@@ -164937,7 +164976,7 @@ index 03653541a9..3c237ea399 100644
  
  template <>
 diff --git a/services/network/test/test_network_context.h b/services/network/test/test_network_context.h
-index e64989bf12..2ee15a5dc8 100644
+index fe6ca72453..0759fbe16d 100644
 --- a/services/network/test/test_network_context.h
 +++ b/services/network/test/test_network_context.h
 @@ -265,6 +265,14 @@ class TestNetworkContext : public mojom::NetworkContext {
@@ -164955,6 +164994,457 @@ index e64989bf12..2ee15a5dc8 100644
    void CreateHostResolver(
        const std::optional<net::DnsConfigOverrides>& config_overrides,
        mojo::PendingReceiver<mojom::HostResolver> receiver) override {}
+diff --git a/services/preferences/tracked/pref_hash_filter.cc b/services/preferences/tracked/pref_hash_filter.cc
+index 32772a722f..fe1cf759cb 100644
+--- a/services/preferences/tracked/pref_hash_filter.cc
++++ b/services/preferences/tracked/pref_hash_filter.cc
+@@ -39,6 +39,11 @@
+ #include "services/preferences/tracked/tracked_atomic_preference.h"
+ #include "services/preferences/tracked/tracked_split_preference.h"
+ 
++#if BUILDFLAG(IS_OHOS)
++#include "base/task/thread_pool.h"
++#include "base/task/thread_pool/thread_pool_instance.h"
++#endif
++
+ namespace {
+ 
+ std::vector<const char*>* GetDeprecatedPrefs() {
+@@ -101,10 +106,120 @@ const char* GetValueTypeString(base::Value::Type type) {
+   return "Unknown";
+ }
+ 
+-}  // namespace
+-
+ using PrefTrackingStrategy =
+     prefs::mojom::TrackedPreferenceMetadata::PrefTrackingStrategy;
++using ValidationDelegate = prefs::mojom::TrackedPreferenceValidationDelegate;
++using Metadata = prefs::mojom::TrackedPreferenceMetadata;
++
++std::unique_ptr<TrackedPreference> MakeTrackedPreference(
++    const Metadata& metadata,
++    size_t reporting_ids_count,
++    ValidationDelegate* delegate) {
++  switch (metadata.strategy) {
++    case PrefTrackingStrategy::ATOMIC:
++      return std::make_unique<TrackedAtomicPreference>(
++          metadata.name, metadata.reporting_id, reporting_ids_count,
++          metadata.enforcement_level, metadata.value_type, delegate);
++    case PrefTrackingStrategy::SPLIT:
++      return std::make_unique<TrackedSplitPreference>(
++          metadata.name, metadata.reporting_id, reporting_ids_count,
++          metadata.enforcement_level, metadata.value_type, delegate);
++  }
++  NOTREACHED();
++}
++}  // namespace
++
++#if BUILDFLAG(IS_OHOS)
++// HUKS calls can block for a substantial part of startup. Run the existing
++// report-only checks on the load snapshot. Collect delegate notifications in
++// order so only the owning sequence touches the Mojo remote or PrefService.
++struct PrefHashFilter::BackgroundValidation final : ValidationDelegate {
++  using Report = base::OnceCallback<void(ValidationDelegate&)>;
++
++  void OnAtomicPreferenceValidation(const std::string& path,
++                                    std::optional<base::Value> value,
++                                    ValueState state,
++                                    ValueState external,
++                                    bool personal) override {
++    reports.push_back(base::BindOnce(
++        [](std::string path, std::optional<base::Value> value, ValueState state,
++           ValueState external, bool personal, ValidationDelegate& delegate) {
++          delegate.OnAtomicPreferenceValidation(path, std::move(value), state,
++                                                external, personal);
++        },
++        path, std::move(value), state, external, personal));
++  }
++
++  void OnSplitPreferenceValidation(
++      const std::string& path,
++      const std::vector<std::string>& invalid,
++      const std::vector<std::string>& external_invalid,
++      ValueState state,
++      ValueState external,
++      bool personal) override {
++    reports.push_back(base::BindOnce(
++        [](std::string path, std::vector<std::string> invalid,
++           std::vector<std::string> external_invalid, ValueState state,
++           ValueState external, bool personal, ValidationDelegate& delegate) {
++          delegate.OnSplitPreferenceValidation(path, invalid, external_invalid,
++                                               state, external, personal);
++        },
++        path, invalid, external_invalid, state, external, personal));
++  }
++
++  static std::unique_ptr<BackgroundValidation> Run(
++      std::unique_ptr<BackgroundValidation> job,
++      scoped_refptr<os_crypt_async::Encryptor> encryptor) {
++    DictionaryHashStoreContents dictionary(job->snapshot);
++    auto transaction = job->store->BeginTransaction(&dictionary, encryptor);
++    for (const auto& path : job->paths) {
++      const bool reset = job->checks.at(path)->EnforceAndReport(
++          job->snapshot, transaction.get(), nullptr, encryptor.get());
++      CHECK(!reset);
++    }
++    return job;
++  }
++
++  std::unique_ptr<PrefHashStore> store;
++  base::DictValue snapshot;
++  TrackedPreferencesMap checks;
++  std::vector<std::string> paths;
++  std::vector<Report> reports;
++};
++
++void PrefHashFilter::PrepareBackgroundValidation(
++    std::unique_ptr<PrefHashStore> store,
++    const std::vector<prefs::mojom::TrackedPreferenceMetadataPtr>& metadata) {
++  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
++  if (!encrypted_hashing_enabled_ || external_validation_hash_store_pair_) {
++    return;
++  }
++  auto job = std::make_unique<BackgroundValidation>();
++  job->store = std::move(store);
++  for (const auto& entry : metadata) {
++    const auto it = tracked_paths_.find(entry->name);
++    if (entry->enforcement_level !=
++            Metadata::EnforcementLevel::NO_ENFORCEMENT ||
++        it == tracked_paths_.end() ||
++        it->second->GetReportingId() != entry->reporting_id) {
++      return;
++    }
++    job->checks.emplace(entry->name,
++                        MakeTrackedPreference(*entry, reporting_ids_count_,
++                                              delegate_ ? job.get() : nullptr));
++  }
++  background_validation_ = std::move(job);
++}
++
++void PrefHashFilter::FinishBackgroundValidation(
++    std::unique_ptr<BackgroundValidation> job) {
++  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
++  for (auto& report : job->reports) {
++    std::move(report).Run(*delegate_->data.get());
++  }
++  FinishDeferredRevalidation(job->snapshot, user_prefs::kScheduleToFlushToDisk);
++}
++#endif
+ 
+ PrefHashFilter::PrefHashFilter(
+     std::unique_ptr<PrefHashStore> pref_hash_store,
+@@ -154,20 +269,8 @@ PrefHashFilter::PrefHashFilter(
+     const prefs::mojom::TrackedPreferenceMetadata& metadata =
+         *tracked_preferences[i];
+ 
+-    std::unique_ptr<TrackedPreference> tracked_preference;
+-    switch (metadata.strategy) {
+-      case PrefTrackingStrategy::ATOMIC:
+-        tracked_preference = std::make_unique<TrackedAtomicPreference>(
+-            metadata.name, metadata.reporting_id, reporting_ids_count,
+-            metadata.enforcement_level, metadata.value_type, delegate_ptr);
+-        break;
+-      case PrefTrackingStrategy::SPLIT:
+-        tracked_preference = std::make_unique<TrackedSplitPreference>(
+-            metadata.name, metadata.reporting_id, reporting_ids_count,
+-            metadata.enforcement_level, metadata.value_type, delegate_ptr);
+-        break;
+-    }
+-    DCHECK(tracked_preference);
++    auto tracked_preference =
++        MakeTrackedPreference(metadata, reporting_ids_count, delegate_ptr);
+ 
+     bool is_new = tracked_paths_
+                       .insert(std::make_pair(metadata.name,
+@@ -438,27 +541,16 @@ void PrefHashFilter::DeferredEncryptorRevalidation(
+   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+   CHECK(encryptor_);
+ 
+-  // The transaction operates on our cloned dictionary from load time.
+-  DictionaryHashStoreContents dictionary_contents(pref_store_contents_at_load);
+-  std::unique_ptr<PrefHashStoreTransaction> transaction(
+-      pref_hash_store_->BeginTransaction(&dictionary_contents, encryptor_));
+-
+-  // Schedule a write to disk by updating a tracked preference. This is done to
+-  // ensure the newly computed encrypted hashes are flushed to the pref store.
+-  // This value will be replaced by another reset time stamp if there are any
+-  // reset prefs.
+-  std::string_view pref_to_write(user_prefs::kScheduleToFlushToDisk);
+-
+-  // First pass: Validate and reset any tampered preferences.
+-  for (const auto& [path, preference] : tracked_paths_) {
++  auto should_validate = [&](const std::string& path,
++                             const TrackedPreference& preference) {
+     // Skip re-validating any preference that was already reset during the
+     // synchronous pass.
+     if (already_reset_paths.count(path)) {
+-      continue;
++      return false;
+     }
+     const PrefService::Preference* pref = pref_service_->FindPreference(path);
+     if (!pref) {
+-      continue;
++      return false;
+     }
+ 
+     const base::Value* value_at_load =
+@@ -468,10 +560,65 @@ void PrefHashFilter::DeferredEncryptorRevalidation(
+           base::StrCat({"Settings.TrackedPreferences.TypeMismatch.Combination.",
+                         GetValueTypeString(pref->GetType()), "To",
+                         GetValueTypeString(value_at_load->type())});
+-      base::UmaHistogramExactLinear(
+-          histogram_name, preference->GetReportingId(), reporting_ids_count_);
++      base::UmaHistogramExactLinear(histogram_name, preference.GetReportingId(),
++                                    reporting_ids_count_);
++      return false;
++    }
++    return true;
++  };
++
++#if BUILDFLAG(IS_OHOS)
++  // Keep migration and any possible reset on the original sequence. A split
++  // preference with an unexpected type can reset even in report-only mode.
++  if (auto job = std::move(background_validation_);
++      job && migrated_paths_.empty() && already_reset_paths.empty() &&
++      base::ThreadPoolInstance::Get()) {
++    bool can_run = true;
++    for (const auto& [path, preference] : tracked_paths_) {
++      const auto* value = pref_store_contents_at_load.FindByDottedPath(path);
++      if (!job->checks.contains(path) ||
++          (job->checks.at(path)->GetType() == TrackedPreferenceType::SPLIT &&
++           value && !value->is_dict())) {
++        can_run = false;
++        break;
++      }
++    }
++    if (can_run) {
++      for (const auto& [path, preference] : tracked_paths_) {
++        if (should_validate(path, *preference)) {
++          job->paths.push_back(path);
++        }
++      }
++      job->snapshot = std::move(pref_store_contents_at_load);
++      base::ThreadPool::PostTaskAndReplyWithResult(
++          FROM_HERE, {base::MayBlock(), base::TaskPriority::USER_VISIBLE},
++          base::BindOnce(&BackgroundValidation::Run, std::move(job),
++                         encryptor_),
++          base::BindOnce(&PrefHashFilter::FinishBackgroundValidation,
++                         weak_ptr_factory_.GetWeakPtr()));
++      return;
++    }
++  }
++#endif
++
++  // The transaction operates on our cloned dictionary from load time.
++  DictionaryHashStoreContents dictionary_contents(pref_store_contents_at_load);
++  std::unique_ptr<PrefHashStoreTransaction> transaction(
++      pref_hash_store_->BeginTransaction(&dictionary_contents, encryptor_));
++
++  // Schedule a write to disk by updating a tracked preference. This is done to
++  // ensure the newly computed encrypted hashes are flushed to the pref store.
++  // This value will be replaced by another reset time stamp if there are any
++  // reset prefs.
++  std::string_view pref_to_write(user_prefs::kScheduleToFlushToDisk);
++
++  // First pass: Validate and reset any tampered preferences.
++  for (const auto& [path, preference] : tracked_paths_) {
++    if (!should_validate(path, *preference)) {
+       continue;
+     }
++    const base::Value* value_at_load =
++        pref_store_contents_at_load.FindByDottedPath(path);
+ 
+     // Preferences migrated on first run (from initial preferences) were
+     // seeded before the encryptor was available and therefore lack encrypted
+@@ -508,8 +655,15 @@ void PrefHashFilter::DeferredEncryptorRevalidation(
+     UpdateTrackedPreferencesResetListInPrefStore(pref_store_contents_at_load);
+   }
+ 
++  FinishDeferredRevalidation(pref_store_contents_at_load, pref_to_write);
++}
++
++void PrefHashFilter::FinishDeferredRevalidation(
++    const base::DictValue& snapshot,
++    std::string_view pref_to_write) {
++  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+   // This is the final validation pass. Log metrics if we haven't already.
+-  MaybeRecordTrackedPreferenceResetCount(pref_store_contents_at_load);
++  MaybeRecordTrackedPreferenceResetCount(snapshot);
+ 
+   pref_service_->SetString(
+       pref_to_write, base::NumberToString(base::Time::Now().ToInternalValue()));
+diff --git a/services/preferences/tracked/pref_hash_filter.h b/services/preferences/tracked/pref_hash_filter.h
+index 4d94b5ae41..57765393c5 100644
+--- a/services/preferences/tracked/pref_hash_filter.h
++++ b/services/preferences/tracked/pref_hash_filter.h
+@@ -26,6 +26,7 @@
+ #include "base/sequence_checker.h"
+ #include "base/task/deferred_sequenced_task_runner.h"
+ #include "base/values.h"
++#include "build/build_config.h"
+ #include "components/os_crypt/async/common/encryptor.h"
+ #include "mojo/public/cpp/bindings/pending_remote.h"
+ #include "mojo/public/cpp/bindings/remote.h"
+@@ -133,6 +134,14 @@ class PrefHashFilter final : public InterceptablePrefFilter {
+ 
+   void SetMigratedPaths(base::span<const std::string> migrated_paths) override;
+ 
++#if BUILDFLAG(IS_OHOS)
++  // For the desktop report-only store. The worker owns a separate transaction
++  // and never accesses the live preferences or their Mojo connection.
++  void PrepareBackgroundValidation(
++      std::unique_ptr<PrefHashStore> store,
++      const std::vector<prefs::mojom::TrackedPreferenceMetadataPtr>& metadata);
++#endif
++
+  private:
+   // Friend fixtures for unit testing.
+   FRIEND_TEST_ALL_PREFIXES(PrefHashFilterTest,
+@@ -183,6 +192,9 @@ class PrefHashFilter final : public InterceptablePrefFilter {
+       base::DictValue pref_store_contents_at_load,
+       const std::set<std::string>& already_reset_paths);
+ 
++  void FinishDeferredRevalidation(const base::DictValue& snapshot,
++                                  std::string_view pref_to_write);
++
+   // Logs the metric of the number of preferences that were reset. Ensures this
+   // metric is only logged once per filter instance.
+   void MaybeRecordTrackedPreferenceResetCount(
+@@ -208,6 +220,12 @@ class PrefHashFilter final : public InterceptablePrefFilter {
+   using TrackedPreferencesMap =
+       absl::flat_hash_map<std::string, std::unique_ptr<TrackedPreference>>;
+ 
++#if BUILDFLAG(IS_OHOS)
++  struct BackgroundValidation;
++  std::unique_ptr<BackgroundValidation> background_validation_;
++  void FinishBackgroundValidation(std::unique_ptr<BackgroundValidation> job);
++#endif
++
+   std::unique_ptr<PrefHashStore> pref_hash_store_;
+ 
+   // A store and contents on which to perform extra validations without
+diff --git a/services/preferences/tracked/pref_hash_filter_unittest.cc b/services/preferences/tracked/pref_hash_filter_unittest.cc
+index e81ef2ec02..0f28f2fe51 100644
+--- a/services/preferences/tracked/pref_hash_filter_unittest.cc
++++ b/services/preferences/tracked/pref_hash_filter_unittest.cc
+@@ -2698,3 +2698,89 @@ INSTANTIATE_TEST_SUITE_P(PrefHashFilterTestInstance,
+                          PrefHashFilterEncryptedTest,
+                          testing::Values(EnforcementLevel::NO_ENFORCEMENT,
+                                          EnforcementLevel::ENFORCE_ON_LOAD));
++
++#if BUILDFLAG(IS_OHOS)
++namespace {
++
++class OhosPrefValidationTest : public testing::Test {
++ protected:
++  void SetUp() override {
++    features_.InitAndEnableFeature(tracked::kEncryptedPrefHashing);
++    os_crypt_ = os_crypt_async::GetTestOSCryptAsyncForTesting(true);
++    prefs_.registry()->RegisterStringPref(kScheduleToFlushToDisk, "0");
++    prefs_.registry()->RegisterListPref(user_prefs::kTrackedPreferencesReset);
++    prefs_.registry()->RegisterStringPref(kReportOnlyPref, "");
++    prefs_.registry()->RegisterDictionaryPref(kReportOnlySplitPref);
++  }
++
++  void Load(EnforcementLevel level) {
++    auto config = GetConfiguration(level);
++    using Remote =
++        mojo::Remote<prefs::mojom::TrackedPreferenceValidationDelegate>;
++    auto delegate = base::MakeRefCounted<base::RefCountedData<Remote>>(
++        Remote(receiver_.BindNewPipeAndPassRemote()));
++    filter_ = std::make_unique<PrefHashFilter>(
++        std::make_unique<MockPrefHashStore>(),
++        PrefHashFilter::StoreContentsPair(), config, mojo::NullRemote(),
++        std::move(delegate), std::size(kTestTrackedPrefs), os_crypt_.get());
++    filter_->SetPrefService(&prefs_);
++    auto worker_store = std::make_unique<MockPrefHashStore>();
++    worker_store->SetCheckResult(kReportOnlyPref,
++                                 ValueState::UNCHANGED_ENCRYPTED);
++    worker_store->SetCheckResult(kReportOnlySplitPref,
++                                 ValueState::UNCHANGED_ENCRYPTED);
++    filter_->PrepareBackgroundValidation(std::move(worker_store), config);
++    filter_->SetOnDeferredRevalidationCompleteForTesting(
++        base::BindLambdaForTesting([this] { ++completions_; }));
++    base::DictValue contents;
++    contents.Set(kReportOnlyPref, "loaded");
++    contents.Set(kReportOnlySplitPref, base::DictValue().Set("test", true));
++    filter_->FilterOnLoad(base::DoNothing(), std::move(contents));
++    // Run the deferred UI task without allowing ThreadPool work to execute.
++    base::RunLoop().RunUntilIdle();
++  }
++
++  base::test::TaskEnvironment tasks_{
++      base::test::TaskEnvironment::ThreadPoolExecutionMode::QUEUED};
++  base::test::ScopedFeatureList features_;
++  TestingPrefServiceSimple prefs_;
++  std::unique_ptr<os_crypt_async::OSCryptAsync> os_crypt_;
++  scoped_refptr<MockValidationDelegateRecord> record_ =
++      base::MakeRefCounted<MockValidationDelegateRecord>();
++  MockValidationDelegate delegate_{record_};
++  mojo::Receiver<prefs::mojom::TrackedPreferenceValidationDelegate> receiver_{
++      &delegate_};
++  int completions_ = 0;
++  std::unique_ptr<PrefHashFilter> filter_;
++};
++
++TEST_F(OhosPrefValidationTest, ReportsOnOwnerWithoutReplacingLiveValues) {
++  Load(EnforcementLevel::NO_ENFORCEMENT);
++  EXPECT_EQ(0, completions_);
++  prefs_.SetString(kReportOnlyPref, "edited");
++  tasks_.RunUntilIdle();
++  EXPECT_EQ(1, completions_);
++  EXPECT_EQ("edited", prefs_.GetString(kReportOnlyPref));
++  EXPECT_NE("0", prefs_.GetString(kScheduleToFlushToDisk));
++  EXPECT_EQ(2u,
++            record_->CountValidationsOfState(ValueState::UNCHANGED_ENCRYPTED));
++}
++
++TEST_F(OhosPrefValidationTest, ShutdownDropsReply) {
++  Load(EnforcementLevel::NO_ENFORCEMENT);
++  filter_.reset();
++  tasks_.RunUntilIdle();
++  EXPECT_EQ(0, completions_);
++  EXPECT_EQ("0", prefs_.GetString(kScheduleToFlushToDisk));
++}
++
++TEST_F(OhosPrefValidationTest, EnforcingStoreStaysOnOriginalSequence) {
++  Load(EnforcementLevel::ENFORCE_ON_LOAD);
++  EXPECT_EQ(1, completions_);
++  tasks_.RunUntilIdle();
++  EXPECT_EQ(0u,
++            record_->CountValidationsOfState(ValueState::UNCHANGED_ENCRYPTED));
++}
++
++}  // namespace
++#endif
+diff --git a/services/preferences/tracked/tracked_persistent_pref_store_factory.cc b/services/preferences/tracked/tracked_persistent_pref_store_factory.cc
+index e1de1d1942..327f26d096 100644
+--- a/services/preferences/tracked/tracked_persistent_pref_store_factory.cc
++++ b/services/preferences/tracked/tracked_persistent_pref_store_factory.cc
+@@ -10,6 +10,7 @@
+ #include <utility>
+ #include <vector>
+ 
++#include "base/command_line.h"
+ #include "base/functional/bind.h"
+ #include "base/task/sequenced_task_runner.h"
+ #include "build/build_config.h"
+@@ -126,6 +127,15 @@ PersistentPrefStore* CreateTrackedPersistentPrefStore(
+                                                    temp_scoped_dir_cleaner),
+           unprotected_configuration, mojo::NullRemote(),
+           validation_delegate_ref, config->reporting_ids_count, os_crypt));
++#if BUILDFLAG(IS_OHOS)
++  if (os_crypt && !unprotected_configuration.empty() &&
++      !base::CommandLine::ForCurrentProcess()->HasSwitch("ohos-phone-vault")) {
++    unprotected_pref_hash_filter->PrepareBackgroundValidation(
++        CreatePrefHashStore(*config, /*use_super_hmac=*/false,
++                            /*use_super_encrypted_hash=*/false),
++        unprotected_configuration);
++  }
++#endif
+   std::unique_ptr<PrefHashFilter> protected_pref_hash_filter(new PrefHashFilter(
+       CreatePrefHashStore(*config, /*use_super_hmac=*/true,
+                           /*use_super_encrypted_hash=*/true),
 diff --git a/services/resource_coordinator/memory_instrumentation/queued_request_dispatcher.cc b/services/resource_coordinator/memory_instrumentation/queued_request_dispatcher.cc
 index 1d7a0d92eb..1823c3b834 100644
 --- a/services/resource_coordinator/memory_instrumentation/queued_request_dispatcher.cc
@@ -165081,7 +165571,7 @@ index 86d9949cd8..7c6770eeb5 100644
    # Screen AI library is not available for browser tests on ChromeOS. Tast tests
    # cover library's OCR functionality on ChromeOS.
 diff --git a/services/shape_detection/BUILD.gn b/services/shape_detection/BUILD.gn
-index a6c5bcc851..42a0bcf850 100644
+index 1b8fd9998e..2059f7f3be 100644
 --- a/services/shape_detection/BUILD.gn
 +++ b/services/shape_detection/BUILD.gn
 @@ -60,6 +60,16 @@ source_set("lib") {
@@ -165554,7 +166044,7 @@ index 0000000000..dfd9f70a7a
 +
 +#endif  // SERVICES_SHAPE_DETECTION_TEXT_DETECTION_IMPL_OHOS_H_
 diff --git a/services/viz/privileged/mojom/compositing/frame_sink_manager.mojom b/services/viz/privileged/mojom/compositing/frame_sink_manager.mojom
-index a360316b8f..d2fa7c31f3 100644
+index bab4d6a157..f11119431a 100644
 --- a/services/viz/privileged/mojom/compositing/frame_sink_manager.mojom
 +++ b/services/viz/privileged/mojom/compositing/frame_sink_manager.mojom
 @@ -35,6 +35,9 @@ import "components/input/render_input_router.mojom";
@@ -165568,10 +166058,10 @@ index a360316b8f..d2fa7c31f3 100644
    RendererSettings renderer_settings;
    bool send_swap_size_notifications = false;
 diff --git a/skia/BUILD.gn b/skia/BUILD.gn
-index 1b586df72f..31e2ad2224 100644
+index a9c9891fb0..0849af5d45 100644
 --- a/skia/BUILD.gn
 +++ b/skia/BUILD.gn
-@@ -489,6 +489,13 @@ component("skia") {
+@@ -494,6 +494,13 @@ component("skia") {
      ]
    }
  
@@ -165610,7 +166100,7 @@ index eeea5dd2d1..41bbcfc923 100644
    return SkFontMgr_New_Custom_Empty();
  #else
 diff --git a/tools/metrics/histograms/enums.xml b/tools/metrics/histograms/enums.xml
-index 4ee5e42413..3d4e9c3422 100644
+index 656b1a7b36..4674c2eb17 100644
 --- a/tools/metrics/histograms/enums.xml
 +++ b/tools/metrics/histograms/enums.xml
 @@ -519,6 +519,9 @@ uploading your change for review.  These are checked by presubmit scripts.
@@ -165623,7 +166113,7 @@ index 4ee5e42413..3d4e9c3422 100644
  </enum>
  
  <enum name="AudioEffectType">
-@@ -4411,6 +4414,8 @@ shown properly on the user-facing crash UI.
+@@ -4379,6 +4382,8 @@ shown properly on the user-facing crash UI.
    <int value="15" label="GamepadSource::kOpenxr"/>
    <int value="16" label="GamepadSource::kWinWgi"/>
    <int value="17" label="GamepadSource::kSimulated"/>
@@ -165633,10 +166123,10 @@ index 4ee5e42413..3d4e9c3422 100644
  
  <enum name="GamepadVendorProduct">
 diff --git a/tools/metrics/histograms/metadata/media/enums.xml b/tools/metrics/histograms/metadata/media/enums.xml
-index 25a00c2dbf..67b99ae9ce 100644
+index 174c5fcd7a..54aa8b2830 100644
 --- a/tools/metrics/histograms/metadata/media/enums.xml
 +++ b/tools/metrics/histograms/metadata/media/enums.xml
-@@ -2518,6 +2518,7 @@ chromium-metrics-reviews@google.com.
+@@ -2529,6 +2529,7 @@ chromium-metrics-reviews@google.com.
    <int value="13" label="LINUX_WEBRTC_SINGLE_PLANE">
      LINUX_WEBRTC_SINGLE_PLANE
    </int>
@@ -165645,7 +166135,7 @@ index 25a00c2dbf..67b99ae9ce 100644
  
  <enum name="VideoCaptureError">
 diff --git a/content/browser/media/provision_fetcher_impl.cc b/content/browser/media/provision_fetcher_impl.cc
-index 8d64a43fb446e95609af8699066d51d27de11d11..90d941e648686c6098ec7583f82b15d315ea4488 100644
+index 8d64a43fb4..90d941e648 100644
 --- a/content/browser/media/provision_fetcher_impl.cc
 +++ b/content/browser/media/provision_fetcher_impl.cc
 @@ -48,6 +48,18 @@ void ProvisionFetcherImpl::Retrieve(const GURL& default_url,
@@ -165668,7 +166158,7 @@ index 8d64a43fb446e95609af8699066d51d27de11d11..90d941e648686c6098ec7583f82b15d3
                                        bool success,
                                        const std::string& response) {
 diff --git a/content/browser/media/provision_fetcher_impl.h b/content/browser/media/provision_fetcher_impl.h
-index 38db05d83a92f51561dd9e2f7579ad20d51489bb..d1f454112ec77650490fba5c9671ce0f5207e44d 100644
+index 38db05d83a..d1f454112e 100644
 --- a/content/browser/media/provision_fetcher_impl.h
 +++ b/content/browser/media/provision_fetcher_impl.h
 @@ -46,6 +46,11 @@ class CONTENT_EXPORT ProvisionFetcherImpl final

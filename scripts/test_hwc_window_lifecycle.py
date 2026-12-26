@@ -74,6 +74,13 @@ struct PlatformWindow {
   std::string GetWindowUniqueId() const { return id; }
 };
 }
+namespace ohos::adapter::window {
+struct AppWindowAdapter {
+  std::vector<std::string> presented;
+  static auto& GetInstance() { static AppWindowAdapter adapter; return adapter; }
+  void NotifyFirstPresentation(const std::string& id) { presented.push_back(id); }
+};
+}
 namespace ohos::adapter::taskRunner {
 struct MainThreadTaskRunner {
   std::vector<std::function<void()>> tasks;
@@ -127,8 +134,9 @@ class DesktopWindowTreeHostOhos : public DesktopWindowTreeHostPlatform {
 int main() {
   auto& runner = ohos::adapter::taskRunner::MainThreadTaskRunner::GetInstance();
   auto* manager = ohos::adapter::xcomponent::XComponentManager::GetInstance();
+  auto& presented = ohos::adapter::window::AppWindowAdapter::GetInstance().presented;
   auto reset = [&] { runner.Drain(); manager->nodes = {{"browser1", 0xFFFFFFFF}};
-                     manager->writes = 0; };
+                     manager->writes = 0; presented.clear(); };
   // The base registration survives failed feedback and repeated presentations.
   reset();
   {
@@ -136,16 +144,29 @@ int main() {
     h.OnDidPresentCompositorFrame(h.compositor.get(), 1, {true, {false}});
     h.OnDidPresentCompositorFrame(h.compositor.get(), 2, {false, {true}});
     assert(runner.tasks.empty());
+    assert(presented.empty());
     h.OnDidPresentCompositorFrame(h.compositor.get(), 3, {});
     h.OnDidPresentCompositorFrame(h.compositor.get(), 4, {});
+    assert(presented == std::vector<std::string>{"browser1"});
     assert(runner.tasks.size() == 1 && h.compositor->observers.size() == 1);
     runner.Drain();
     assert(manager->writes == 1 && manager->nodes.at("browser1") == kSurfaceOpaqueBlack);
+  }
+  // Two independent windows must notify only their own first presentation.
+  reset();
+  {
+    DesktopWindowTreeHostOhos first, second;
+    second.window->id = "browser2";
+    second.OnDidPresentCompositorFrame(second.compositor.get(), 1, {});
+    first.OnDidPresentCompositorFrame(first.compositor.get(), 1, {});
+    second.OnDidPresentCompositorFrame(second.compositor.get(), 2, {});
+    assert((presented == std::vector<std::string>{"browser2", "browser1"}));
   }
   // Close before any presentation: compositor is destroyed before derived dtor.
   reset();
   { DesktopWindowTreeHostOhos h; h.CloseNow(); assert(!h.compositor); }
   runner.Drain(); assert(manager->writes == 0);
+  assert(presented.empty());
   // A queued ArkUI task must not overwrite the next window reusing the same id.
   reset();
   {
@@ -181,6 +202,7 @@ int main() {
     h.window.reset(); h.OnDidPresentCompositorFrame(h.compositor.get(), 3, {});
     assert(runner.tasks.empty());
   }
+  assert(presented.empty());
   // A removed XComponent is safe even when the window has not closed yet.
   reset();
   {

@@ -1,5 +1,5 @@
 diff --git a/BUILD.gn b/BUILD.gn
-index 5a73707..d21222a 100644
+index c06f517..e9d7bdb 100644
 --- a/BUILD.gn
 +++ b/BUILD.gn
 @@ -60,6 +60,13 @@ config("vulkan_internal_config") {

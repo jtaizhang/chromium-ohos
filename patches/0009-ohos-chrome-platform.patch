@@ -1,8 +1,8 @@
 diff --git a/chrome/BUILD.gn b/chrome/BUILD.gn
-index c7159fc107..87f948c9ca 100644
+index 06bfcf5a90..0c2cfa8410 100644
 --- a/chrome/BUILD.gn
 +++ b/chrome/BUILD.gn
-@@ -1678,6 +1678,31 @@ group("dependencies") {
+@@ -1692,6 +1692,31 @@ group("dependencies") {
    }
  }
  
@@ -71,7 +71,7 @@ index 080b180c42..f987d5ec55 100644
        <message name="IDS_SETTINGS_CERTIFICATE_MANAGER_V2_PLATFORM" desc="Label for the OS platform.">
          Linux
 diff --git a/chrome/app/chrome_main_delegate.cc b/chrome/app/chrome_main_delegate.cc
-index acb291d4db..ce4af22d97 100644
+index 33a3b3844a..8472ff5581 100644
 --- a/chrome/app/chrome_main_delegate.cc
 +++ b/chrome/app/chrome_main_delegate.cc
 @@ -177,6 +177,11 @@
@@ -86,7 +86,7 @@ index acb291d4db..ce4af22d97 100644
  #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
  #include "extensions/common/constants.h"
  #endif
-@@ -1738,6 +1743,10 @@ void ChromeMainDelegate::PreSandboxStartup() {
+@@ -1743,6 +1748,10 @@ void ChromeMainDelegate::PreSandboxStartup() {
      } else {
        base::android::InitJavaExceptionReporterForChildProcess();
      }
@@ -171,7 +171,7 @@ index dea90cda0b..f77118b0e7 100644
            Show search with Chromium in system tray and turn on keyboard shortcut
          </message>
 diff --git a/chrome/app/generated_resources.grd b/chrome/app/generated_resources.grd
-index 5d2b5e9ed6..8bac1474f3 100644
+index b9d0f60014..6111f6d382 100644
 --- a/chrome/app/generated_resources.grd
 +++ b/chrome/app/generated_resources.grd
 @@ -1542,7 +1542,7 @@ are declared in tools/grit/grit_args.gni.
@@ -183,7 +183,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
            <message name="IDS_RELAUNCH_TO_UPDATE_ALT" desc="Alternate text label of the relaunch to update Chrome menu item">
              Relaunch to update
            </message>
-@@ -4036,7 +4036,7 @@ are declared in tools/grit/grit_args.gni.
+@@ -4044,7 +4044,7 @@ are declared in tools/grit/grit_args.gni.
        </if>
  
        <!-- Bluetooth Device Credentials (i.e. PIN/Passkey) dialog -->
@@ -192,7 +192,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
          <message name="IDS_BLUETOOTH_DEVICE_CREDENTIALS_TITLE" desc="Title of the Bluetooth device credentials prompt dialog.">
            Device Credentials
          </message>
-@@ -5667,7 +5667,7 @@ are declared in tools/grit/grit_args.gni.
+@@ -5675,7 +5675,7 @@ are declared in tools/grit/grit_args.gni.
              Read information about your browser, OS, device, installed software, registry values and files
            </message>
          </if>
@@ -201,7 +201,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
            <message name="IDS_EXTENSION_PROMPT_WARNING_ENTERPRISE_REPORTING_PRIVATE_ENABLED_LINUX_AND_MACOS" desc="Permission string for enterprise private reporting permission on Linux and MacOS.">
              Read information about your browser, OS, device, installed software and files
            </message>
-@@ -6329,7 +6329,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
+@@ -6337,7 +6337,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
            Old versions of Chrome Apps won't open on Windows devices after December 2022. Contact your administrator to update to a new version or remove this app.
          </message>
        </if>
@@ -210,7 +210,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
          <message name="IDS_FORCE_INSTALLED_DEPRECATED_APPS_CONTENT" desc="Content of the force installed deprecated app dialog">
            Old versions of Chrome Apps won't open on Linux devices after December 2022. Contact your administrator to update to a new version or remove this app.
          </message>
-@@ -6375,7 +6375,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
+@@ -6383,7 +6383,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
            Old versions of Chrome apps won't open on Windows devices after December 2022. You can check if there's a new version available.
          </message>
        </if>
@@ -219,7 +219,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
          <message name="IDS_DEPRECATED_APPS_MONITOR_RENDERER" desc="Dialog content that educates users that Chrome Apps will soon no longer launch.">
            Old versions of Chrome apps won't open on Linux devices after December 2022. You can check if there's a new version available.
          </message>
-@@ -11973,7 +11973,7 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Google
+@@ -12008,7 +12008,7 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Google
          <message name="IDS_FEEDBACK_OFFLINE_DIALOG_TEXT" desc="The content of the message box displayed when the user attempts to send a report while offline">
            Thank you for your feedback. You are offline now, and your report will be sent later.
          </message>
@@ -228,7 +228,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
            <message name="IDS_FEEDBACK_DISABLED_DIALOG_TITLE" desc="The title of a dialog informing the user that feedback cannot be submitted for their account.">
              Can't send feedback
            </message>
-@@ -13761,7 +13761,7 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Google
+@@ -13802,7 +13802,7 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Google
        <message name="IDS_APP_MENU_BUTTON_UPDATE" desc="Short label next to app-menu button when an update is available.">
          Update
        </message>
@@ -237,7 +237,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
          <message name="IDS_APP_MENU_BUTTON_UPDATE_ALT1" desc="Alternate short label next to app-menu button when an update is available.">
            Finish update
          </message>
-@@ -14150,7 +14150,7 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Google
+@@ -14191,7 +14191,7 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Google
          Google Pay
        </message>
  
@@ -246,7 +246,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
          <message name="IDS_SHOW_WINDOW_DECORATIONS" desc="The label of a radio button in the options dialog for using the system title bar and borders.">
            Use system title bar and borders
          </message>
-@@ -14987,7 +14987,7 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Google
+@@ -15028,7 +15028,7 @@ Check your passwords anytime in <ph name="GOOGLE_PASSWORD_MANAGER">$1<ex>Google
        </message>
  
        <!-- Device Trust Consent dialog -->
@@ -255,7 +255,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
          <message name="IDS_DEVICE_SIGNALS_CONSENT_DIALOG_TITLE" desc="Title of the dialog shown when user consent is required to share device signals.">
            Share information about your device?
          </message>
-@@ -15601,7 +15601,7 @@ Please help our engineers fix this problem. Tell us what happened right before y
+@@ -15642,7 +15642,7 @@ Please help our engineers fix this problem. Tell us what happened right before y
          </message>
        </if>
  
@@ -264,7 +264,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
          <message name="IDS_MINIMIZE_WINDOW_MENU" desc="The Linux browser window menu item text for minimizing the window.">
            Minimize
          </message>
-@@ -17975,7 +17975,7 @@ Please help our engineers fix this problem. Tell us what happened right before y
+@@ -18016,7 +18016,7 @@ Please help our engineers fix this problem. Tell us what happened right before y
        Open Anyway
      </message>
  
@@ -273,7 +273,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
        <message name="IDS_UTILITY_PROCESS_SYSTEM_SIGNALS_NAME" desc="The name of the utility process used to collect system signals. Only spawned on Windows, Mac, Linux or ChromeOS.">
          System Signals Utilities
        </message>
-@@ -19753,12 +19753,12 @@ Please help our engineers fix this problem. Tell us what happened right before y
+@@ -19788,12 +19788,12 @@ Please help our engineers fix this problem. Tell us what happened right before y
            Can't detect microphone. Make sure it's plugged in or check your ChromeOS settings
          </message>
        </if>
@@ -288,7 +288,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
          <message name="IDS_DICTATION_NO_MIC_ERROR_TOAST" translateable="false" desc="Text shown in a toast notification when a voice typing/dictation session fails because no microphone was found.">
            Can't detect microphone. Make sure it's plugged in or check your system settings
          </message>
-@@ -20411,7 +20411,7 @@ Please help our engineers fix this problem. Tell us what happened right before y
+@@ -20458,7 +20458,7 @@ Please help our engineers fix this problem. Tell us what happened right before y
      </message>
  
      <!-- chrome://updater -->
@@ -298,7 +298,7 @@ index 5d2b5e9ed6..8bac1474f3 100644
          Activation failed
        </message>
 diff --git a/chrome/app/glic_strings.grdp b/chrome/app/glic_strings.grdp
-index 8a2eb998be..cecadb1e61 100644
+index 666a106f96..480b12df72 100644
 --- a/chrome/app/glic_strings.grdp
 +++ b/chrome/app/glic_strings.grdp
 @@ -29,7 +29,7 @@
@@ -452,7 +452,7 @@ index e49648c05c..ab3fa0f43d 100644
 +  </if>
  </grit-part>
 diff --git a/chrome/app/settings_strings.grdp b/chrome/app/settings_strings.grdp
-index 6f068f9b51..0a27018f09 100644
+index e1bf5d14c9..c6fe87148a 100644
 --- a/chrome/app/settings_strings.grdp
 +++ b/chrome/app/settings_strings.grdp
 @@ -185,12 +185,12 @@
@@ -470,7 +470,7 @@ index 6f068f9b51..0a27018f09 100644
        <message name="IDS_SETTINGS_OVERSCROLL_HISTORY_NAVIGATION_SUBTITLE" desc="Subtitle for the overscroll history navigation setting, which allows you to navigate back and forward by swiping left or right with a touch device.">
          Navigate back and forward with a swipe gesture
        </message>
-@@ -232,7 +232,7 @@
+@@ -269,7 +269,7 @@
          Theme
        </message>
      </if>
@@ -479,7 +479,7 @@ index 6f068f9b51..0a27018f09 100644
        <message name="IDS_SETTINGS_GTK_THEME" desc="Text of the label describing the system (GTK) browser theme on Linux">
          GTK
        </message>
-@@ -1890,6 +1890,14 @@
+@@ -1819,6 +1819,14 @@
      </message>
  
      <!-- Secure Connections -->
@@ -698,10 +698,10 @@ index f0f529901a..c1637f8cc1 100644
  
  # Any source files may be added to primitives. The only requirement is that
 diff --git a/chrome/browser/about_flags.cc b/chrome/browser/about_flags.cc
-index 2609eee49f..1b43a24a28 100644
+index 87ed47fe76..0c7509e257 100644
 --- a/chrome/browser/about_flags.cc
 +++ b/chrome/browser/about_flags.cc
-@@ -369,7 +369,7 @@
+@@ -370,7 +370,7 @@
          // BUILDFLAG(IS_WIN)
  
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
@@ -710,7 +710,7 @@ index 2609eee49f..1b43a24a28 100644
  #include "chrome/browser/glic/suggestions/contextual_cueing_features.h"  // nogncheck
  #include "chrome/browser/ui/webui/new_tab_page/composebox/variations/composebox_fieldtrial.h"  // nogncheck
  #endif  // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) ||
-@@ -433,6 +433,7 @@ using flags_ui::kOsCrOS;
+@@ -430,6 +430,7 @@ using flags_ui::kOsCrOS;
  using flags_ui::kOsCrOSOwnerOnly;
  using flags_ui::kOsFuchsia;
  using flags_ui::kOsLinux;
@@ -718,7 +718,7 @@ index 2609eee49f..1b43a24a28 100644
  using flags_ui::kOsMac;
  using flags_ui::kOsWin;
  
-@@ -440,11 +441,11 @@ namespace about_flags {
+@@ -437,11 +438,11 @@ namespace about_flags {
  
  namespace {
  
@@ -733,7 +733,7 @@ index 2609eee49f..1b43a24a28 100644
  #endif  // USE_AURA
  
  const FeatureEntry::FeatureParam kScrollbarModeOverlay[] = {
-@@ -1473,7 +1474,7 @@ const FeatureEntry::FeatureVariation
+@@ -1428,7 +1429,7 @@ const FeatureEntry::FeatureVariation
           kContextManagementEnableSingleTabMenuItemParams, nullptr}};
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC) || \
@@ -742,7 +742,7 @@ index 2609eee49f..1b43a24a28 100644
  
  // A limited number of combinations of the rich autocompletion params.
  const FeatureEntry::FeatureParam kOmniboxRichAutocompletionAggressive1[] = {
-@@ -1702,7 +1703,7 @@ const FeatureEntry::FeatureVariation
+@@ -1657,7 +1658,7 @@ const FeatureEntry::FeatureVariation
          // BUILDFLAG(IS_WIN)
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC) || \
@@ -751,7 +751,7 @@ index 2609eee49f..1b43a24a28 100644
  
  const FeatureEntry::FeatureParam kNtpNextAllowDisablement[] = {
      {"NtpNextDisablementContextMenuParam", "true"},
-@@ -3672,7 +3673,7 @@ const FeatureEntry::FeatureVariation kSensitiveContentVariations[] = {
+@@ -3612,7 +3613,7 @@ const FeatureEntry::FeatureVariation kSensitiveContentVariations[] = {
  #endif  // BUILDFLAG(IS_ANDROID)
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -760,7 +760,7 @@ index 2609eee49f..1b43a24a28 100644
  const FeatureEntry::FeatureParam kContextualCueingEnabledNoEngagementCap[] = {
      {"BackoffTime", "0h"},
      {"BackoffMultiplierBase", "0.0"},
-@@ -8631,7 +8632,7 @@ const FeatureEntry kFeatureEntries[] = {
+@@ -8642,7 +8643,7 @@ const FeatureEntry kFeatureEntries[] = {
       FEATURE_VALUE_TYPE(features::kElasticOverscroll)},
  #endif
  
@@ -769,7 +769,7 @@ index 2609eee49f..1b43a24a28 100644
      {"element-capture-cross-tab",
       flag_descriptions::kCrossTabElementCaptureName,
       flag_descriptions::kCrossTabElementCaptureDescription, kOsDesktop,
-@@ -9348,7 +9349,7 @@ const FeatureEntry kFeatureEntries[] = {
+@@ -9364,7 +9365,7 @@ const FeatureEntry kFeatureEntries[] = {
       FEATURE_VALUE_TYPE(extensions_features::kExtensionTabContextMenu)},
  #endif  // ENABLE_EXTENSIONS
  
@@ -1386,11 +1386,45 @@ index cefb95bba0..a8aa60b767 100644
  
  source_set("chooser_controller") {
    sources = [
+diff --git a/chrome/browser/chrome_browser_field_trials.cc b/chrome/browser/chrome_browser_field_trials.cc
+index b329f64915..87cb7e03e6 100644
+--- a/chrome/browser/chrome_browser_field_trials.cc
++++ b/chrome/browser/chrome_browser_field_trials.cc
+@@ -55,6 +55,11 @@
+ #include "ui/gl/gl_switches.h"
+ #endif
+ 
++#if BUILDFLAG(IS_OHOS)
++#include "chrome/browser/ui/ui_features.h"
++#include "ui/base/ui_base_features.h"
++#endif
++
+ #if BUILDFLAG(IS_CHROMEOS)
+ #include "chrome/common/channel_info.h"
+ #include "chromeos/ash/services/multidevice_setup/public/cpp/first_run_field_trial.h"
+@@ -127,6 +132,17 @@ void ChromeBrowserFieldTrials::RegisterFeatureOverrides(
+     base::FeatureList* feature_list) {
+   variations::FeatureOverrides feature_overrides(*feature_list);
+ 
++#if BUILDFLAG(IS_OHOS)
++  // Match the desktop UI rollout without enabling it in the phone shell.
++  if (!base::CommandLine::ForCurrentProcess()->HasSwitch("ohos-phone-ui")) {
++    feature_overrides.EnableFeature(features::kAppMenuGlowUp);
++    feature_overrides.EnableFeature(features::kRoundedIcons);
++    feature_overrides.EnableFeature(features::kTabStripDeclutter);
++    feature_overrides.EnableFeature(features::kToolbarGlowUp);
++    feature_overrides.EnableFeature(features::kWebuiRefresh2026);
++  }
++#endif
++
+ #if BUILDFLAG(IS_ANDROID)
+ #if BUILDFLAG(IS_DESKTOP_ANDROID)
+   // Nota bene: Anything here is expected to be short-lived, unless deemed too
 diff --git a/chrome/browser/chrome_browser_interface_binders_webui_parts_desktop.cc b/chrome/browser/chrome_browser_interface_binders_webui_parts_desktop.cc
-index 2856518622..59c940db03 100644
+index 95fa3ac36e..1c22937930 100644
 --- a/chrome/browser/chrome_browser_interface_binders_webui_parts_desktop.cc
 +++ b/chrome/browser/chrome_browser_interface_binders_webui_parts_desktop.cc
-@@ -145,25 +145,28 @@
+@@ -146,25 +146,28 @@
  #include "ui/webui/resources/js/browser_command/browser_command.mojom.h"
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
@@ -1430,7 +1464,7 @@ index 2856518622..59c940db03 100644
  #endif
  
  #if BUILDFLAG(IS_WIN)
-@@ -179,6 +182,8 @@
+@@ -180,6 +183,8 @@
  #include "chrome/browser/default_browser/default_browser_features.h"
  #include "chrome/browser/ui/webui/default_browser/default_browser_modal.mojom.h"
  #include "chrome/browser/ui/webui/default_browser/default_browser_modal_ui.h"
@@ -1439,7 +1473,7 @@ index 2856518622..59c940db03 100644
  #endif
  
  #if !defined(OFFICIAL_BUILD)
-@@ -525,6 +530,12 @@ void PopulateChromeWebUIFrameBindersPartsDesktop(
+@@ -526,6 +531,12 @@ void PopulateChromeWebUIFrameBindersPartsDesktop(
        on_device_translation_internals::mojom::PageHandlerFactory,
        OnDeviceTranslationInternalsUI>(map);
  
@@ -1452,7 +1486,7 @@ index 2856518622..59c940db03 100644
    if (syncer::IsReplaceSyncPromosWithSignInPromosEnabled()) {
      RegisterWebUIControllerInterfaceBinder<
          history_sync_optin::mojom::PageHandlerFactory, HistorySyncOptinUI>(map);
-@@ -539,8 +550,6 @@ void PopulateChromeWebUIFrameBindersPartsDesktop(
+@@ -540,8 +551,6 @@ void PopulateChromeWebUIFrameBindersPartsDesktop(
        intro::mojom::FinishOrContinuePageHandlerFactory, IntroUI>(map);
    RegisterWebUIControllerInterfaceBinder<
        intro::mojom::WelcomePageHandlerFactory, IntroUI>(map);
@@ -1462,10 +1496,10 @@ index 2856518622..59c940db03 100644
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 diff --git a/chrome/browser/chrome_browser_main.cc b/chrome/browser/chrome_browser_main.cc
-index 23a80b954b..9595e89b30 100644
+index 9aa6f338c7..e1b3cda3b8 100644
 --- a/chrome/browser/chrome_browser_main.cc
 +++ b/chrome/browser/chrome_browser_main.cc
-@@ -314,6 +314,9 @@
+@@ -315,6 +315,9 @@
  
  #if defined(TOOLKIT_VIEWS)
  #include "chrome/browser/ui/views/chrome_browser_main_extra_parts_views.h"
@@ -1475,7 +1509,7 @@ index 23a80b954b..9595e89b30 100644
  #endif
  
  #if defined(USE_AURA)
-@@ -814,6 +817,8 @@ std::unique_ptr<content::BrowserMainParts> ChromeBrowserMainParts::Create(
+@@ -815,6 +818,8 @@ std::unique_ptr<content::BrowserMainParts> ChromeBrowserMainParts::Create(
  #if BUILDFLAG(IS_LINUX)
    main_parts->AddParts(
        std::make_unique<ChromeBrowserMainExtraPartsViewsLinux>());
@@ -1485,10 +1519,10 @@ index 23a80b954b..9595e89b30 100644
    main_parts->AddParts(std::make_unique<ChromeBrowserMainExtraPartsViews>());
  #endif
 diff --git a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_content_browser_client.cc
-index f65fdbab65..d580ad0ab6 100644
+index 1ad5d5c128..5fdccce7db 100644
 --- a/chrome/browser/chrome_content_browser_client.cc
 +++ b/chrome/browser/chrome_content_browser_client.cc
-@@ -233,6 +233,7 @@
+@@ -235,6 +235,7 @@
  #include "chrome/common/chrome_paths_internal.h"
  #include "chrome/common/chrome_switches.h"
  #include "chrome/common/crash_keys.h"
@@ -1496,7 +1530,7 @@ index f65fdbab65..d580ad0ab6 100644
  #include "chrome/common/env_vars.h"
  #include "chrome/common/google_url_loader_throttle.h"
  #include "chrome/common/logging_chrome.h"
-@@ -650,11 +651,15 @@
+@@ -644,11 +645,15 @@
  #include "third_party/cros_system_api/switches/chrome_switches.h"
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
@@ -1513,7 +1547,7 @@ index f65fdbab65..d580ad0ab6 100644
  #if BUILDFLAG(IS_ANDROID)
  #include "base/android/device_info.h"
  #include "components/crash/content/browser/crash_handler_host_linux.h"
-@@ -905,7 +910,7 @@ GURL ReplaceURLHostAndPath(const GURL& url,
+@@ -915,7 +920,7 @@ GURL ReplaceURLHostAndPath(const GURL& url,
  
  bool IsIsolatedWebAppOrigin(const url::Origin& origin) {
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -1522,7 +1556,7 @@ index f65fdbab65..d580ad0ab6 100644
    return origin.scheme() == webapps::kIsolatedAppScheme;
  #else
    return false;
-@@ -923,7 +928,7 @@ bool IsClipboardFocusExemptOrigin(const url::Origin& main_frame_origin) {
+@@ -933,7 +938,7 @@ bool IsClipboardFocusExemptOrigin(const url::Origin& main_frame_origin) {
  }
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -1531,7 +1565,7 @@ index f65fdbab65..d580ad0ab6 100644
  bool IsIsolatedWebAppUrl(const GURL& url) {
    return url.SchemeIs(webapps::kIsolatedAppScheme);
  }
-@@ -3082,6 +3087,11 @@ void AppendExtraCommandLineSwitchesFromPrefs(base::CommandLine* command_line,
+@@ -3111,6 +3116,11 @@ void AppendExtraCommandLineSwitchesFromPrefs(base::CommandLine* command_line,
  void ChromeContentBrowserClient::AppendExtraCommandLineSwitches(
      base::CommandLine* command_line,
      int child_process_id) {
@@ -1543,7 +1577,7 @@ index f65fdbab65..d580ad0ab6 100644
    crash_keys::AppendStringAnnotationsCommandLineSwitch(command_line);
  #if BUILDFLAG(IS_MAC)
    std::unique_ptr<metrics::ClientInfo> client_info =
-@@ -4984,9 +4994,11 @@ void ChromeContentBrowserClient::OverrideWebPreferences(
+@@ -5026,9 +5036,11 @@ void ChromeContentBrowserClient::OverrideWebPreferences(
  
    web_prefs->autoplay_policy = GetAutoplayPolicyForWebContents(web_contents);
  #if !BUILDFLAG(IS_ANDROID)
@@ -1555,7 +1589,7 @@ index f65fdbab65..d580ad0ab6 100644
    web_prefs->require_transient_activation_for_show_file_or_directory_picker =
        IsFileOrDirectoryPickerWithoutGestureAllowed(web_contents);
  #endif  // !BUILDFLAG(IS_ANDROID)
-@@ -5081,6 +5093,7 @@ bool ChromeContentBrowserClient::OverrideWebPreferencesAfterNavigation(
+@@ -5125,6 +5137,7 @@ bool ChromeContentBrowserClient::OverrideWebPreferencesAfterNavigation(
    web_prefs->clipboard_focus_exempt = clipboard_focus_exempt;
  
  #if !BUILDFLAG(IS_ANDROID)
@@ -1563,7 +1597,7 @@ index f65fdbab65..d580ad0ab6 100644
    const bool require_transient_activation_for_get_display_media =
        capture_policy::IsTransientActivationRequiredForGetDisplayMedia(
            web_contents);
-@@ -5089,6 +5102,7 @@ bool ChromeContentBrowserClient::OverrideWebPreferencesAfterNavigation(
+@@ -5133,6 +5146,7 @@ bool ChromeContentBrowserClient::OverrideWebPreferencesAfterNavigation(
         require_transient_activation_for_get_display_media);
    web_prefs->require_transient_activation_for_get_display_media =
        require_transient_activation_for_get_display_media;
@@ -1571,7 +1605,7 @@ index f65fdbab65..d580ad0ab6 100644
  
    const bool require_transient_activation_for_show_file_or_directory_picker =
        IsFileOrDirectoryPickerWithoutGestureAllowed(web_contents);
-@@ -9336,6 +9350,18 @@ ChromeContentBrowserClient::GetContainerPolicyOverrideForCommit(
+@@ -9399,6 +9413,18 @@ ChromeContentBrowserClient::GetContainerPolicyOverrideForCommit(
  #endif  // BUILDFLAG(ENABLE_EXTENSIONS) && !BUILDFLAG(IS_ANDROID)
  }
  
@@ -1591,10 +1625,10 @@ index f65fdbab65..d580ad0ab6 100644
  ChromeContentBrowserClient::CreateResponsivenessCalculatorDelegate() {
  #if !BUILDFLAG(IS_ANDROID)
 diff --git a/chrome/browser/chrome_content_browser_client.h b/chrome/browser/chrome_content_browser_client.h
-index 22b069c755..f8755e91f6 100644
+index f363c71769..d4a56d7b01 100644
 --- a/chrome/browser/chrome_content_browser_client.h
 +++ b/chrome/browser/chrome_content_browser_client.h
-@@ -1123,6 +1123,10 @@ class ChromeContentBrowserClient : public content::ContentBrowserClient {
+@@ -1120,6 +1120,10 @@ class ChromeContentBrowserClient : public content::ContentBrowserClient {
  
    bool ShouldSkipBeforeUnloadDialog(content::RenderFrameHost* rfh) override;
  
@@ -1606,10 +1640,10 @@ index 22b069c755..f8755e91f6 100644
    CreateResponsivenessCalculatorDelegate() override;
  
 diff --git a/chrome/browser/chrome_content_browser_client_receiver_bindings.cc b/chrome/browser/chrome_content_browser_client_receiver_bindings.cc
-index 180db63d39..3d18196ca7 100644
+index aa6ff52009..ff224bc824 100644
 --- a/chrome/browser/chrome_content_browser_client_receiver_bindings.cc
 +++ b/chrome/browser/chrome_content_browser_client_receiver_bindings.cc
-@@ -63,6 +63,8 @@
+@@ -64,6 +64,8 @@
  #include "printing/buildflags/buildflags.h"
  #include "third_party/blink/public/common/associated_interfaces/associated_interface_registry.h"
  #include "third_party/widevine/cdm/buildflags.h"
@@ -1618,7 +1652,7 @@ index 180db63d39..3d18196ca7 100644
  #include "ui/webui/buildflags.h"
  
  #if BUILDFLAG(IS_ANDROID)
-@@ -97,6 +99,10 @@
+@@ -98,6 +100,10 @@
  #include "chrome/browser/media/android/cdm/media_drm_storage_factory.h"
  #endif
  
@@ -1629,7 +1663,7 @@ index 180db63d39..3d18196ca7 100644
  #if BUILDFLAG(ENABLE_SPELLCHECK)
  #include "chrome/browser/spellchecker/spell_check_initialization_host_impl.h"
  #include "components/spellcheck/common/spellcheck.mojom.h"
-@@ -337,7 +343,8 @@ void ChromeContentBrowserClient::BindMediaServiceReceiver(
+@@ -338,7 +344,8 @@ void ChromeContentBrowserClient::BindMediaServiceReceiver(
    }
  #endif  // BUILDFLAG(ENABLE_LIBRARY_CDMS) || BUILDFLAG(IS_WIN)
  
@@ -2157,10 +2191,10 @@ index 0000000000..990ad63681
 + 
 +#endif  // CHROME_BROWSER_DEVICE_REAUTH_OHOS_DEVICE_AUTHENTICATOR_OHOS_H_
 diff --git a/chrome/browser/devtools/BUILD.gn b/chrome/browser/devtools/BUILD.gn
-index 8c15f275fe..c99f883f25 100644
+index 519b00f395..5fca019ff3 100644
 --- a/chrome/browser/devtools/BUILD.gn
 +++ b/chrome/browser/devtools/BUILD.gn
-@@ -265,6 +265,11 @@ static_library("devtools") {
+@@ -267,6 +267,11 @@ static_library("devtools") {
      }
    }
  
@@ -2186,7 +2220,7 @@ index 61fa0467d5..910d4f5386 100644
  source_set("bubble") {
    public = [
 diff --git a/chrome/browser/download/chrome_download_manager_delegate.cc b/chrome/browser/download/chrome_download_manager_delegate.cc
-index 6dffb1ce9a..e127245966 100644
+index 66ed58d3d3..e19600e98e 100644
 --- a/chrome/browser/download/chrome_download_manager_delegate.cc
 +++ b/chrome/browser/download/chrome_download_manager_delegate.cc
 @@ -32,6 +32,9 @@
@@ -2199,7 +2233,7 @@ index 6dffb1ce9a..e127245966 100644
  #include "chrome/browser/browser_process.h"
  #include "chrome/browser/download/download_core_service.h"
  #include "chrome/browser/download/download_core_service_factory.h"
-@@ -2817,3 +2820,27 @@ void ChromeDownloadManagerDelegate::OnDetermineSavePackagePathDone(
+@@ -2864,3 +2867,27 @@ void ChromeDownloadManagerDelegate::OnDetermineSavePackagePathDone(
  #if BUILDFLAG(IS_ANDROID)
  DEFINE_JNI(PdfUtils)
  #endif
@@ -2228,10 +2262,10 @@ index 6dffb1ce9a..e127245966 100644
 +}
 +#endif
 diff --git a/chrome/browser/download/chrome_download_manager_delegate.h b/chrome/browser/download/chrome_download_manager_delegate.h
-index 677db611b4..ecc971a582 100644
+index 6bd98517e1..e128926564 100644
 --- a/chrome/browser/download/chrome_download_manager_delegate.h
 +++ b/chrome/browser/download/chrome_download_manager_delegate.h
-@@ -271,6 +271,12 @@ class ChromeDownloadManagerDelegate
+@@ -276,6 +276,12 @@ class ChromeDownloadManagerDelegate
    void RequestIncognitoWarningConfirmation(
        content::WebContents* web_contents,
        IncognitoWarningConfirmationCallback) override;
@@ -2267,10 +2301,10 @@ index 652f91b8ff..5a8d8abc7b 100644
  BrowserWindowInterface* DownloadCommands::GetBrowser() const {
    if (!model_)
 diff --git a/chrome/browser/download/download_commands.h b/chrome/browser/download/download_commands.h
-index 30c82ab1e3..046782e9cf 100644
+index b214fa8c67..b03cea3bfe 100644
 --- a/chrome/browser/download/download_commands.h
 +++ b/chrome/browser/download/download_commands.h
-@@ -66,7 +66,7 @@ class DownloadCommands {
+@@ -69,7 +69,7 @@ class DownloadCommands {
    void ExecuteCommand(Command command);
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
@@ -2280,10 +2314,10 @@ index 30c82ab1e3..046782e9cf 100644
    bool CanOpenPdfInSystemViewer() const;
    BrowserWindowInterface* GetBrowser() const;
 diff --git a/chrome/browser/download/download_history.cc b/chrome/browser/download/download_history.cc
-index f5b52f1d49..60bd4a3451 100644
+index 6eb76040b2..5a070a3dd6 100644
 --- a/chrome/browser/download/download_history.cc
 +++ b/chrome/browser/download/download_history.cc
-@@ -73,6 +73,12 @@
+@@ -75,6 +75,12 @@
  #include "chrome/browser/download/download_item_web_app_data.h"
  #endif
  
@@ -2296,7 +2330,7 @@ index f5b52f1d49..60bd4a3451 100644
  using history::DownloadState;
  
  namespace {
-@@ -788,6 +794,13 @@ void DownloadHistory::ItemAdded(uint32_t download_id,
+@@ -778,6 +784,13 @@ void DownloadHistory::ItemAdded(uint32_t download_id,
    }
    data->SetState(DownloadHistoryData::PERSISTED);
  
@@ -2311,10 +2345,10 @@ index f5b52f1d49..60bd4a3451 100644
    if (was_persisted != IsPersisted(item)) {
      for (Observer& observer : observers_)
 diff --git a/chrome/browser/download/download_item_model.cc b/chrome/browser/download/download_item_model.cc
-index f1cd111888..e49bf6bb9e 100644
+index 1c8cdf1e71..dc10e27007 100644
 --- a/chrome/browser/download/download_item_model.cc
 +++ b/chrome/browser/download/download_item_model.cc
-@@ -730,7 +730,7 @@ bool DownloadItemModel::IsCommandChecked(
+@@ -737,7 +737,7 @@ bool DownloadItemModel::IsCommandChecked(
        return download_->GetOpenWhenComplete() || IsExtensionDownload();
      case DownloadCommands::ALWAYS_OPEN_TYPE:
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
@@ -2323,7 +2357,7 @@ index f1cd111888..e49bf6bb9e 100644
        if (download_commands->CanOpenPdfInSystemViewer()) {
          DownloadPrefs* prefs = DownloadPrefs::FromBrowserContext(profile());
          return prefs->ShouldOpenPdfInSystemReader();
-@@ -778,7 +778,7 @@ void DownloadItemModel::ExecuteCommand(DownloadCommands* download_commands,
+@@ -786,7 +786,7 @@ void DownloadItemModel::ExecuteCommand(DownloadCommands* download_commands,
                                           DownloadCommands::ALWAYS_OPEN_TYPE);
        DownloadPrefs* prefs = DownloadPrefs::FromBrowserContext(profile());
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
@@ -2460,7 +2494,7 @@ index 2baf664d9d..5e8f3525a3 100644
      download::DownloadItem* download) {
    // TODO(avi): Implement for Android?
 diff --git a/chrome/browser/download/download_target_determiner.cc b/chrome/browser/download/download_target_determiner.cc
-index d54830e8f1..a9883cea64 100644
+index 3fc1b3d2c0..b7b75600f3 100644
 --- a/chrome/browser/download/download_target_determiner.cc
 +++ b/chrome/browser/download/download_target_determiner.cc
 @@ -52,6 +52,10 @@
@@ -2474,7 +2508,7 @@ index d54830e8f1..a9883cea64 100644
  #include "ui/base/page_transition_types.h"
  #include "ui/shell_dialogs/selected_file_info.h"
  #include "url/origin.h"
-@@ -1177,8 +1181,15 @@ DownloadTargetDeterminer::Result
+@@ -1179,8 +1183,15 @@ DownloadTargetDeterminer::Result
        base::StringPrintf(
            kUnconfirmedFormatSuffix,
            base::RandIntInclusive(0, kUnconfirmedUniquifierRange));
@@ -2490,7 +2524,7 @@ index d54830e8f1..a9883cea64 100644
    return COMPLETE;
  }
  
-@@ -1475,7 +1486,14 @@ void DownloadTargetDeterminer::Start(
+@@ -1477,7 +1488,14 @@ void DownloadTargetDeterminer::Start(
  // static
  base::FilePath DownloadTargetDeterminer::GetCrDownloadPath(
      const base::FilePath& suggested_path) {
@@ -2586,10 +2620,10 @@ index d57d263670..293c60b0ed 100644
      file_type_info.include_all_files = false;
  
 diff --git a/chrome/browser/enterprise/BUILD.gn b/chrome/browser/enterprise/BUILD.gn
-index 6d43da4d59..052268f628 100644
+index 0c480a5732..ab5ab04e7f 100644
 --- a/chrome/browser/enterprise/BUILD.gn
 +++ b/chrome/browser/enterprise/BUILD.gn
-@@ -268,7 +268,7 @@ source_set("enterprise") {
+@@ -269,7 +269,7 @@ source_set("enterprise") {
          [ "//components/enterprise/connectors/core:cloud_content_scanning" ]
    }
  
@@ -2598,7 +2632,7 @@ index 6d43da4d59..052268f628 100644
      public += [
        "reporting/realtime_event_upload_helper.h",
        "reporting/saas_usage/navigation_handle_data_delegate.h",
-@@ -281,7 +281,7 @@ source_set("enterprise") {
+@@ -282,7 +282,7 @@ source_set("enterprise") {
      ]
    }
  
@@ -2607,7 +2641,7 @@ index 6d43da4d59..052268f628 100644
      public += [
        "connectors/device_trust/browser/signing_key_policy_observer.h",
        "connectors/device_trust/signals/decorators/browser/browser_signals_decorator.h",
-@@ -378,7 +378,7 @@ source_set("enterprise") {
+@@ -379,7 +379,7 @@ source_set("enterprise") {
  static_library("browser_launch_reporting") {
    sources = []
    deps = []
@@ -2616,7 +2650,7 @@ index 6d43da4d59..052268f628 100644
      sources += [
        "reporting/browser_launch/browser_launch_data_collector_desktop.cc",
        "reporting/browser_launch/browser_launch_data_collector_desktop.h",
-@@ -760,7 +760,7 @@ source_set("impl") {
+@@ -762,7 +762,7 @@ source_set("impl") {
          [ "//chrome/browser/enterprise/connectors/analysis:sdk_manager" ]
    }
  
@@ -2625,7 +2659,7 @@ index 6d43da4d59..052268f628 100644
      sources += [
        "reporting/realtime_event_upload_helper.cc",
        "reporting/saas_usage/navigation_handle_data_delegate.cc",
-@@ -775,7 +775,7 @@ source_set("impl") {
+@@ -777,7 +777,7 @@ source_set("impl") {
      deps += [ "//components/enterprise/device_trust/core:device_trust_service" ]
    }
  
@@ -2634,7 +2668,7 @@ index 6d43da4d59..052268f628 100644
      sources += [
        "connectors/device_trust/browser/signing_key_policy_observer.cc",
        "connectors/device_trust/signals/decorators/browser/browser_signals_decorator.cc",
-@@ -847,6 +847,10 @@ source_set("impl") {
+@@ -849,6 +849,10 @@ source_set("impl") {
        "//extensions/browser",
      ]
    }
@@ -2689,10 +2723,10 @@ index e29e307353..c8f5356522 100644
  #include "base/memory/raw_ptr.h"
  #include "base/scoped_observation.h"
 diff --git a/chrome/browser/extensions/BUILD.gn b/chrome/browser/extensions/BUILD.gn
-index 484ed42496..8ccad33725 100644
+index c3afbf72ee..361450930f 100644
 --- a/chrome/browser/extensions/BUILD.gn
 +++ b/chrome/browser/extensions/BUILD.gn
-@@ -1588,6 +1588,12 @@ source_set("extensions") {
+@@ -1586,6 +1586,12 @@ source_set("extensions") {
        "//chrome/browser/ui:chrome_pages",
      ]
    }
@@ -3075,7 +3109,7 @@ index cc1fb012e8..e6eae447d1 100644
  #endif
    // LINT.ThenChange(//chrome/browser/extensions/api/passwords_private/passwords_private_delegate_impl.h:Dependencies)
 diff --git a/chrome/browser/extensions/api/passwords_private/passwords_private_delegate_impl.cc b/chrome/browser/extensions/api/passwords_private/passwords_private_delegate_impl.cc
-index 364b8d87de..03e46200a2 100644
+index c18bba09c2..ac23acc650 100644
 --- a/chrome/browser/extensions/api/passwords_private/passwords_private_delegate_impl.cc
 +++ b/chrome/browser/extensions/api/passwords_private/passwords_private_delegate_impl.cc
 @@ -126,6 +126,17 @@ std::u16string GetReauthPurpose(
@@ -3118,7 +3152,7 @@ index 364b8d87de..03e46200a2 100644
  #elif BUILDFLAG(IS_CHROMEOS)
    const bool pref_enabled =
        prefs->GetBoolean(kBiometricAuthenticationBeforeFilling);
-@@ -346,7 +363,7 @@ PasswordsPrivateDelegateImpl::~PasswordsPrivateDelegateImpl() {
+@@ -344,7 +361,7 @@ PasswordsPrivateDelegateImpl::~PasswordsPrivateDelegateImpl() {
    device_authenticator_.reset();
  }
  
@@ -3127,7 +3161,7 @@ index 364b8d87de..03e46200a2 100644
  std::unique_ptr<device_reauth::DeviceAuthenticator>
  PasswordsPrivateDelegateImpl::GetDeviceAuthenticator(
      base::TimeDelta auth_validity_period) {
-@@ -846,7 +863,7 @@ PasswordsPrivateDelegateImpl::GetPasswordCheckStatus() {
+@@ -844,7 +861,7 @@ PasswordsPrivateDelegateImpl::GetPasswordCheckStatus() {
  
  void PasswordsPrivateDelegateImpl::SwitchBiometricAuthBeforeFillingState(
      AuthenticationCallback authentication_callback) {
@@ -3136,7 +3170,7 @@ index 364b8d87de..03e46200a2 100644
    AuthResultCallback callback =
        base::BindOnce(&ChangeBiometricAuthenticationBeforeFillingSetting, prefs_,
                       std::move(authentication_callback));
-@@ -1243,7 +1260,7 @@ void PasswordsPrivateDelegateImpl::AuthenticateUser(
+@@ -1241,7 +1258,7 @@ void PasswordsPrivateDelegateImpl::AuthenticateUser(
    auto callback = password_manager::metrics_util::TimeCallbackMediumTimes(
        std::move(auth_callback), "PasswordManager.Settings.AuthenticationTime2");
  
@@ -3166,7 +3200,7 @@ index 39866a1291..72a3ff56e6 100644
        std::unique_ptr<device_reauth::DeviceAuthenticator>
            device_authenticator) {
 diff --git a/chrome/browser/extensions/api/runtime/chrome_runtime_api_delegate.cc b/chrome/browser/extensions/api/runtime/chrome_runtime_api_delegate.cc
-index fb00714a3e..f0d2a4693d 100644
+index d8250645f1..4fc0c5e26f 100644
 --- a/chrome/browser/extensions/api/runtime/chrome_runtime_api_delegate.cc
 +++ b/chrome/browser/extensions/api/runtime/chrome_runtime_api_delegate.cc
 @@ -346,6 +346,8 @@ bool ChromeRuntimeAPIDelegate::GetPlatformInfo(PlatformInfo* info) {
@@ -3205,7 +3239,7 @@ index 205e317e00..79eb3823ef 100644
        std::make_unique<autofill::GeneratedFindAndFillWithGeminiPref>(profile_);
  }
 diff --git a/chrome/browser/extensions/api/settings_private/prefs_util.cc b/chrome/browser/extensions/api/settings_private/prefs_util.cc
-index 2073c946cc..cc88f2c408 100644
+index 98d7b6df1c..69d5a7fa9d 100644
 --- a/chrome/browser/extensions/api/settings_private/prefs_util.cc
 +++ b/chrome/browser/extensions/api/settings_private/prefs_util.cc
 @@ -29,6 +29,9 @@
@@ -3895,7 +3929,7 @@ index aed6337c7d..a9582a1062 100644
        content::NavigationHandle* navigation_handle) override;
    void DidFinishLoad(content::RenderFrameHost* render_frame_host,
 diff --git a/chrome/browser/history/history_tab_helper_unittest.cc b/chrome/browser/history/history_tab_helper_unittest.cc
-index 28db030877..e5cee21f7c 100644
+index 27814f4f8e..62e1679108 100644
 --- a/chrome/browser/history/history_tab_helper_unittest.cc
 +++ b/chrome/browser/history/history_tab_helper_unittest.cc
 @@ -45,6 +45,11 @@
@@ -4101,7 +4135,7 @@ index 343a1e8501..ef72db8ff0 100644
  #error \
      "IntranetRedirectDetector should only be built on Desktop platforms " \
 diff --git a/chrome/browser/lifetime/BUILD.gn b/chrome/browser/lifetime/BUILD.gn
-index d4ec7349e4..1d1222427d 100644
+index 3416c277cc..7b271b2515 100644
 --- a/chrome/browser/lifetime/BUILD.gn
 +++ b/chrome/browser/lifetime/BUILD.gn
 @@ -47,7 +47,7 @@ source_set("lifetime") {
@@ -4113,7 +4147,7 @@ index d4ec7349e4..1d1222427d 100644
      public += [ "scheduled_restart_manager.h" ]
      public_deps += [
        "//chrome/browser/upgrade_detector",
-@@ -188,7 +188,7 @@ source_set("impl") {
+@@ -190,7 +190,7 @@ source_set("impl") {
      ]
    }
  
@@ -4122,7 +4156,7 @@ index d4ec7349e4..1d1222427d 100644
      sources += [ "scheduled_restart_manager.cc" ]
      deps += [
        "//chrome/browser/enterprise",
-@@ -255,7 +255,7 @@ if (!is_android) {
+@@ -257,7 +257,7 @@ if (!is_android) {
        sources += [ "switch_utils_unittest.cc" ]
      }
  
@@ -4131,7 +4165,7 @@ index d4ec7349e4..1d1222427d 100644
        sources += [ "scheduled_restart_manager_unittest.cc" ]
        deps += [
          ":test_support",
-@@ -276,7 +276,7 @@ if (!is_android) {
+@@ -278,7 +278,7 @@ if (!is_android) {
      }
    }
  
@@ -4140,7 +4174,7 @@ index d4ec7349e4..1d1222427d 100644
      source_set("test_support") {
        testonly = true
        public = [ "scheduled_restart_test_utils.h" ]
-@@ -335,7 +335,7 @@ if (!is_android) {
+@@ -337,7 +337,7 @@ if (!is_android) {
        sources += [ "application_lifetime_browsertest.cc" ]
      }
  
@@ -4150,7 +4184,7 @@ index d4ec7349e4..1d1222427d 100644
        deps += [ ":test_support" ]
      }
 diff --git a/chrome/browser/lifetime/application_lifetime_desktop.cc b/chrome/browser/lifetime/application_lifetime_desktop.cc
-index 009f293b69..b514104f0b 100644
+index ab27162385..e3aa25bd89 100644
 --- a/chrome/browser/lifetime/application_lifetime_desktop.cc
 +++ b/chrome/browser/lifetime/application_lifetime_desktop.cc
 @@ -76,6 +76,10 @@
@@ -4164,7 +4198,7 @@ index 009f293b69..b514104f0b 100644
  namespace chrome {
  
  namespace {
-@@ -382,6 +386,12 @@ void CloseAllBrowsers() {
+@@ -384,6 +388,12 @@ void CloseAllBrowsers() {
        (browser_shutdown::IsTryingToQuit() ||
         !keep_alive_registry->IsKeepingAlive())) {
      ShutdownIfNoBrowsers();
@@ -4221,10 +4255,10 @@ index 59c5168b00..86254cb06b 100644
  source_set("manta") {
    public = [ "manta_service_factory.h" ]
 diff --git a/chrome/browser/media/BUILD.gn b/chrome/browser/media/BUILD.gn
-index cdf9cb1619..4ea01ee36f 100644
+index a434178044..abd217b803 100644
 --- a/chrome/browser/media/BUILD.gn
 +++ b/chrome/browser/media/BUILD.gn
-@@ -318,6 +318,14 @@ source_set("media") {
+@@ -321,6 +321,14 @@ source_set("media") {
      ]
    }
  
@@ -4239,7 +4273,7 @@ index cdf9cb1619..4ea01ee36f 100644
    if (is_android) {
      public += [
        "android/cdm/media_drm_origin_id_manager.h",
-@@ -470,6 +478,15 @@ source_set("impl") {
+@@ -474,6 +482,15 @@ source_set("impl") {
      ]
    }
  
@@ -5137,7 +5171,7 @@ index d09fe9e149..077f21256e 100644
  source_set("navigation_predictor") {
    sources = [
 diff --git a/chrome/browser/net/profile_network_context_service.cc b/chrome/browser/net/profile_network_context_service.cc
-index 62ff3787b2..5022d476b9 100644
+index ec1e9b7c18..f0f26b20fe 100644
 --- a/chrome/browser/net/profile_network_context_service.cc
 +++ b/chrome/browser/net/profile_network_context_service.cc
 @@ -94,6 +94,9 @@
@@ -5159,7 +5193,7 @@ index 62ff3787b2..5022d476b9 100644
      BUILDFLAG(IS_ANDROID)
  #include "chrome/browser/enterprise/client_certificates/certificate_provisioning_service_factory.h"
  #include "chrome/browser/policy/chrome_browser_policy_connector.h"
-@@ -322,7 +325,7 @@ void UpdateCookieSettings(Profile* profile, ContentSettingsType type) {
+@@ -320,7 +323,7 @@ void UpdateCookieSettings(Profile* profile, ContentSettingsType type) {
        });
  }
  
@@ -5168,7 +5202,7 @@ index 62ff3787b2..5022d476b9 100644
      BUILDFLAG(IS_ANDROID)
  std::unique_ptr<net::ClientCertStore> GetWrappedCertStore(
      Profile* profile,
-@@ -348,7 +351,7 @@ std::unique_ptr<net::ClientCertStore> GetWrappedCertStore(
+@@ -346,7 +349,7 @@ std::unique_ptr<net::ClientCertStore> GetWrappedCertStore(
        profile_provisioning_service, browser_provisioning_service,
        std::move(platform_store));
  }
@@ -5177,7 +5211,7 @@ index 62ff3787b2..5022d476b9 100644
          // BUILDFLAG(IS_ANDROID)
  
  bool IsValidDNSConstraint(std::string_view possible_dns_constraint) {
-@@ -1293,11 +1296,11 @@ ProfileNetworkContextService::CreateClientCertStore() {
+@@ -1291,11 +1294,11 @@ ProfileNetworkContextService::CreateClientCertStore() {
        std::make_unique<net::ClientCertStoreNSS>(
            base::BindRepeating(&CreateCryptoModuleBlockingPasswordDelegate,
                                kCryptoModulePasswordClientAuth));
@@ -5191,7 +5225,7 @@ index 62ff3787b2..5022d476b9 100644
  #elif BUILDFLAG(IS_WIN)
    return GetWrappedCertStore(profile_,
                               std::make_unique<net::ClientCertStoreWin>());
-@@ -1313,6 +1316,9 @@ ProfileNetworkContextService::CreateClientCertStore() {
+@@ -1311,6 +1314,9 @@ ProfileNetworkContextService::CreateClientCertStore() {
    // the OS as part of the call to show the cert selection dialog.
    return GetWrappedCertStore(profile_,
                               std::make_unique<net::ClientCertStoreEmpty>());
@@ -5202,10 +5236,10 @@ index 62ff3787b2..5022d476b9 100644
  #error Unknown platform.
  #endif
 diff --git a/chrome/browser/notifications/BUILD.gn b/chrome/browser/notifications/BUILD.gn
-index 0ccb2bdd16..55d3a8ebc8 100644
+index a6430a8920..938316256b 100644
 --- a/chrome/browser/notifications/BUILD.gn
 +++ b/chrome/browser/notifications/BUILD.gn
-@@ -365,6 +365,15 @@ source_set("impl") {
+@@ -361,6 +361,15 @@ source_set("impl") {
        "//chrome/browser/themes",
      ]
    }
@@ -5717,7 +5751,7 @@ index 0000000000..3601ae2eab
 +
 +#endif  // CHROME_BROWSER_NOTIFICATIONS_NOTIFICATION_PLATFORM_BRIDGE_OHOS_H_
 diff --git a/chrome/browser/optimization_guide/BUILD.gn b/chrome/browser/optimization_guide/BUILD.gn
-index 5e4f084002..4dfda3f0d4 100644
+index 55fb8ab6f1..69e32846f5 100644
 --- a/chrome/browser/optimization_guide/BUILD.gn
 +++ b/chrome/browser/optimization_guide/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -5730,10 +5764,10 @@ index 5e4f084002..4dfda3f0d4 100644
  source_set("optimization_guide") {
    sources = [
 diff --git a/chrome/browser/optimization_guide/optimization_guide_keyed_service.cc b/chrome/browser/optimization_guide/optimization_guide_keyed_service.cc
-index 575ec1d475..442ac16fd9 100644
+index 70e786885a..be4458140f 100644
 --- a/chrome/browser/optimization_guide/optimization_guide_keyed_service.cc
 +++ b/chrome/browser/optimization_guide/optimization_guide_keyed_service.cc
-@@ -472,6 +472,20 @@ OptimizationGuideKeyedService::CanApplyOptimization(
+@@ -471,6 +471,20 @@ OptimizationGuideKeyedService::CanApplyOptimization(
                      optimization_guide::GetStringNameForOptimizationType(
                          optimization_type)}),
        optimization_type_decision);
@@ -5755,10 +5789,10 @@ index 575ec1d475..442ac16fd9 100644
        GetOptimizationGuideDecisionFromOptimizationTypeDecision(
            optimization_type_decision);
 diff --git a/chrome/browser/password_manager/chrome_password_manager_client.cc b/chrome/browser/password_manager/chrome_password_manager_client.cc
-index 94984d02f9..f297039c21 100644
+index 6f0f0854c6..e9aab618d9 100644
 --- a/chrome/browser/password_manager/chrome_password_manager_client.cc
 +++ b/chrome/browser/password_manager/chrome_password_manager_client.cc
-@@ -751,7 +751,7 @@ bool ChromePasswordManagerClient::IsReauthBeforeFillingRequiredLegacy(
+@@ -752,7 +752,7 @@ bool ChromePasswordManagerClient::IsReauthBeforeFillingRequiredLegacy(
  std::unique_ptr<device_reauth::DeviceAuthAvailabilityChecker>
  ChromePasswordManagerClient::GetDeviceAuthAvailabilityChecker() {
  #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
@@ -5767,7 +5801,7 @@ index 94984d02f9..f297039c21 100644
    return ChromeDeviceAuthenticatorFactory::CreateAvailabilityChecker();
  #else
    return nullptr;
-@@ -761,9 +761,18 @@ ChromePasswordManagerClient::GetDeviceAuthAvailabilityChecker() {
+@@ -762,9 +762,18 @@ ChromePasswordManagerClient::GetDeviceAuthAvailabilityChecker() {
  std::unique_ptr<device_reauth::DeviceAuthenticator>
  ChromePasswordManagerClient::GetDeviceAuthenticator() {
  #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
@@ -5788,7 +5822,7 @@ index 94984d02f9..f297039c21 100644
  
    return ChromeDeviceAuthenticatorFactory::GetForProfile(
        GetProfile(), web_contents()->GetTopLevelNativeWindow(), params);
-@@ -2007,7 +2016,7 @@ template <typename T>
+@@ -2013,7 +2022,7 @@ template <typename T>
  bool ChromePasswordManagerClient::IsReauthBeforeFillingRequiredImpl(
      T* availability_provider) {
  #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || \
@@ -5798,7 +5832,7 @@ index 94984d02f9..f297039c21 100644
      return false;
    }
 diff --git a/chrome/browser/password_manager/chrome_webauthn_credentials_delegate.cc b/chrome/browser/password_manager/chrome_webauthn_credentials_delegate.cc
-index f58979e84c..b4aaa82817 100644
+index f58979e84c..45f0d282c5 100644
 --- a/chrome/browser/password_manager/chrome_webauthn_credentials_delegate.cc
 +++ b/chrome/browser/password_manager/chrome_webauthn_credentials_delegate.cc
 @@ -3,6 +3,7 @@
@@ -5821,7 +5855,7 @@ index f58979e84c..b4aaa82817 100644
 +    using Destination = content::PhonePasskeyChooser::Destination;
 +    offer->picker = chooser->Choose(
 +        web_contents_, authenticator_delegate->dialog_model()->relying_party_id,
-+        false, true, false, security_key_or_hybrid_flow_available_.value(),
++        false, {}, true, false, security_key_or_hybrid_flow_available_.value(),
 +        base::BindOnce([](base::WeakPtr<ChromeWebAuthnCredentialsDelegate> self,
 +                          base::UnguessableToken token, Destination choice) {
 +          if (!self)
@@ -5958,10 +5992,10 @@ index 0000000000..e5400283f2
 +
 +#endif  // CHROME_BROWSER_PASSWORD_MANAGER_PASSWORD_MANAGER_UTIL_OHOS_H_
 diff --git a/chrome/browser/performance_manager/BUILD.gn b/chrome/browser/performance_manager/BUILD.gn
-index 1f8d6f40431d..4bd39382fa55 100644
+index 022d8b5c42..650adf3586 100644
 --- a/chrome/browser/performance_manager/BUILD.gn
 +++ b/chrome/browser/performance_manager/BUILD.gn
-@@ -234,6 +234,10 @@
+@@ -236,6 +236,10 @@ source_set("impl") {
      ]
    }
  
@@ -5973,7 +6007,7 @@ index 1f8d6f40431d..4bd39382fa55 100644
      sources += [
        "mechanisms/working_set_trimmer_chromeos.cc",
 diff --git a/chrome/browser/performance_manager/DEPS b/chrome/browser/performance_manager/DEPS
-index 3538eca22f68..0d409fb4787d 100644
+index 3538eca22f..0d409fb478 100644
 --- a/chrome/browser/performance_manager/DEPS
 +++ b/chrome/browser/performance_manager/DEPS
 @@ -1,6 +1,7 @@
@@ -6385,7 +6419,7 @@ index 0000000000..3c4548f081
 +
 +#endif  // CHROME_BROWSER_PERFORMANCE_MANAGER_POLICIES_PAGE_DISCARDING_POLICY_OHOS_H_
 diff --git a/chrome/browser/performance_manager/user_tuning/user_performance_tuning_manager.cc b/chrome/browser/performance_manager/user_tuning/user_performance_tuning_manager.cc
-index d1e51b83f09e..e68f027bb9e2 100644
+index d1e51b83f0..e68f027bb9 100644
 --- a/chrome/browser/performance_manager/user_tuning/user_performance_tuning_manager.cc
 +++ b/chrome/browser/performance_manager/user_tuning/user_performance_tuning_manager.cc
 @@ -16,6 +16,11 @@
@@ -6400,7 +6434,7 @@ index d1e51b83f09e..e68f027bb9e2 100644
  #include "chrome/browser/performance_manager/policies/memory_saver_mode_policy.h"
  #include "chrome/browser/performance_manager/policies/page_discarding_helper.h"
  #include "chrome/browser/performance_manager/user_tuning/user_performance_tuning_notifier.h"
-@@ -270,6 +275,14 @@
+@@ -270,6 +275,14 @@ void UserPerformanceTuningManager::UpdateMemorySaverModeState() {
      state = MemorySaverModeState::kEnabled;
    }
    memory_saver_mode_delegate_->ToggleMemorySaverMode(state);
@@ -6416,7 +6450,7 @@ index d1e51b83f09e..e68f027bb9e2 100644
  
  void UserPerformanceTuningManager::OnMemorySaverModePrefChanged() {
 diff --git a/chrome/browser/picture_in_picture/BUILD.gn b/chrome/browser/picture_in_picture/BUILD.gn
-index 347f802c0a..b46344b26b 100644
+index 4111326b8a..c6988e3fe6 100644
 --- a/chrome/browser/picture_in_picture/BUILD.gn
 +++ b/chrome/browser/picture_in_picture/BUILD.gn
 @@ -4,14 +4,14 @@
@@ -6515,7 +6549,7 @@ index 0000000000..7a09d806c5
 +
 +}  // namespace platform_util
 diff --git a/chrome/browser/policy/BUILD.gn b/chrome/browser/policy/BUILD.gn
-index 0c968d7348..62486adb4b 100644
+index 0cccae20d6..73b2cfe828 100644
 --- a/chrome/browser/policy/BUILD.gn
 +++ b/chrome/browser/policy/BUILD.gn
 @@ -39,6 +39,12 @@ source_set("path_parser") {
@@ -6531,7 +6565,7 @@ index 0c968d7348..62486adb4b 100644
  }
  
  source_set("onc") {
-@@ -1589,4 +1595,11 @@ source_set("impl") {
+@@ -1593,4 +1599,11 @@ source_set("impl") {
        "value_provider/extension_policies_value_provider.cc",
      ]
    }
@@ -6612,10 +6646,10 @@ index c8b09c3b15..c289f579f1 100644
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
    // Explicitly watch the "com.google.Chrome" bundle ID, no matter what this
 diff --git a/chrome/browser/policy/configuration_policy_handler_list_factory.cc b/chrome/browser/policy/configuration_policy_handler_list_factory.cc
-index 9df309fb69..02bf7bc27f 100644
+index 046dcc63b9..af297b7519 100644
 --- a/chrome/browser/policy/configuration_policy_handler_list_factory.cc
 +++ b/chrome/browser/policy/configuration_policy_handler_list_factory.cc
-@@ -164,6 +164,7 @@
+@@ -163,6 +163,7 @@
  #include "chrome/browser/lens/android/lens_prefs.h"
  #include "chrome/browser/search/contextual_search_policy_handler_android.h"
  #else  // BUILDFLAG(IS_ANDROID)
@@ -6623,7 +6657,7 @@ index 9df309fb69..02bf7bc27f 100644
  #include "chrome/browser/download/default_download_dir_policy_handler.h"
  #include "chrome/browser/download/download_auto_open_policy_handler.h"
  #include "chrome/browser/download/download_dir_policy_handler.h"
-@@ -279,7 +280,6 @@
+@@ -278,7 +279,6 @@
  #include "chrome/browser/browser_switcher/browser_switcher_prefs.h"
  #include "chrome/browser/enterprise/idle/action.h"
  #include "chrome/browser/enterprise/signin/enterprise_signin_prefs.h"
@@ -6631,7 +6665,7 @@ index 9df309fb69..02bf7bc27f 100644
  #include "components/device_signals/core/browser/pref_names.h"  // nogncheck due to crbug.com/40147906
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
  
-@@ -612,9 +612,11 @@ const PolicyToPreferenceMapEntry kSimplePolicyMap[] = {
+@@ -611,9 +611,11 @@ const PolicyToPreferenceMapEntry kSimplePolicyMap[] = {
    { key::kAutoOpenAllowedForURLs,
      prefs::kDownloadAllowedURLsForOpenByPolicy,
      base::Value::Type::LIST },
@@ -6767,7 +6801,7 @@ index de92dd0937..97d232a10c 100644
  
  }  // namespace
 diff --git a/chrome/browser/prefs/BUILD.gn b/chrome/browser/prefs/BUILD.gn
-index 66f9c0d285..ca3e3a122c 100644
+index f73a22f476..9c1dc1053d 100644
 --- a/chrome/browser/prefs/BUILD.gn
 +++ b/chrome/browser/prefs/BUILD.gn
 @@ -11,7 +11,7 @@ import("//extensions/buildflags/buildflags.gni")
@@ -6779,7 +6813,7 @@ index 66f9c0d285..ca3e3a122c 100644
  
  source_set("prefs") {
    sources = [
-@@ -228,7 +228,7 @@ source_set("impl") {
+@@ -231,7 +231,7 @@ source_set("impl") {
      ]
    }
  
@@ -6788,7 +6822,7 @@ index 66f9c0d285..ca3e3a122c 100644
      deps += [ "//chrome/browser/ui/webui/management" ]
    }
  
-@@ -479,6 +479,10 @@ source_set("impl") {
+@@ -481,6 +481,10 @@ source_set("impl") {
      ]
    }
  
@@ -6865,7 +6899,7 @@ index fdd05fad32..631d1b43d3 100644
    MediaDrmOriginIdManager::RegisterProfilePrefs(registry);
    NotificationChannelsProviderAndroid::RegisterProfilePrefs(registry);
 diff --git a/chrome/browser/preloading/prefetch/no_state_prefetch/BUILD.gn b/chrome/browser/preloading/prefetch/no_state_prefetch/BUILD.gn
-index 888a5d311d..5cc460524a 100644
+index 3931e5edc0..ee8c98da57 100644
 --- a/chrome/browser/preloading/prefetch/no_state_prefetch/BUILD.gn
 +++ b/chrome/browser/preloading/prefetch/no_state_prefetch/BUILD.gn
 @@ -5,7 +5,7 @@
@@ -7072,7 +7106,7 @@ index 4257c36e87..00129d62ab 100644
    // search engine choice screen. If the profile is not a system profile, this
    // function crashes. Used for clients associated with system profiles (where
 diff --git a/chrome/browser/renderer_context_menu/BUILD.gn b/chrome/browser/renderer_context_menu/BUILD.gn
-index ffaa00e6e9..cc0d962d5b 100644
+index fe5a6b11df..a96c95e560 100644
 --- a/chrome/browser/renderer_context_menu/BUILD.gn
 +++ b/chrome/browser/renderer_context_menu/BUILD.gn
 @@ -253,6 +253,18 @@ source_set("impl") {
@@ -7095,7 +7129,7 @@ index ffaa00e6e9..cc0d962d5b 100644
  
  static_library("test_support") {
 diff --git a/chrome/browser/renderer_context_menu/render_view_context_menu.cc b/chrome/browser/renderer_context_menu/render_view_context_menu.cc
-index 21e9d27895..a2f0a0c396 100644
+index 28b124adca..1c7a82b2cf 100644
 --- a/chrome/browser/renderer_context_menu/render_view_context_menu.cc
 +++ b/chrome/browser/renderer_context_menu/render_view_context_menu.cc
 @@ -306,7 +306,7 @@
@@ -7107,7 +7141,7 @@ index 21e9d27895..a2f0a0c396 100644
  #include "components/webapps/isolated_web_apps/scheme.h"
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
          // BUILDFLAG(IS_CHROMEOS)
-@@ -6368,7 +6368,7 @@ void RenderViewContextMenu::AppendRevisedTextSelectionSection() {
+@@ -6361,7 +6361,7 @@ void RenderViewContextMenu::AppendRevisedTextSelectionSection() {
  }
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -7117,10 +7151,10 @@ index 21e9d27895..a2f0a0c396 100644
    // Using `unfiltered_link_url`, because `link_url` is being replaced with
    // about:blank#blocked if the source is a normal site.
 diff --git a/chrome/browser/renderer_preferences_util.cc b/chrome/browser/renderer_preferences_util.cc
-index 680a3df2d5..cc29c2df2b 100644
+index 1186e59080..7a19c41913 100644
 --- a/chrome/browser/renderer_preferences_util.cc
 +++ b/chrome/browser/renderer_preferences_util.cc
-@@ -48,7 +48,7 @@
+@@ -50,7 +50,7 @@
  #if BUILDFLAG(IS_LINUX)
  #include "base/environment.h"
  #include "base/nix/xdg_util.h"
@@ -7293,10 +7327,10 @@ index 2579683903..49d271e7dd 100644
          if="[[isBiometricAuthenticationForFillingToggleVisible_]]">
        <pref-toggle-button id="biometricAuthenticationToggle" class="hr"
 diff --git a/chrome/browser/resources/password_manager/settings_section.ts b/chrome/browser/resources/password_manager/settings_section.ts
-index 6d72fae068..69fd61d74e 100644
+index f55d325946..fc3d71c2c9 100644
 --- a/chrome/browser/resources/password_manager/settings_section.ts
 +++ b/chrome/browser/resources/password_manager/settings_section.ts
-@@ -108,7 +108,7 @@ export class SettingsSectionElement extends SettingsSectionElementBase {
+@@ -110,7 +110,7 @@ export class SettingsSectionElement extends SettingsSectionElementBase {
              'isFedCmEmbedderInitiatedLoginEnabled_)',
        },
  
@@ -7305,7 +7339,7 @@ index 6d72fae068..69fd61d74e 100644
        isBiometricAuthenticationForFillingToggleVisible_: {
          type: Boolean,
          value() {
-@@ -210,7 +210,7 @@ export class SettingsSectionElement extends SettingsSectionElementBase {
+@@ -214,7 +214,7 @@ export class SettingsSectionElement extends SettingsSectionElementBase {
    declare private isActorLoginPermissionsEnabled_: boolean;
    declare private isFedCmEmbedderInitiatedLoginEnabled_: boolean;
    declare private shouldShowActorLoginPermissions_: boolean;
@@ -7314,7 +7348,7 @@ index 6d72fae068..69fd61d74e 100644
    declare private isBiometricAuthenticationForFillingToggleVisible_: boolean;
    // </if>
    declare private hasPasskeys_: boolean;
-@@ -397,7 +397,7 @@ export class SettingsSectionElement extends SettingsSectionElementBase {
+@@ -406,7 +406,7 @@ export class SettingsSectionElement extends SettingsSectionElementBase {
      this.removeActorLoginPermissionSite_ = undefined;
    }
  
@@ -7371,7 +7405,7 @@ index 998a976138..90bed3809f 100644
    protected accessor showSecureDnsSettingLink_: boolean =
        loadTimeData.getBoolean('showSecureDnsSettingLink');
 diff --git a/chrome/browser/resources/signin/history_sync_optin/BUILD.gn b/chrome/browser/resources/signin/history_sync_optin/BUILD.gn
-index bae4b80128..e2a638764e 100644
+index 82523be9b1..c441afa92b 100644
 --- a/chrome/browser/resources/signin/history_sync_optin/BUILD.gn
 +++ b/chrome/browser/resources/signin/history_sync_optin/BUILD.gn
 @@ -4,7 +4,7 @@
@@ -7410,10 +7444,10 @@ index c14d3157cc..6b709dc21d 100644
  build_webui("build") {
    grd_prefix = "updater"
 diff --git a/chrome/browser/safe_browsing/BUILD.gn b/chrome/browser/safe_browsing/BUILD.gn
-index faf6472f60..4bf2244ca1 100644
+index d122ce94c5..1943fe2655 100644
 --- a/chrome/browser/safe_browsing/BUILD.gn
 +++ b/chrome/browser/safe_browsing/BUILD.gn
-@@ -148,6 +148,10 @@ static_library("safe_browsing") {
+@@ -149,6 +149,10 @@ static_library("safe_browsing") {
        "generated_safe_browsing_pref.cc",
        "generated_security_settings_bundle_pref.cc",
      ]
@@ -7424,7 +7458,7 @@ index faf6472f60..4bf2244ca1 100644
    }
  
    if (is_chromeos) {
-@@ -156,7 +160,7 @@ static_library("safe_browsing") {
+@@ -157,7 +161,7 @@ static_library("safe_browsing") {
      allow_circular_includes_from += [ "//chrome/browser/ash/file_manager" ]
    }
  
@@ -7681,7 +7715,7 @@ index b659387b1c..42f6e282fb 100644
  source_set("search_engine_choice") {
    sources = [ "search_engine_choice_service_factory.h" ]
 diff --git a/chrome/browser/search_engines/BUILD.gn b/chrome/browser/search_engines/BUILD.gn
-index 5eaab10fa5..bf360dabec 100644
+index 35df1a250b..a2cdb70c8a 100644
 --- a/chrome/browser/search_engines/BUILD.gn
 +++ b/chrome/browser/search_engines/BUILD.gn
 @@ -5,7 +5,7 @@
@@ -8076,7 +8110,7 @@ index fb6418a3f3..c465e1705c 100644
        web_contents, frame_id, navigation_id);
  #endif
 diff --git a/chrome/browser/sync/BUILD.gn b/chrome/browser/sync/BUILD.gn
-index 3137b9ad6d..2e60cd4e0f 100644
+index be5028ea1b..d956c413bb 100644
 --- a/chrome/browser/sync/BUILD.gn
 +++ b/chrome/browser/sync/BUILD.gn
 @@ -7,7 +7,7 @@ import("//components/spellcheck/spellcheck_build_features.gni")
@@ -8319,7 +8353,7 @@ index 5f8abb8cdf..6b23b51cdb 100644
  #else
    return base::WrapUnique(CreateNativeAppWindowImpl(window, *params));
 diff --git a/chrome/browser/ui/autofill/BUILD.gn b/chrome/browser/ui/autofill/BUILD.gn
-index 030b3e5b57..9224afa38a 100644
+index e2fde6dfc8..fd1d2e47b8 100644
 --- a/chrome/browser/ui/autofill/BUILD.gn
 +++ b/chrome/browser/ui/autofill/BUILD.gn
 @@ -12,7 +12,7 @@ if (is_android) {
@@ -8345,7 +8379,7 @@ index 49e60855cb..88106ab823 100644
  if (is_android) {
    java_cpp_enum("autofill_ai_ui_java_enums") {
 diff --git a/chrome/browser/ui/autofill/email_verifier/BUILD.gn b/chrome/browser/ui/autofill/email_verifier/BUILD.gn
-index 7b45355a13..a73662802d 100644
+index 67b8315617..64b15b149e 100644
 --- a/chrome/browser/ui/autofill/email_verifier/BUILD.gn
 +++ b/chrome/browser/ui/autofill/email_verifier/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -8397,7 +8431,7 @@ index 8bdc9533b6..fd87967a6b 100644
  source_set("bluetooth") {
    sources = [ "bluetooth_dialogs.h" ]
 diff --git a/chrome/browser/ui/bookmarks/BUILD.gn b/chrome/browser/ui/bookmarks/BUILD.gn
-index 0adef7640a..92fcb8853a 100644
+index 4f044b94a5..f6fe505d47 100644
 --- a/chrome/browser/ui/bookmarks/BUILD.gn
 +++ b/chrome/browser/ui/bookmarks/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -8410,10 +8444,10 @@ index 0adef7640a..92fcb8853a 100644
  source_set("bookmarks") {
    sources = [
 diff --git a/chrome/browser/ui/browser_actions.cc b/chrome/browser/ui/browser_actions.cc
-index 6ab29b8b08..fbb5f390b0 100644
+index 698d5841da..329d483b40 100644
 --- a/chrome/browser/ui/browser_actions.cc
 +++ b/chrome/browser/ui/browser_actions.cc
-@@ -3855,7 +3855,7 @@ void BrowserActions::InitializeToolbarAndMiscActions() {
+@@ -3944,7 +3944,7 @@ void BrowserActions::InitializeToolbarAndMiscActions() {
                [](BrowserWindowInterface* bwi, actions::ActionItem* item,
                   actions::ActionInvocationContext context) {
                  base::RecordAction(base::UserMetricsAction("CreateShortcut"));
@@ -8422,7 +8456,7 @@ index 6ab29b8b08..fbb5f390b0 100644
                  chrome::CreateDesktopShortcutForActiveWebContents(bwi);
  #else
                  web_app::CreateWebAppFromCurrentWebContents(
-@@ -4836,7 +4836,7 @@ void BrowserActions::InitializeToolbarAndMiscActions() {
+@@ -4977,7 +4977,7 @@ void BrowserActions::InitializeToolbarAndMiscActions() {
            .SetVisible(false)
            .Build());
  
@@ -8432,10 +8466,10 @@ index 6ab29b8b08..fbb5f390b0 100644
    // commands are routed through actions.
    root_action_item_->AddChild(
 diff --git a/chrome/browser/ui/browser_command_controller.cc b/chrome/browser/ui/browser_command_controller.cc
-index 4e4e7fa9ab..8bcf72cccf 100644
+index e12e43ef64..a6188fda7d 100644
 --- a/chrome/browser/ui/browser_command_controller.cc
 +++ b/chrome/browser/ui/browser_command_controller.cc
-@@ -1172,7 +1172,7 @@ void BrowserCommandController::HandleCommandWithDisposition(
+@@ -1184,7 +1184,7 @@ void BrowserCommandController::HandleCommandWithDisposition(
        break;
      case IDC_CREATE_SHORTCUT:
        base::RecordAction(base::UserMetricsAction("CreateShortcut"));
@@ -8444,7 +8478,7 @@ index 4e4e7fa9ab..8bcf72cccf 100644
        chrome::CreateDesktopShortcutForActiveWebContents(browser_);
  #else
        web_app::CreateWebAppFromCurrentWebContents(
-@@ -1378,7 +1378,7 @@ void BrowserCommandController::HandleCommandWithDisposition(
+@@ -1390,7 +1390,7 @@ void BrowserCommandController::HandleCommandWithDisposition(
      case IDC_UPGRADE_DIALOG:
        MaybeUpdateChrome(browser_);
        break;
@@ -8453,7 +8487,7 @@ index 4e4e7fa9ab..8bcf72cccf 100644
      case IDC_SCHEDULED_RESTART_DIALOG:
        OpenScheduledRestartDialog(browser_);
        break;
-@@ -2057,7 +2057,7 @@ void BrowserCommandController::InitCommandState() {
+@@ -2069,7 +2069,7 @@ void BrowserCommandController::InitCommandState() {
  
    // These are always enabled; the menu determines their menu item visibility.
    command_updater_->UpdateCommandEnabled(IDC_UPGRADE_DIALOG, true);
@@ -8463,7 +8497,7 @@ index 4e4e7fa9ab..8bcf72cccf 100644
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
    command_updater_->UpdateCommandEnabled(IDC_SET_BROWSER_AS_DEFAULT, true);
 diff --git a/chrome/browser/ui/browser_commands.cc b/chrome/browser/ui/browser_commands.cc
-index 1153ed9e23..ca08c25bd1 100644
+index 224dc66bf6..4d62cfac29 100644
 --- a/chrome/browser/ui/browser_commands.cc
 +++ b/chrome/browser/ui/browser_commands.cc
 @@ -280,7 +280,7 @@
@@ -8475,7 +8509,7 @@ index 1153ed9e23..ca08c25bd1 100644
  #include "chrome/browser/ui/views/scheduled_restart/scheduled_restart_bubble_controller.h"
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
  
-@@ -2885,7 +2885,7 @@ void MaybeUpdateChrome(BrowserWindowInterface* browser) {
+@@ -2848,7 +2848,7 @@ void MaybeUpdateChrome(BrowserWindowInterface* browser) {
      ShowOutdatedUpgradeBubble(browser, browser,
                                /*auto_update_enabled=*/false);
    } else {
@@ -8484,7 +8518,7 @@ index 1153ed9e23..ca08c25bd1 100644
      chrome::AttemptRelaunch();
  #else
      base::RecordAction(UserMetricsAction("UpdateChrome"));
-@@ -2894,7 +2894,7 @@ void MaybeUpdateChrome(BrowserWindowInterface* browser) {
+@@ -2857,7 +2857,7 @@ void MaybeUpdateChrome(BrowserWindowInterface* browser) {
    }
  }
  
@@ -8522,10 +8556,10 @@ index d2264ce903..72c6fed4c3 100644
    registry->RegisterDictionaryPref(prefs::kHttpsUpgradeNavigations);
    registry->RegisterBooleanPref(prefs::kHttpsOnlyModeAutoEnabled, false);
 diff --git a/chrome/browser/ui/browser_window/internal/BUILD.gn b/chrome/browser/ui/browser_window/internal/BUILD.gn
-index 99c287c65b..262bfac7a2 100644
+index 0ddb4fcbb7..1db6431ad1 100644
 --- a/chrome/browser/ui/browser_window/internal/BUILD.gn
 +++ b/chrome/browser/ui/browser_window/internal/BUILD.gn
-@@ -190,6 +190,10 @@ source_set("internal") {
+@@ -189,6 +189,10 @@ source_set("internal") {
        }
      }
  
@@ -8537,7 +8571,7 @@ index 99c287c65b..262bfac7a2 100644
        deps += [
          "//chrome/browser/download/bubble",
 diff --git a/chrome/browser/ui/browser_window/internal/browser_window_features.cc b/chrome/browser/ui/browser_window/internal/browser_window_features.cc
-index 6209c98a29..96ade790f4 100644
+index 728f2fc352..f454066ae9 100644
 --- a/chrome/browser/ui/browser_window/internal/browser_window_features.cc
 +++ b/chrome/browser/ui/browser_window/internal/browser_window_features.cc
 @@ -485,11 +485,15 @@ void BrowserWindowFeatures::Init(BrowserWindowInterface* browser) {
@@ -8558,10 +8592,10 @@ index 6209c98a29..96ade790f4 100644
        GetUserDataFactory()
            .CreateInstance<
 diff --git a/chrome/browser/ui/browser_window/public/browser_window_features.h b/chrome/browser/ui/browser_window/public/browser_window_features.h
-index 9f50aa28fb..b3509d5e61 100644
+index ad03f3e0b0..a23ca946ac 100644
 --- a/chrome/browser/ui/browser_window/public/browser_window_features.h
 +++ b/chrome/browser/ui/browser_window/public/browser_window_features.h
-@@ -128,9 +128,10 @@ class ZoomBubbleManager;
+@@ -129,9 +129,10 @@ class ZoomBubbleManager;
  class WindowsTaskbarIconUpdater;
  #endif
  
@@ -8574,7 +8608,7 @@ index 9f50aa28fb..b3509d5e61 100644
  
  #if !BUILDFLAG(IS_CHROMEOS)
  class DownloadToolbarUIController;
-@@ -524,9 +525,13 @@ class BrowserWindowFeatures {
+@@ -520,9 +521,13 @@ class BrowserWindowFeatures {
        pin_infobar_controller_;
  #endif
  
@@ -8603,7 +8637,7 @@ index c5332d5d11..61865c5ad5 100644
  source_set("commerce") {
    sources = [
 diff --git a/chrome/browser/ui/content_settings/BUILD.gn b/chrome/browser/ui/content_settings/BUILD.gn
-index 4a7d194e47..8037b06cf7 100644
+index e4c405fedc..312677a888 100644
 --- a/chrome/browser/ui/content_settings/BUILD.gn
 +++ b/chrome/browser/ui/content_settings/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -8616,7 +8650,7 @@ index 4a7d194e47..8037b06cf7 100644
  source_set("content_settings") {
    sources = []
 diff --git a/chrome/browser/ui/contextual_search/BUILD.gn b/chrome/browser/ui/contextual_search/BUILD.gn
-index 813d5e4d72..1eb3434056 100644
+index 671587a28e..b7431e3e3f 100644
 --- a/chrome/browser/ui/contextual_search/BUILD.gn
 +++ b/chrome/browser/ui/contextual_search/BUILD.gn
 @@ -4,7 +4,7 @@
@@ -8768,7 +8802,7 @@ index c434a2d2fd..6c96422947 100644
  source_set("global_media_controls") {
    sources = [
 diff --git a/chrome/browser/ui/hats/BUILD.gn b/chrome/browser/ui/hats/BUILD.gn
-index 8a338145c8..1043175125 100644
+index 716cfe1a3b..56b242b2da 100644
 --- a/chrome/browser/ui/hats/BUILD.gn
 +++ b/chrome/browser/ui/hats/BUILD.gn
 @@ -8,7 +8,7 @@ if (is_android) {
@@ -8820,7 +8854,7 @@ index d540672d57..df975919b6 100644
  source_set("javascript_dialogs") {
    sources = [
 diff --git a/chrome/browser/ui/login/BUILD.gn b/chrome/browser/ui/login/BUILD.gn
-index 7551172095..fbf3b466e8 100644
+index 2cd5bc582b..46d0abf1df 100644
 --- a/chrome/browser/ui/login/BUILD.gn
 +++ b/chrome/browser/ui/login/BUILD.gn
 @@ -4,7 +4,7 @@
@@ -9534,10 +9568,10 @@ index 0000000000..05f646043e
 +#endif  // CHROME_BROWSER_UI_BROWSER_LIST_OBSERVER_OHOS_H_
 diff --git a/chrome/browser/ui/ohos/execute_command_singleton.cc b/chrome/browser/ui/ohos/execute_command_singleton.cc
 new file mode 100644
-index 0000000000..244f6cd045
+index 0000000000..bff429c301
 --- /dev/null
 +++ b/chrome/browser/ui/ohos/execute_command_singleton.cc
-@@ -0,0 +1,191 @@
+@@ -0,0 +1,263 @@
 +// Copyright (c) 2024 Huawei Device Co., Ltd. All rights reserved.
 +// Use of this source code is governed by a BSD-style license that can be
 +// found in the LICENSE file.
@@ -9557,13 +9591,16 @@ index 0000000000..244f6cd045
 +#include "chrome/browser/ui/browser_command_controller.h"
 +#include "chrome/browser/ui/browser_window/public/global_browser_collection.h"
 +#include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
++#include "base/strings/string_number_conversions.h"
 +#include "ui/base/base_window.h"
 +#include "chrome/browser/ui/browser_tabstrip.h"
 +#include "chrome/browser/ui/navigator/browser_navigator.h"
 +#include "chrome/browser/ui/navigator/browser_navigator_params.h"
 +#include "chrome/browser/ui/ohos/browser_exit_monitor_ohos.h"
 +#include "chrome/browser/ui/startup/startup_browser_creator.h"
++#include "components/tabs/public/tab_interface.h"
 +#include "content/public/browser/browser_thread.h"
++#include "content/public/browser/web_contents.h"
 +#include "net/base/filename_util.h"
 +#include "ohos/adapter/browser/browser_adapter.h"
 +#include "ohos/adapter/file_manager/file_manager_adapter.h"
@@ -9577,6 +9614,26 @@ index 0000000000..244f6cd045
 +using namespace ohos::adapter;
 +
 +namespace {
++BrowserWindowInterface* FindWindowForWidget(const std::string& id) {
++  unsigned int widget = 0;
++  if (!base::StringToUint(id, &widget) || !widget) {
++    return nullptr;
++  }
++  BrowserWindowInterface* target = nullptr;
++  GlobalBrowserCollection::GetInstance()->ForEach(
++      [&](BrowserWindowInterface* item) {
++        auto* window = item->GetWindow();
++        auto* native = window ? window->GetNativeWindow() : nullptr;
++        auto* host = native ? native->GetHost() : nullptr;
++        if (host && host->GetAcceleratedWidget() == widget) {
++          target = item;
++          return false;
++        }
++        return true;
++      });
++  return target;
++}
++
 +void ProcessSingletonNotificationCallbackImpl(
 +    base::CommandLine command_line,
 +    const base::FilePath& current_directory) {
@@ -9661,6 +9718,55 @@ index 0000000000..244f6cd045
 +      }
 +
 +      switch (param.type) {
++        case CommandType::kScrollToTop: {
++          // ArkUI sends the window ID. The phone also knows the tab handle
++          // and can reject a tab switch while the UI task was queued.
++          const auto split = param.user_data.find('/');
++          auto* target = FindWindowForWidget(param.user_data.substr(0, split));
++          if (!target || !target->GetWindow()->IsActive()) {
++            break;
++          }
++          auto* tab = target->GetActiveTabInterface();
++          if (!tab || !tab->IsVisible() ||
++              (split != std::string::npos &&
++               param.user_data.substr(split + 1) !=
++                   base::NumberToString(tab->GetHandle().raw_value()))) {
++            break;
++          }
++          auto* contents = tab->GetContents();
++          if (contents && !contents->IsFullscreen()) {
++            contents->ScrollToTopOfDocument();
++            result->ret_code = 0;
++          }
++          break;
++        }
++        case CommandType::kOpenURL: {
++          // The phone overlay handles its own kOpenURL commands above.
++          // Route a desktop continuation to the receiving ability's window.
++          const GURL url(param.url);
++          if (!url.is_valid() || !url.SchemeIsHTTPOrHTTPS() ||
++              url.has_username() || url.has_password()) {
++            break;
++          }
++          auto* target = FindWindowForWidget(param.user_data);
++          if (!target) {
++            break;
++          }
++          Profile* profile = target->GetProfile()->GetOriginalProfile();
++          if (!profile->IsRegularProfile()) {
++            break;
++          }
++          NavigateParams params(profile, url, ui::PAGE_TRANSITION_LINK);
++          if (target->GetProfile() == profile &&
++              target->GetType() == BrowserWindowInterface::TYPE_NORMAL) {
++            params.browser = target;
++          }
++          params.disposition = WindowOpenDisposition::kNewForegroundTab;
++          params.window_action = NavigateParams::WindowAction::kShowWindow;
++          Navigate(&params);
++          result->ret_code = 0;
++          break;
++        }
 +        case CommandType::kOpenWebUrlInNewWindow: {
 +          const GURL url(param.url);
 +          if (url.is_valid() && url.SchemeIsHTTPOrHTTPS()) {
@@ -9790,7 +9896,7 @@ index 0000000000..52817f2404
 +
 +#endif  // CHROME_BROWSER_UI_OHOS_EXECUTE_COMMAND_SINGLETON_H_
 diff --git a/chrome/browser/ui/omnibox/BUILD.gn b/chrome/browser/ui/omnibox/BUILD.gn
-index d53fe57fe1..0c83e0ef3e 100644
+index 463b759888..e5352cfe43 100644
 --- a/chrome/browser/ui/omnibox/BUILD.gn
 +++ b/chrome/browser/ui/omnibox/BUILD.gn
 @@ -5,7 +5,7 @@
@@ -9803,10 +9909,10 @@ index d53fe57fe1..0c83e0ef3e 100644
  # The public interface has no circular dependencies.
  source_set("omnibox") {
 diff --git a/chrome/browser/ui/omnibox/chrome_omnibox_client.cc b/chrome/browser/ui/omnibox/chrome_omnibox_client.cc
-index 0549027435..1c863f7786 100644
+index 196b469873..69ee1bff1f 100644
 --- a/chrome/browser/ui/omnibox/chrome_omnibox_client.cc
 +++ b/chrome/browser/ui/omnibox/chrome_omnibox_client.cc
-@@ -856,6 +856,7 @@ void ChromeOmniboxClient::OnTextChanged(const AutocompleteMatch& current_match,
+@@ -860,6 +860,7 @@ void ChromeOmniboxClient::OnTextChanged(const AutocompleteMatch& current_match,
          DoPrerender(current_match);
        }
        break;
@@ -9814,7 +9920,7 @@ index 0549027435..1c863f7786 100644
      case AutocompleteActionPredictor::ACTION_PRECONNECT:
        DoPreconnect(current_match);
        break;
-@@ -1123,6 +1124,8 @@ void ChromeOmniboxClient::DoPrerender(const AutocompleteMatch& match) {
+@@ -1149,6 +1150,8 @@ void ChromeOmniboxClient::DoPrerender(const AutocompleteMatch& match) {
        ->StartPrerendering(match.destination_url, *web_contents);
  }
  
@@ -9824,10 +9930,10 @@ index 0549027435..1c863f7786 100644
    if (match.destination_url.SchemeIs(extensions::kExtensionScheme)) {
      return;
 diff --git a/chrome/browser/ui/omnibox/chrome_omnibox_client.h b/chrome/browser/ui/omnibox/chrome_omnibox_client.h
-index 91f43ac19f..a612019fd2 100644
+index bef3f8eea9..300f1980c1 100644
 --- a/chrome/browser/ui/omnibox/chrome_omnibox_client.h
 +++ b/chrome/browser/ui/omnibox/chrome_omnibox_client.h
-@@ -165,6 +165,8 @@ class ChromeOmniboxClient final : public OmniboxClient {
+@@ -168,6 +168,8 @@ class ChromeOmniboxClient final : public OmniboxClient {
    // Performs prerendering for |match|.
    void DoPrerender(const AutocompleteMatch& match);
  
@@ -9837,7 +9943,7 @@ index 91f43ac19f..a612019fd2 100644
    void DoPreconnect(const AutocompleteMatch& match);
  
 diff --git a/chrome/browser/ui/page_action/BUILD.gn b/chrome/browser/ui/page_action/BUILD.gn
-index 4d50da9db5..a152845851 100644
+index 6204f0b826..828d41737f 100644
 --- a/chrome/browser/ui/page_action/BUILD.gn
 +++ b/chrome/browser/ui/page_action/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -9850,7 +9956,7 @@ index 4d50da9db5..a152845851 100644
  source_set("icon_type") {
    sources = [ "page_action_icon_type.h" ]
 diff --git a/chrome/browser/ui/page_info/BUILD.gn b/chrome/browser/ui/page_info/BUILD.gn
-index 338234b2bd..69861083f1 100644
+index a73933105b..2ec281c23e 100644
 --- a/chrome/browser/ui/page_info/BUILD.gn
 +++ b/chrome/browser/ui/page_info/BUILD.gn
 @@ -4,7 +4,7 @@
@@ -9969,7 +10075,7 @@ index e6a0ebf5f0..0a483e5e9f 100644
  source_set("permission_bubble") {
    sources = [ "permission_prompt.h" ]
 diff --git a/chrome/browser/ui/prefs/BUILD.gn b/chrome/browser/ui/prefs/BUILD.gn
-index 4784746e9b..21fe80d8fc 100644
+index f9fea3b628..8eeb3c813a 100644
 --- a/chrome/browser/ui/prefs/BUILD.gn
 +++ b/chrome/browser/ui/prefs/BUILD.gn
 @@ -4,7 +4,7 @@
@@ -9982,7 +10088,7 @@ index 4784746e9b..21fe80d8fc 100644
  source_set("prefs") {
    sources = [
 diff --git a/chrome/browser/ui/profiles/BUILD.gn b/chrome/browser/ui/profiles/BUILD.gn
-index 9ef557927e..85826d62c1 100644
+index 623639a3ab..9f587bf798 100644
 --- a/chrome/browser/ui/profiles/BUILD.gn
 +++ b/chrome/browser/ui/profiles/BUILD.gn
 @@ -30,7 +30,7 @@ source_set("profiles") {
@@ -10004,7 +10110,7 @@ index 9ef557927e..85826d62c1 100644
        "profile_customization_synced_theme_waiter.cc",
        "profile_customization_util.cc",
 diff --git a/chrome/browser/ui/qrcode_generator/BUILD.gn b/chrome/browser/ui/qrcode_generator/BUILD.gn
-index a12b426fb6..b54a18eb79 100644
+index a6fe2c5edf..993cf16648 100644
 --- a/chrome/browser/ui/qrcode_generator/BUILD.gn
 +++ b/chrome/browser/ui/qrcode_generator/BUILD.gn
 @@ -4,7 +4,7 @@
@@ -10017,7 +10123,7 @@ index a12b426fb6..b54a18eb79 100644
  
  source_set("qrcode_generator") {
 diff --git a/chrome/browser/ui/read_anything/BUILD.gn b/chrome/browser/ui/read_anything/BUILD.gn
-index 379d41fc62..f1137a99c4 100644
+index 03a2d493eb..9da66aa3f3 100644
 --- a/chrome/browser/ui/read_anything/BUILD.gn
 +++ b/chrome/browser/ui/read_anything/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -10109,7 +10215,7 @@ index f7d200ff40..89daf66a48 100644
  source_set("shortcuts") {
    sources = [
 diff --git a/chrome/browser/ui/signin/signin_view_controller.cc b/chrome/browser/ui/signin/signin_view_controller.cc
-index 50e93f5e83..95a104fb72 100644
+index d7a4f84bf5..b8a54b88fa 100644
 --- a/chrome/browser/ui/signin/signin_view_controller.cc
 +++ b/chrome/browser/ui/signin/signin_view_controller.cc
 @@ -682,7 +682,8 @@ void SigninViewController::ShowModalSyncConfirmationDialog(
@@ -10132,10 +10238,10 @@ index 50e93f5e83..95a104fb72 100644
  void SigninViewController::ShowModalManagedUserNoticeDialog(
      std::unique_ptr<signin::EnterpriseProfileCreationDialogParams>
 diff --git a/chrome/browser/ui/signin/signin_view_controller.h b/chrome/browser/ui/signin/signin_view_controller.h
-index 96cdd567e5..4db625c722 100644
+index 0340981ce0..71f13ae0f7 100644
 --- a/chrome/browser/ui/signin/signin_view_controller.h
 +++ b/chrome/browser/ui/signin/signin_view_controller.h
-@@ -195,7 +195,8 @@ class SigninViewController {
+@@ -196,7 +196,8 @@ class SigninViewController {
    void ShowModalSyncConfirmationDialog(bool is_signin_intercept,
                                         bool is_sync_promo);
  
@@ -10145,7 +10251,7 @@ index 96cdd567e5..4db625c722 100644
    // Shows the modal history sync opt in dialog as a browser-modal dialog on top
    // of the `browser_`'s window. Executes the provided callback when the dialog
    // closes.
-@@ -203,7 +204,7 @@ class SigninViewController {
+@@ -204,7 +205,7 @@ class SigninViewController {
        bool should_close_modal_dialog,
        HistorySyncOptinHelper::FlowCompletedCallback
            history_optin_completed_callback);
@@ -10209,7 +10315,7 @@ index d554afbea2..a8a7e05f87 100644
        "first_run_service.cc",
        "web_app_info_recorder_utils.cc",
 diff --git a/chrome/browser/ui/startup/default_browser_prompt/BUILD.gn b/chrome/browser/ui/startup/default_browser_prompt/BUILD.gn
-index 043bf59816..28849361ad 100644
+index 3d0a7fd4d8..c1bf8a34fe 100644
 --- a/chrome/browser/ui/startup/default_browser_prompt/BUILD.gn
 +++ b/chrome/browser/ui/startup/default_browser_prompt/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -10411,7 +10517,7 @@ index 0000000000..8c80e38a43
 +#endif  // CHROME_BROWSER_TAB_PROCESS_LOGGER_H_
 \ No newline at end of file
 diff --git a/chrome/browser/ui/tabs/BUILD.gn b/chrome/browser/ui/tabs/BUILD.gn
-index 1c4df06838..74a5038326 100644
+index d747eb7206..2932796585 100644
 --- a/chrome/browser/ui/tabs/BUILD.gn
 +++ b/chrome/browser/ui/tabs/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -10423,7 +10529,7 @@ index 1c4df06838..74a5038326 100644
  
  import("//chrome/common/features.gni")
  import("//components/captive_portal/core/features.gni")
-@@ -458,7 +458,7 @@ if (!is_android) {
+@@ -463,7 +463,7 @@ if (!is_android) {
        "vertical_tab_strip_state_controller_impl.h",
      ]
  
@@ -10432,7 +10538,7 @@ index 1c4df06838..74a5038326 100644
        sources += [ "inactive_window_mouse_event_controller.h" ]
      }
  
-@@ -533,7 +533,7 @@ if (!is_android) {
+@@ -539,7 +539,7 @@ if (!is_android) {
        "vertical_tab_strip_state_controller_impl.cc",
      ]
  
@@ -10455,10 +10561,10 @@ index 13b9b28f6e..a3f82a6c10 100644
  import("//chrome/common/features.gni")
  
 diff --git a/chrome/browser/ui/tabs/public/tab_features.h b/chrome/browser/ui/tabs/public/tab_features.h
-index 266d0ba513..020d1660e2 100644
+index e5271327b0..b1b14ffdd9 100644
 --- a/chrome/browser/ui/tabs/public/tab_features.h
 +++ b/chrome/browser/ui/tabs/public/tab_features.h
-@@ -331,13 +331,13 @@ class TabContextualizationController;
+@@ -335,13 +335,13 @@ class TabContextualizationController;
  
  namespace metrics {
  class MetricsServicesWebContentsObserver;
@@ -10474,7 +10580,7 @@ index 266d0ba513..020d1660e2 100644
  namespace wallet {
  class ChromeWalletablePassClient;
  }  // namespace wallet
-@@ -840,7 +840,7 @@ class TabFeatures {
+@@ -836,7 +836,7 @@ class TabFeatures {
        page_context_eligibility_helper_;
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
@@ -10483,7 +10589,7 @@ index 266d0ba513..020d1660e2 100644
    std::unique_ptr<wallet::ChromeWalletablePassClient> walletable_pass_client_;
  #endif
  
-@@ -855,13 +855,13 @@ class TabFeatures {
+@@ -851,13 +851,13 @@ class TabFeatures {
    std::unique_ptr<skills::SkillsUpdateObserver> skills_update_observer_;
  #endif  //  !BUILDFLAG(IS_ANDROID)
  
@@ -10632,7 +10738,7 @@ index bde06af5dd..ec74ca9b9f 100644
  source_set("cast") {
    sources = [
 diff --git a/chrome/browser/ui/ui_features.cc b/chrome/browser/ui/ui_features.cc
-index 25ddfbf613..31395f494f 100644
+index f92a70a676..e80f38d7c1 100644
 --- a/chrome/browser/ui/ui_features.cc
 +++ b/chrome/browser/ui/ui_features.cc
 @@ -22,6 +22,9 @@ namespace features {
@@ -10667,7 +10773,7 @@ index 0e14bb7d5f..e8992e1787 100644
  # This is the public interface for the user education service.
  source_set("user_education") {
 diff --git a/chrome/browser/ui/views/BUILD.gn b/chrome/browser/ui/views/BUILD.gn
-index fc288091ed..a227057879 100644
+index ccf57b0555..2959c45f9e 100644
 --- a/chrome/browser/ui/views/BUILD.gn
 +++ b/chrome/browser/ui/views/BUILD.gn
 @@ -496,7 +496,7 @@ if (is_win || is_linux || is_chromeos) {
@@ -10717,7 +10823,7 @@ index fc288091ed..a227057879 100644
  }
  
  source_set("chrome_browser_main_extra_parts_views") {
-@@ -1317,6 +1332,16 @@ source_set("chrome_browser_main_extra_parts_views") {
+@@ -1317,6 +1332,17 @@ source_set("chrome_browser_main_extra_parts_views") {
      "//ui/base:features",
      "//ui/display",
    ]
@@ -10727,6 +10833,7 @@ index fc288091ed..a227057879 100644
 +    deps += [
 +      "//chrome/browser/ui/ohos:browser_integration_headers",
 +      "//ohos/adapter:adapter",
++      "//skia",
 +      "//ui/native_theme",
 +      "//ui/ozone",
 +    ]
@@ -10734,7 +10841,7 @@ index fc288091ed..a227057879 100644
    if (is_chromeos) {
      deps += [ "//ui/wm" ]
    }
-@@ -1963,7 +1988,7 @@ if (!is_chromeos_device) {
+@@ -1960,7 +1986,7 @@ if (!is_chromeos_device) {
        sources += [ "keyboard_access_interactive_uitest.cc" ]
      }
  
@@ -10743,7 +10850,7 @@ index fc288091ed..a227057879 100644
        sources += [ "default_link_capturing_interactive_uitest.cc" ]
      }
  
-@@ -2010,7 +2035,7 @@ if (!is_chromeos_device) {
+@@ -2007,7 +2033,7 @@ if (!is_chromeos_device) {
        "//ui/web_dialogs:test_support",
      ]
  
@@ -10753,7 +10860,7 @@ index fc288091ed..a227057879 100644
          ":intent_picker_bubble_view",
          "//chrome/browser/apps/link_capturing",
 diff --git a/chrome/browser/ui/views/animations/BUILD.gn b/chrome/browser/ui/views/animations/BUILD.gn
-index 8d0dfb60e2..1e4f9e1af9 100644
+index c7ccf3a65d..7ffebec3f9 100644
 --- a/chrome/browser/ui/views/animations/BUILD.gn
 +++ b/chrome/browser/ui/views/animations/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -10766,7 +10873,7 @@ index 8d0dfb60e2..1e4f9e1af9 100644
  source_set("animations") {
    sources = [
 diff --git a/chrome/browser/ui/views/app_menu/BUILD.gn b/chrome/browser/ui/views/app_menu/BUILD.gn
-index 50cbcd447e..8b194d8b6a 100644
+index 65600df135..625747fcb1 100644
 --- a/chrome/browser/ui/views/app_menu/BUILD.gn
 +++ b/chrome/browser/ui/views/app_menu/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -10778,6 +10885,51 @@ index 50cbcd447e..8b194d8b6a 100644
  
  import("//build/config/ui.gni")
  import("//extensions/buildflags/buildflags.gni")
+diff --git a/chrome/browser/ui/views/app_menu/app_menu_zoom_view.cc b/chrome/browser/ui/views/app_menu/app_menu_zoom_view.cc
+index 32738bea57..104408619e 100644
+--- a/chrome/browser/ui/views/app_menu/app_menu_zoom_view.cc
++++ b/chrome/browser/ui/views/app_menu/app_menu_zoom_view.cc
+@@ -42,6 +42,10 @@
+ #include "ui/views/controls/separator.h"
+ #include "ui/views/view_utils.h"
+ 
++#if BUILDFLAG(IS_OHOS)
++#include "ohos/adapter/context/context_adapter.h"
++#endif
++
+ namespace {
+ 
+ constexpr int kZoomCircularButtonSize = 28;
+@@ -109,10 +113,20 @@ void AppMenuZoomView::BuildZoomChildControls(
+     actions::BaseAction* zoom_row_action_item,
+     views::ActionViewController* action_view_controller,
+     base::flat_map<int, raw_ptr<actions::BaseAction>>& command_to_action_map) {
++#if BUILDFLAG(IS_OHOS)
++  // Match the classic menu in tablet mode, including the divider.
++  const bool show_fullscreen =
++      ohos::adapter::ContextAdapter::GetInstance().IsPcMode();
++#else
++  constexpr bool show_fullscreen = true;
++#endif
+   for (auto& zoom_child_holder :
+        zoom_row_action_item->GetChildren().children()) {
+     actions::ActionItem* zoom_child = zoom_child_holder->GetActionItem();
+     actions::ActionId zoom_action_id = zoom_child->GetActionId().value();
++    if (!show_fullscreen && zoom_action_id == kActionFullscreen) {
++      continue;
++    }
+     command_to_action_map[zoom_action_id] = zoom_child_holder.get();
+ 
+     if (zoom_action_id == kActionZoomNormal) {
+@@ -167,7 +181,7 @@ void AppMenuZoomView::BuildZoomChildControls(
+           },
+           base::Unretained(this), zoom_child_holder.get()));
+ 
+-      if (zoom_action_id == kActionZoomPlus) {
++      if (show_fullscreen && zoom_action_id == kActionZoomPlus) {
+         auto separator = std::make_unique<views::Separator>();
+         separator->SetOrientation(views::Separator::Orientation::kVertical);
+         separator->SetColorId(kColorAppMenuZoomSeparator);
 diff --git a/chrome/browser/ui/views/autofill/BUILD.gn b/chrome/browser/ui/views/autofill/BUILD.gn
 index 7ad1539b4b..13732caee0 100644
 --- a/chrome/browser/ui/views/autofill/BUILD.gn
@@ -10818,7 +10970,7 @@ index 9ece86994f..d123b99b93 100644
  source_set("one_time_tokens") {
    public = [ "gmail_otp_opt_in_bubble_view.h" ]
 diff --git a/chrome/browser/ui/views/autofill/payments/BUILD.gn b/chrome/browser/ui/views/autofill/payments/BUILD.gn
-index a1cd4f0dd8..37c75e38ce 100644
+index acce820cd6..4f57fc2774 100644
 --- a/chrome/browser/ui/views/autofill/payments/BUILD.gn
 +++ b/chrome/browser/ui/views/autofill/payments/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -10844,7 +10996,7 @@ index 00cc44605e..503da340a0 100644
  source_set("email_verifier") {
    public = [ "email_verification_popup_view_impl.h" ]
 diff --git a/chrome/browser/ui/views/bookmarks/bookmark_bar_view.cc b/chrome/browser/ui/views/bookmarks/bookmark_bar_view.cc
-index a9e3304525..b0ed1d3c87 100644
+index 18a885d04d..fe33434265 100644
 --- a/chrome/browser/ui/views/bookmarks/bookmark_bar_view.cc
 +++ b/chrome/browser/ui/views/bookmarks/bookmark_bar_view.cc
 @@ -1079,6 +1079,11 @@ views::View::DropCallback BookmarkBarView::GetDropCallback(
@@ -10920,7 +11072,7 @@ index d85824b420..d82a03fad6 100644
        std::move(do_drag_callback_)
            .Run(std::move(drag_data_), web_contents_->GetNativeView(), source_,
 diff --git a/chrome/browser/ui/views/bookmarks/bookmark_menu_delegate.cc b/chrome/browser/ui/views/bookmarks/bookmark_menu_delegate.cc
-index a1563b718b..a8c843a152 100644
+index f9cd6f6ed0..c66a11d6bb 100644
 --- a/chrome/browser/ui/views/bookmarks/bookmark_menu_delegate.cc
 +++ b/chrome/browser/ui/views/bookmarks/bookmark_menu_delegate.cc
 @@ -484,6 +484,11 @@ views::View::DropCallback BookmarkMenuDelegate::GetDropCallback(
@@ -10981,10 +11133,10 @@ index 2d36e44a69..4fe8dd2f21 100644
    if (anchor == Anchor::kCustomTabBar &&
 diff --git a/chrome/browser/ui/views/chrome_browser_main_extra_parts_views_ohos.cc b/chrome/browser/ui/views/chrome_browser_main_extra_parts_views_ohos.cc
 new file mode 100644
-index 0000000000..64a493e120
+index 0000000000..a16c56cf32
 --- /dev/null
 +++ b/chrome/browser/ui/views/chrome_browser_main_extra_parts_views_ohos.cc
-@@ -0,0 +1,369 @@
+@@ -0,0 +1,383 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -11020,12 +11172,14 @@ index 0000000000..64a493e120
 +#include <optional>
 +#include <string_view>
 +
++#include "base/command_line.h"
 +#include "base/files/file_path.h"
 +#include "base/files/file_util.h"
 +#include "base/functional/bind.h"
 +#include "base/json/json_reader.h"
 +#include "base/logging.h"
 +#include "base/path_service.h"
++#include "base/task/thread_pool.h"
 +#include "base/trace_event/trace_log.h"
 +#include "chrome/browser/ui/ohos/browser_exit_monitor_ohos.h"
 +#include "chrome/browser/ui/ohos/execute_command_singleton.h"
@@ -11036,6 +11190,8 @@ index 0000000000..64a493e120
 +#include "ohos/adapter/native_theme/native_theme_adapter.h"
 +#include "ohos/adapter/res_sched/res_sched.h"
 +#include "ohos/adapter/tracing/tracing_adapter.h"
++#include "skia/ext/font_utils.h"
++#include "third_party/skia/include/core/SkFontMgr.h"
 +#include "ui/native_theme/native_theme.h"
 +#include "ui/ozone/public/ozone_platform.h"
 +#include "ui/ozone/public/platform_window_manager.h"
@@ -11348,6 +11504,16 @@ index 0000000000..64a493e120
 +  ohos::adapter::tracing::TracingAdapter& instance =
 +      ohos::adapter::tracing::TracingAdapter::GetInstance();
 +  instance.RegisterTracingCallback(TraceControllerCallback);
++
++  // The OHOS font manager scans system font files on first use. Start its
++  // one-time initialization when the thread pool opens, in parallel with GPU
++  // and profile startup. The first actual font request still uses the same
++  // thread-safe Skia singleton, including when the worker hasn't started yet.
++  if (!base::CommandLine::ForCurrentProcess()->HasSwitch("ohos-phone-vault")) {
++    base::ThreadPool::PostTask(
++        FROM_HERE, {base::MayBlock(), base::TaskPriority::USER_VISIBLE},
++        base::BindOnce([] { skia::DefaultFontMgr(); }));
++  }
 +}
 +
 +void ChromeBrowserMainExtraPartsViewsOHOS::PostMainMessageLoopRun() {
@@ -11595,10 +11761,10 @@ index eba3af23a2..d137f77e3e 100644
  source_set("download") {
    sources = [
 diff --git a/chrome/browser/ui/views/frame/BUILD.gn b/chrome/browser/ui/views/frame/BUILD.gn
-index f4d464e67b..6db245a1f7 100644
+index 268324dce9..f1cc16fb5d 100644
 --- a/chrome/browser/ui/views/frame/BUILD.gn
 +++ b/chrome/browser/ui/views/frame/BUILD.gn
-@@ -2857,6 +2857,51 @@ if (use_aura && !is_chromeos) {
+@@ -2860,6 +2860,51 @@ if (use_aura && !is_chromeos) {
      if (is_win) {
        deps += [ ":browser_frame_view_win" ]
      }
@@ -11651,7 +11817,7 @@ index f4d464e67b..6db245a1f7 100644
  }
  
 diff --git a/chrome/browser/ui/views/frame/base_tab_strip_region_view.cc b/chrome/browser/ui/views/frame/base_tab_strip_region_view.cc
-index fcd979432d..ab14893e3e 100644
+index 7e7ab44935..7a74b89445 100644
 --- a/chrome/browser/ui/views/frame/base_tab_strip_region_view.cc
 +++ b/chrome/browser/ui/views/frame/base_tab_strip_region_view.cc
 @@ -7,6 +7,7 @@
@@ -12250,10 +12416,10 @@ index 0000000000..08f3800ea2
 +
 +#endif  // CHROME_BROWSER_UI_VIEWS_FRAME_BROWSER_NATIVE_WIDGET_AURA_OHOS_H_
 diff --git a/chrome/browser/ui/views/frame/browser_root_view.cc b/chrome/browser/ui/views/frame/browser_root_view.cc
-index fc42e151da..80b24f9952 100644
+index 6bedb648f1..540fb5ac7e 100644
 --- a/chrome/browser/ui/views/frame/browser_root_view.cc
 +++ b/chrome/browser/ui/views/frame/browser_root_view.cc
-@@ -625,6 +625,16 @@ void BrowserRootView::NavigateToDroppedUrls(
+@@ -638,6 +638,16 @@ void BrowserRootView::NavigateToDroppedUrls(
    // Phase two: Create one tab for each remaining dropped URL, in reverse order.
    // This preserves the ordering of the dropped URLs.
  
@@ -12270,7 +12436,7 @@ index fc42e151da..80b24f9952 100644
    base::span<GURL> urls(drop_info->urls);
    CHECK(!urls.empty());
    int insertion_index = drop_info->index->index;
-@@ -674,5 +684,38 @@ void BrowserRootView::NavigateToDroppedUrls(
+@@ -687,5 +697,38 @@ void BrowserRootView::NavigateToDroppedUrls(
    output_drag_op = GetDropEffect(event);
  }
  
@@ -12325,7 +12491,7 @@ index 6bff662b1f..8657647e73 100644
    raw_ptr<BrowserView, AcrossTasksDanglingUntriaged> browser_view_ = nullptr;
  
 diff --git a/chrome/browser/ui/views/frame/browser_view.cc b/chrome/browser/ui/views/frame/browser_view.cc
-index 1d0f0e8863..a03c9b17e4 100644
+index 83750611cc..ba11bd832c 100644
 --- a/chrome/browser/ui/views/frame/browser_view.cc
 +++ b/chrome/browser/ui/views/frame/browser_view.cc
 @@ -12,6 +12,7 @@
@@ -12336,18 +12502,20 @@ index 1d0f0e8863..a03c9b17e4 100644
  #include "base/auto_reset.h"
  #include "base/byte_size.h"
  #include "base/check.h"
-@@ -370,6 +371,10 @@
+@@ -371,6 +372,12 @@
  #include "ui/views/window/dialog_delegate.h"
  #include "ui/views/window/hit_test_utils.h"
  
 +#if BUILDFLAG(IS_OHOS)
 +#include "chrome/browser/ui/views/frame/browser_frame_view_ohos.h"
++#include "content/public/browser/navigation_entry.h"
++#include "ohos/adapter/window/app_window_adapter.h"
 +#endif
 +
  #if BUILDFLAG(IS_CHROMEOS)
  #include "ash/constants/ash_switches.h"
  #include "ash/public/cpp/accelerators.h"
-@@ -1003,10 +1008,16 @@ BrowserView::BrowserView(BrowserWindowInterface* browser)
+@@ -1004,10 +1011,16 @@ BrowserView::BrowserView(BrowserWindowInterface* browser)
      vertical_tab_strip_region_view_ =
          AddChildView(std::move(vertical_tab_strip_container));
  
@@ -12365,7 +12533,7 @@ index 1d0f0e8863..a03c9b17e4 100644
              CustomFloatingCorner::FrameTheme(), kColorVerticalTabStripShadow,
              /*is_vertical_window_edge=*/true));
      vertical_tab_strip_top_corner_->SetProperty(
-@@ -1015,7 +1026,7 @@ BrowserView::BrowserView(BrowserWindowInterface* browser)
+@@ -1016,7 +1029,7 @@ BrowserView::BrowserView(BrowserWindowInterface* browser)
      vertical_tab_strip_bottom_corner_ =
          AddChildView(std::make_unique<CustomFloatingCorner>(
              *this, CornerOrientation::kBottomLeading,
@@ -12374,7 +12542,70 @@ index 1d0f0e8863..a03c9b17e4 100644
              CustomFloatingCorner::FrameTheme(), kColorVerticalTabStripShadow,
              /*is_vertical_window_edge=*/true));
      vertical_tab_strip_bottom_corner_->SetProperty(
-@@ -4912,6 +4923,19 @@ void BrowserView::Layout(PassKey) {
+@@ -1894,7 +1907,42 @@ std::vector<StatusBubble*> BrowserView::GetStatusBubbles() {
+   return status_bubbles;
+ }
+ 
++#if BUILDFLAG(IS_OHOS)
++namespace {
++// Only a committed document in this window can be offered to another device.
++// In particular, never publish the omnibox edit buffer or a pending URL.
++void UpdateContinuationUrl(BrowserView* view) {
++  if (base::CommandLine::ForCurrentProcess()->HasSwitch("ohos-phone-ui")) {
++    return;
++  }
++  auto* window = view->GetNativeWindow();
++  auto* host = window ? window->GetHost() : nullptr;
++  if (!host || !host->GetAcceleratedWidget()) {
++    return;
++  }
++  std::string url;
++  if (view->GetIsNormalType() && view->GetProfile()->IsRegularProfile()) {
++    auto* contents = view->GetActiveWebContents();
++    auto* entry = contents ? contents->GetController().GetLastCommittedEntry()
++                           : nullptr;
++    if (entry && entry->GetPageType() == content::PAGE_TYPE_NORMAL &&
++        !entry->GetHasPostData() && entry->GetURL().SchemeIsHTTPOrHTTPS() &&
++        !entry->GetURL().has_username() && !entry->GetURL().has_password() &&
++        entry->GetURL() == contents->GetVisibleURL() &&
++        entry->GetURL().spec().size() <= 8192) {
++      url = entry->GetURL().spec();
++    }
++  }
++  ohos::adapter::window::AppWindowAdapter::GetInstance().SetContinuationUrl(
++      host->GetAcceleratedWidget(), url);
++}
++}  // namespace
++#endif
++
+ void BrowserView::UpdateTitleBar() {
++#if BUILDFLAG(IS_OHOS)
++  UpdateContinuationUrl(this);
++#endif
+   browser_widget_->UpdateWindowTitle();
+   if (web_app_window_title_) {
+     CHECK(GetIsWebAppType(), base::NotFatalUntil::M162);
+@@ -2417,6 +2465,9 @@ void BrowserView::UpdateToolbar(content::WebContents* contents) {
+   if (toolbar_) {
+     toolbar_->Update(contents);
+   }
++#if BUILDFLAG(IS_OHOS)
++  UpdateContinuationUrl(this);
++#endif
+   for (ContentsContainerView* contents_container :
+        multi_contents_view_->contents_container_views()) {
+     contents_container->mini_toolbar()->UpdateContents();
+@@ -4221,6 +4272,9 @@ void BrowserView::OnWidgetActivationChanged(views::Widget* widget,
+                                             bool active) {
+   if (browser_->GetWindow()) {
+     if (active) {
++#if BUILDFLAG(IS_OHOS)
++      UpdateContinuationUrl(this);
++#endif
+       if (restore_focus_on_activation_.has_value() &&
+           restore_focus_on_activation_.value()) {
+         restore_focus_on_activation_ = false;
+@@ -4933,6 +4987,19 @@ void BrowserView::Layout(PassKey) {
    toolbar_->location_bar()->UpdateFocusBehavior(IsToolbarVisible());
    GetFrameView()->UpdateMinimumSize();
  
@@ -12395,7 +12626,7 @@ index 1d0f0e8863..a03c9b17e4 100644
      // When the WebUI Omnibox is embedded directly in the `BrowserView` (instead
      // of being a separate popup widget), its layout depends on the position of
 diff --git a/chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.cc b/chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.cc
-index d3eafb8923..afe2d7ec61 100644
+index 1e8642e4cd..ea0e7fe50e 100644
 --- a/chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.cc
 +++ b/chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.cc
 @@ -4,6 +4,7 @@
@@ -12444,7 +12675,7 @@ index d3eafb8923..afe2d7ec61 100644
  }
  
  bool HorizontalTabStripRegionViewOld::CanDrop(const OSExchangeData& data) {
-@@ -879,6 +911,10 @@ gfx::Rect HorizontalTabStripRegionViewNew::GetTabStripDraggableBounds() const {
+@@ -883,6 +915,10 @@ gfx::Rect HorizontalTabStripRegionViewNew::GetTabStripDraggableBounds() const {
    // handle, action container, and new tab button). This allows the tab strip to
    // expand into available space during a drag while preventing tabs from being
    // dragged past the new tab button into the frame grab handle area.
@@ -12455,7 +12686,7 @@ index d3eafb8923..afe2d7ec61 100644
    int trailing_reserved_width = 0;
    if (reserved_grab_handle_space_) {
      trailing_reserved_width +=
-@@ -893,10 +929,6 @@ gfx::Rect HorizontalTabStripRegionViewNew::GetTabStripDraggableBounds() const {
+@@ -897,10 +933,6 @@ gfx::Rect HorizontalTabStripRegionViewNew::GetTabStripDraggableBounds() const {
      trailing_reserved_width += new_tab_button_->GetPreferredSize().width();
    }
  
@@ -12632,10 +12863,10 @@ index b1ea4a69f4..ce1bbf9442 100644
    }
  }
 diff --git a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl_interactive_uitest.cc b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl_interactive_uitest.cc
-index 49b4f6dd0d..8855910090 100644
+index e92b4eab93..5638de1601 100644
 --- a/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl_interactive_uitest.cc
 +++ b/chrome/browser/ui/views/frame/layout/browser_view_tabbed_layout_impl_interactive_uitest.cc
-@@ -434,6 +434,30 @@ IN_PROC_BROWSER_TEST_F(BrowserViewTabbedLayoutImplUiTest,
+@@ -433,6 +433,30 @@ IN_PROC_BROWSER_TEST_F(BrowserViewTabbedLayoutImplUiTest,
        ScreenshotRight(ToolbarView::kToolbarElementId, "toolbar_trailing", 3));
  }
  
@@ -12680,7 +12911,7 @@ index 74add92a1f..cef977a865 100644
  source_set("hats") {
    public = [ "hats_next_web_dialog.h" ]
 diff --git a/chrome/browser/ui/views/location_bar/BUILD.gn b/chrome/browser/ui/views/location_bar/BUILD.gn
-index 7240098ddd..90dbd1064a 100644
+index 58fd6d16a6..7096642557 100644
 --- a/chrome/browser/ui/views/location_bar/BUILD.gn
 +++ b/chrome/browser/ui/views/location_bar/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -12760,7 +12991,7 @@ index 0827decae3..d274eef514 100644
      sources += [ "video_overlay_window_native_widget_mac.mm" ]
      deps += [ "//components/remote_cocoa/common:mojo" ]
 diff --git a/chrome/browser/ui/views/overlay/video_overlay_window_views.cc b/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
-index 7c2536e4d9..b5fdca7cf2 100644
+index a20b96209b..b02df556a4 100644
 --- a/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
 +++ b/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
 @@ -79,6 +79,10 @@
@@ -12854,7 +13085,7 @@ index 0de7c734c6..40bc31ec7c 100644
        /*link_message_id=*/
        IDS_PASSWORD_MANAGER_SETTINGS,
 diff --git a/chrome/browser/ui/views/profiles/BUILD.gn b/chrome/browser/ui/views/profiles/BUILD.gn
-index 8bcbea1d6e..547fddd6d0 100644
+index 25451affe8..9dd8c6b9ca 100644
 --- a/chrome/browser/ui/views/profiles/BUILD.gn
 +++ b/chrome/browser/ui/views/profiles/BUILD.gn
 @@ -22,7 +22,7 @@ if (is_chromeos) {
@@ -12884,7 +13115,7 @@ index 8bcbea1d6e..547fddd6d0 100644
    source_set("interactive_ui_tests") {
      testonly = true
      defines = [ "HAS_OUT_OF_PROC_TEST_RUNNER" ]
-@@ -1364,7 +1364,7 @@ source_set("browser_tests") {
+@@ -1334,7 +1334,7 @@ source_set("browser_tests") {
      ]
    }
  
@@ -12894,7 +13125,7 @@ index 8bcbea1d6e..547fddd6d0 100644
        "device_signals_disclaimer_browsertest.cc",
        "profile_picker_glic_flow_controller_browsertest.cc",
 diff --git a/chrome/browser/ui/views/profiles/first_run_flow_controller.cc b/chrome/browser/ui/views/profiles/first_run_flow_controller.cc
-index f315c451c7..b791f8ac98 100644
+index 4fa3120e55..e97121cca1 100644
 --- a/chrome/browser/ui/views/profiles/first_run_flow_controller.cc
 +++ b/chrome/browser/ui/views/profiles/first_run_flow_controller.cc
 @@ -58,7 +58,7 @@
@@ -12907,7 +13138,7 @@ index f315c451c7..b791f8ac98 100644
  #include "chrome/common/webui_url_constants.h"
  #include "chrome/grit/browser_resources.h"
 diff --git a/chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.cc b/chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.cc
-index ceb41ddff5..f428adddc3 100644
+index ad0eb4bc98..90ea23b1ae 100644
 --- a/chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.cc
 +++ b/chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.cc
 @@ -64,8 +64,12 @@
@@ -12943,7 +13174,7 @@ index ceb41ddff5..f428adddc3 100644
  
  // static
  std::unique_ptr<views::WebView>
-@@ -597,7 +602,8 @@ SigninViewControllerDelegate::CreateSyncConfirmationDelegate(
+@@ -588,7 +593,8 @@ SigninViewControllerDelegate::CreateSyncConfirmationDelegate(
        /*animate_on_resize=*/true);
  }
  
@@ -12953,7 +13184,7 @@ index ceb41ddff5..f428adddc3 100644
  // static
  SigninViewControllerDelegate*
  SigninViewControllerDelegate::CreateSyncHistoryOptInDelegate(
-@@ -615,7 +621,7 @@ SigninViewControllerDelegate::CreateSyncHistoryOptInDelegate(
+@@ -606,7 +612,7 @@ SigninViewControllerDelegate::CreateSyncHistoryOptInDelegate(
        /*wait_for_size=*/true, /*should_show_close_button=*/false,
        /*animate_on_resize=*/true);
  }
@@ -12963,7 +13194,7 @@ index ceb41ddff5..f428adddc3 100644
  // static
  SigninViewControllerDelegate*
 diff --git a/chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.h b/chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.h
-index 217aa948a7..8cd252daa9 100644
+index a9b0893ae7..763a59ce3d 100644
 --- a/chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.h
 +++ b/chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.h
 @@ -59,14 +59,15 @@ class SigninViewControllerDelegateViews
@@ -13024,7 +13255,7 @@ index 97069656ab..34cdf09999 100644
  source_set("send_tab_to_self") {
    public = [
 diff --git a/chrome/browser/ui/views/side_panel/BUILD.gn b/chrome/browser/ui/views/side_panel/BUILD.gn
-index d9bd3c3902..1642f90cde 100644
+index 3b9d6f58cc..aa407d413f 100644
 --- a/chrome/browser/ui/views/side_panel/BUILD.gn
 +++ b/chrome/browser/ui/views/side_panel/BUILD.gn
 @@ -2,7 +2,7 @@
@@ -13102,7 +13333,7 @@ index 0000000000..4435f27205
 +  return nullptr;
 +}
 diff --git a/chrome/browser/ui/views/tabs/browser_tab_strip_controller.cc b/chrome/browser/ui/views/tabs/browser_tab_strip_controller.cc
-index 49c1fc958a..5cdfe6e8f2 100644
+index ecdaefd908..5ae2404b66 100644
 --- a/chrome/browser/ui/views/tabs/browser_tab_strip_controller.cc
 +++ b/chrome/browser/ui/views/tabs/browser_tab_strip_controller.cc
 @@ -8,6 +8,7 @@
@@ -13114,10 +13345,10 @@ index 49c1fc958a..5cdfe6e8f2 100644
  #include "base/functional/bind.h"
  #include "base/functional/callback.h"
 diff --git a/chrome/browser/ui/views/tabs/dragging/tab_drag_controller.cc b/chrome/browser/ui/views/tabs/dragging/tab_drag_controller.cc
-index 31c468370b..288317d0fc 100644
+index 3191ea5b33..dca4fd0042 100644
 --- a/chrome/browser/ui/views/tabs/dragging/tab_drag_controller.cc
 +++ b/chrome/browser/ui/views/tabs/dragging/tab_drag_controller.cc
-@@ -74,6 +74,7 @@
+@@ -73,6 +73,7 @@
  #include "ui/display/display.h"
  #include "ui/display/screen.h"
  #include "ui/events/event_observer.h"
@@ -13125,7 +13356,7 @@ index 31c468370b..288317d0fc 100644
  #include "ui/events/gestures/gesture_recognizer.h"
  #include "ui/events/types/event_type.h"
  #include "ui/gfx/geometry/rect.h"
-@@ -115,6 +116,12 @@
+@@ -113,6 +114,12 @@
  #include "ui/views/widget/desktop_aura/desktop_drag_drop_client_ozone.h"
  #endif
  
@@ -13138,7 +13369,7 @@ index 31c468370b..288317d0fc 100644
  using content::OpenURLParams;
  using content::WebContents;
  
-@@ -423,6 +430,10 @@ TabDragController::~TabDragController() {
+@@ -421,6 +428,10 @@ TabDragController::~TabDragController() {
  
    widget_observation_.Reset();
  
@@ -13149,7 +13380,7 @@ index 31c468370b..288317d0fc 100644
    if (current_state_ == DragState::kDraggingWindow) {
      VLOG(1) << "EndMoveLoop in TabDragController dtor";
      GetAttachedBrowserWidget()->EndMoveLoop();
-@@ -806,6 +817,22 @@ TabDragController::Liveness TabDragController::Drag(
+@@ -804,6 +815,22 @@ TabDragController::Liveness TabDragController::Drag(
        return Liveness::kDeleted;
      }
  
@@ -13172,7 +13403,7 @@ index 31c468370b..288317d0fc 100644
      // On windows SaveFocus() may trigger a capture lost, which destroys us.
      {
        const Liveness alive = SaveFocus();
-@@ -1083,6 +1110,15 @@ TabDragController::Liveness TabDragController::ContinueDragging(
+@@ -1078,6 +1105,15 @@ TabDragController::Liveness TabDragController::ContinueDragging(
    last_point_in_screen_ = point_in_screen;
  
    CHECK(attached_context_, base::NotFatalUntil::M162);
@@ -13188,7 +13419,7 @@ index 31c468370b..288317d0fc 100644
  
    TabDragContext* target_context = source_context_;
    if (detach_behavior_ == DetachBehavior::kDetachable) {
-@@ -1188,14 +1224,16 @@ TabDragController::Liveness TabDragController::DragBrowserToNewTabStrip(
+@@ -1183,14 +1219,16 @@ TabDragController::Liveness TabDragController::DragBrowserToNewTabStrip(
        CHECK_EQ(SetCapture(target_context), Liveness::kAlive);
      }
  
@@ -13207,7 +13438,7 @@ index 31c468370b..288317d0fc 100644
        browser_widget->Hide();
      }
  #endif
-@@ -1619,11 +1657,14 @@ void TabDragController::AttachToNewContext(
+@@ -1614,11 +1652,14 @@ void TabDragController::AttachToNewContext(
  }
  
  void TabDragController::HideDeferredEmptyBrowsers() {
@@ -13224,7 +13455,7 @@ index 31c468370b..288317d0fc 100644
    for (auto& weak_browser : empty_browsers_to_close_on_end_drag_) {
      if (weak_browser && weak_browser->GetTabStripModel()->empty()) {
        weak_browser->GetWindow()->Hide();
-@@ -2090,6 +2131,9 @@ void TabDragController::EndDragImpl(EndDragType type) {
+@@ -2112,6 +2153,9 @@ void TabDragController::EndDragImpl(EndDragType type) {
    base::WeakPtr<TabDragController> ref(weak_factory_.GetWeakPtr());
    DragState previous_state = current_state_;
    current_state_ = DragState::kStopped;
@@ -13234,7 +13465,7 @@ index 31c468370b..288317d0fc 100644
    attached_context_tabs_closed_tracker_.reset();
  
    bring_to_front_timer_.Stop();
-@@ -2586,7 +2630,8 @@ void TabDragController::CompleteDrag() {
+@@ -2612,7 +2656,8 @@ void TabDragController::CompleteDrag() {
      }
  
      // If source window was maximized - maximize the new window as well.
@@ -13244,7 +13475,7 @@ index 31c468370b..288317d0fc 100644
      // Keeping maximized state breaks snap to Grid on Windows when dragging
      // tabs from maximized windows. TODO:(crbug.com/41321838) Explore doing this
      // for other desktop OS's. kMaximizedStateRetainedOnTabDrag in
-@@ -2598,7 +2643,7 @@ void TabDragController::CompleteDrag() {
+@@ -2624,7 +2669,7 @@ void TabDragController::CompleteDrag() {
      if (was_source_maximized_ || was_source_fullscreen_) {
        MaximizeAttachedWindow();
      }
@@ -13253,7 +13484,7 @@ index 31c468370b..288317d0fc 100644
    }
    OnContextStoppedDragging();
  
-@@ -2731,10 +2776,81 @@ void TabDragController::BringWindowUnderPointToFront(
+@@ -2760,10 +2805,81 @@ void TabDragController::BringWindowUnderPointToFront(
  TabDragController::Liveness TabDragController::SetCapture(
      TabDragContext* context) {
    auto ref = weak_factory_.GetWeakPtr();
@@ -13335,7 +13566,7 @@ index 31c468370b..288317d0fc 100644
  bool TabDragController::IsDraggingTab(content::WebContents* contents) const {
    for (auto& drag_data : drag_data_.tab_drag_data_) {
      if (drag_data.contents == contents) {
-@@ -2826,22 +2942,35 @@ void TabDragController::AdjustTabBoundsForDrag(
+@@ -2855,22 +2971,35 @@ void TabDragController::AdjustTabBoundsForDrag(
    const int current_tab_area_width =
        positioning_delegate->GetTabDragAreaWidth();
  
@@ -13381,7 +13612,7 @@ index 31c468370b..288317d0fc 100644
        const int maximum_tab_x =
            current_tab_area_width -
            (drag_bounds.back().right() - drag_bounds.front().x());
-@@ -2853,6 +2982,7 @@ void TabDragController::AdjustTabBoundsForDrag(
+@@ -2882,6 +3011,7 @@ void TabDragController::AdjustTabBoundsForDrag(
    } else {
      OffsetX(first_tab_leading_x, &drag_bounds);
    }
@@ -13389,7 +13620,7 @@ index 31c468370b..288317d0fc 100644
    positioning_delegate->SetBoundsForDrag(drag_data_.attached_views(),
                                           drag_bounds);
  }
-@@ -2998,6 +3128,7 @@ gfx::Vector2d TabDragController::CalculateWindowDragOffset() {
+@@ -3027,6 +3157,7 @@ gfx::Vector2d TabDragController::CalculateWindowDragOffset() {
        source_view->parent(), attached_context_, desired_cursor_pos_in_widget);
    views::View::ConvertPointToWidget(attached_context_,
                                      &desired_cursor_pos_in_widget);
@@ -13442,7 +13673,7 @@ index a962420a7f..b657576169 100644
    // `source_view_`. This is saved so that focus can be restored properly when
    // a drag begins and ends within this same window.
 diff --git a/chrome/browser/ui/views/tabs/tab_strip.cc b/chrome/browser/ui/views/tabs/tab_strip.cc
-index 0ac761e551..8fa90387d6 100644
+index d9564d1213..ce45ba3b07 100644
 --- a/chrome/browser/ui/views/tabs/tab_strip.cc
 +++ b/chrome/browser/ui/views/tabs/tab_strip.cc
 @@ -15,6 +15,7 @@
@@ -14547,10 +14778,10 @@ index eaeff36294..18637c59e4 100644
    const raw_ref<Delegate> delegate_;
    const raw_ptr<PinnedActionsInfo> pinned_actions_info_;
 diff --git a/chrome/browser/ui/views/toolbar/pinned_action_toolbar_button.cc b/chrome/browser/ui/views/toolbar/pinned_action_toolbar_button.cc
-index 3791059268..2fc17eb798 100644
+index b1843d11db..8e54949bb5 100644
 --- a/chrome/browser/ui/views/toolbar/pinned_action_toolbar_button.cc
 +++ b/chrome/browser/ui/views/toolbar/pinned_action_toolbar_button.cc
-@@ -24,6 +24,7 @@
+@@ -26,6 +26,7 @@
  #include "chrome/browser/ui/toolbar/pinned_toolbar/pinned_toolbar_actions_ids.h"
  #include "chrome/browser/ui/views/event_utils.h"
  #include "chrome/browser/ui/views/frame/browser_view.h"
@@ -14558,7 +14789,7 @@ index 3791059268..2fc17eb798 100644
  #include "chrome/browser/ui/views/toolbar/pinned_action_toolbar_button_menu_model.h"
  #include "chrome/browser/ui/views/toolbar/pinned_toolbar_actions_container.h"
  #include "chrome/browser/ui/views/toolbar/pinned_toolbar_actions_container_layout.h"
-@@ -370,6 +371,15 @@ void PinnedActionToolbarButtonActionViewInterface::InvokeActionImpl(
+@@ -426,6 +427,15 @@ void PinnedActionToolbarButtonActionViewInterface::InvokeActionImpl(
          {"Actions.PinnedToolbarButtonActivation.", metrics_name.value()}));
    }
  
@@ -14575,7 +14806,7 @@ index 3791059268..2fc17eb798 100644
        action_view_->SetNeedsDelayedDestruction(true);
    action_item->InvokeAction(
 diff --git a/chrome/browser/ui/views/toolbar/webui_pinned_toolbar_actions.cc b/chrome/browser/ui/views/toolbar/webui_pinned_toolbar_actions.cc
-index 86237fc108..1b6548042e 100644
+index 6dd99a9368..518768d98f 100644
 --- a/chrome/browser/ui/views/toolbar/webui_pinned_toolbar_actions.cc
 +++ b/chrome/browser/ui/views/toolbar/webui_pinned_toolbar_actions.cc
 @@ -22,6 +22,7 @@
@@ -14586,7 +14817,7 @@ index 86237fc108..1b6548042e 100644
  #include "chrome/browser/ui/views/toolbar/pinned_action_toolbar_button_menu_model.h"
  #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
  #include "chrome/browser/ui/views/toolbar/webui_toolbar_web_view.h"
-@@ -615,6 +616,13 @@ void WebUIPinnedToolbarActions::Invoke(
+@@ -618,6 +619,13 @@ void WebUIPinnedToolbarActions::Invoke(
    if (!id) {
      return;
    }
@@ -14615,7 +14846,7 @@ index d1e1e98398..8dc2e03e07 100644
        switches::kCrossDeviceSigninFromDesktop,
        user_education::Metadata(
 diff --git a/chrome/browser/ui/views/web_apps/BUILD.gn b/chrome/browser/ui/views/web_apps/BUILD.gn
-index f034c76d51..719637dc5e 100644
+index 712f579790..d65f1642e4 100644
 --- a/chrome/browser/ui/views/web_apps/BUILD.gn
 +++ b/chrome/browser/ui/views/web_apps/BUILD.gn
 @@ -62,7 +62,7 @@ source_set("web_apps") {
@@ -15171,7 +15402,7 @@ index 68146456eb..df12ee1287 100644
    auto pin_textfield =
        std::make_unique<PinTextfield>(/* pin_digits_amount= */ 6);
 diff --git a/chrome/browser/ui/web_applications/web_app_browser_controller.cc b/chrome/browser/ui/web_applications/web_app_browser_controller.cc
-index 464c063a58..982658e125 100644
+index 5b72428468..f62445f3d0 100644
 --- a/chrome/browser/ui/web_applications/web_app_browser_controller.cc
 +++ b/chrome/browser/ui/web_applications/web_app_browser_controller.cc
 @@ -536,6 +536,14 @@ std::optional<SkColor> WebAppBrowserController::GetThemeColor() const {
@@ -15203,7 +15434,7 @@ index a854ba3c74..b93ab7077f 100644
  class BrowserWindowInterface;
  class GURL;
 diff --git a/chrome/browser/ui/web_applications/web_app_ui_manager_impl.cc b/chrome/browser/ui/web_applications/web_app_ui_manager_impl.cc
-index 870ad3efb9..4f7b631581 100644
+index 7982737001..8f6f3fb778 100644
 --- a/chrome/browser/ui/web_applications/web_app_ui_manager_impl.cc
 +++ b/chrome/browser/ui/web_applications/web_app_ui_manager_impl.cc
 @@ -462,7 +462,7 @@ bool WebAppUiManagerImpl::IsAppMigrationDialogShowing(
@@ -15215,7 +15446,7 @@ index 870ad3efb9..4f7b631581 100644
      BUILDFLAG(IS_MAC)
    BrowserView* browser_view = BrowserView::GetBrowserViewForBrowser(window);
    return browser_view &&
-@@ -1199,7 +1199,7 @@ void WebAppUiManagerImpl::ClearWebAppSiteDataIfNeeded(
+@@ -1200,7 +1200,7 @@ void WebAppUiManagerImpl::ClearWebAppSiteDataIfNeeded(
    }
  }
  
@@ -15224,7 +15455,7 @@ index 870ad3efb9..4f7b631581 100644
      BUILDFLAG(IS_CHROMEOS)
  
  const base::Feature& GetPromoFeatureEngagementFromBrowser(
-@@ -1306,7 +1306,7 @@ void WebAppUiManagerImpl::OnTabChangedDuringIph(
+@@ -1307,7 +1307,7 @@ void WebAppUiManagerImpl::OnTabChangedDuringIph(
    }
  }
  
@@ -15357,7 +15588,7 @@ index a76c5c28df..31178c166f 100644
  source_set("accessibility") {
    sources = [ "accessibility_ui.h" ]
 diff --git a/chrome/browser/ui/webui/ai_overlay_dialog/BUILD.gn b/chrome/browser/ui/webui/ai_overlay_dialog/BUILD.gn
-index cb6e350270..32e8bd813d 100644
+index 8d9964107d..0d88586d3d 100644
 --- a/chrome/browser/ui/webui/ai_overlay_dialog/BUILD.gn
 +++ b/chrome/browser/ui/webui/ai_overlay_dialog/BUILD.gn
 @@ -5,7 +5,7 @@
@@ -15383,7 +15614,7 @@ index 8d40e78714..addb4bfebb 100644
  mojom("mojo_bindings") {
    sources = [ "app_home.mojom" ]
 diff --git a/chrome/browser/ui/webui/app_home/app_home_page_handler.cc b/chrome/browser/ui/webui/app_home/app_home_page_handler.cc
-index cbf9c6883b..34eab2b447 100644
+index 68e59fbeff..30299caf74 100644
 --- a/chrome/browser/ui/webui/app_home/app_home_page_handler.cc
 +++ b/chrome/browser/ui/webui/app_home/app_home_page_handler.cc
 @@ -65,7 +65,8 @@
@@ -15450,7 +15681,7 @@ index 2ca17b01ae..83c9cd39bd 100644
      sources = [ "browser_switch_ui.cc" ]
      public = [ "browser_switch_ui.h" ]
 diff --git a/chrome/browser/ui/webui/certificate_manager/BUILD.gn b/chrome/browser/ui/webui/certificate_manager/BUILD.gn
-index 224686e23a..e85c33284b 100644
+index 9d57dcc9f0..acd14ed874 100644
 --- a/chrome/browser/ui/webui/certificate_manager/BUILD.gn
 +++ b/chrome/browser/ui/webui/certificate_manager/BUILD.gn
 @@ -59,6 +59,10 @@ if (chrome_root_store_cert_management_ui) {
@@ -15870,7 +16101,7 @@ index dca19f26e0..588c281779 100644
  source_set("safe_browsing") {
    sources = [
 diff --git a/chrome/browser/ui/webui/settings/BUILD.gn b/chrome/browser/ui/webui/settings/BUILD.gn
-index 55cffbc5c8..ee5cee8150 100644
+index a669b28f1b..f08b537923 100644
 --- a/chrome/browser/ui/webui/settings/BUILD.gn
 +++ b/chrome/browser/ui/webui/settings/BUILD.gn
 @@ -6,7 +6,7 @@ import("//build/config/ozone.gni")
@@ -15882,7 +16113,7 @@ index 55cffbc5c8..ee5cee8150 100644
  
  source_set("settings") {
    sources = [
-@@ -355,7 +355,7 @@ source_set("impl") {
+@@ -357,7 +357,7 @@ source_set("impl") {
      "//v8:v8_version",
    ]
  
@@ -15891,7 +16122,7 @@ index 55cffbc5c8..ee5cee8150 100644
      sources += [
        "settings_default_browser_handler.cc",
        "settings_manage_profile_handler.cc",
-@@ -432,6 +432,12 @@ source_set("impl") {
+@@ -434,6 +434,12 @@ source_set("impl") {
    if (enable_dice_support) {
      deps += [ "//chrome/browser/ui/webui/cr_components/signin" ]
    }
@@ -15945,10 +16176,10 @@ index f220871087..ce3ab7170a 100644
  
  void DownloadsHandler::FileSelectionCanceled() {
 diff --git a/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc b/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
-index 42cc656636..b640698d46 100644
+index 0bdda85eaa..e54d055a7c 100644
 --- a/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
 +++ b/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
-@@ -2631,6 +2631,10 @@ void AddPrivacyStrings(content::WebUIDataSource* html_source,
+@@ -2651,6 +2651,10 @@ void AddPrivacyStrings(content::WebUIDataSource* html_source,
         IDS_SETTINGS_SECURE_CONNECTIONS_SECTION_TITLE},
        {"secureConnectionsSectionDescription",
         IDS_SETTINGS_SECURE_CONNECTIONS_SECTION_DESCRIPTION},
@@ -15959,7 +16190,7 @@ index 42cc656636..b640698d46 100644
        {"httpsOnlyModeTitle", IDS_SETTINGS_HTTPS_ONLY_MODE},
        {"httpsOnlyModeDescription", IDS_SETTINGS_HTTPS_ONLY_MODE_DESCRIPTION},
        {"httpsOnlyModeDescriptionAdvancedProtection",
-@@ -2900,6 +2904,12 @@ void AddPrivacyStrings(content::WebUIDataSource* html_source,
+@@ -2834,6 +2838,12 @@ void AddPrivacyStrings(content::WebUIDataSource* html_source,
    html_source->AddString("relatedWebsiteSetsLearnMoreURL",
                           chrome::kRelatedWebsiteSetsLearnMoreURL);
  
@@ -16122,10 +16353,10 @@ index b781e81de7..65c248e57f 100644
  
  void SystemHandler::RegisterMessages() {
 diff --git a/chrome/browser/ui/webui/signin/BUILD.gn b/chrome/browser/ui/webui/signin/BUILD.gn
-index ce56524a99..4370fcfe34 100644
+index e07b65c952..a66303bf2d 100644
 --- a/chrome/browser/ui/webui/signin/BUILD.gn
 +++ b/chrome/browser/ui/webui/signin/BUILD.gn
-@@ -144,7 +144,7 @@ source_set("signin") {
+@@ -135,7 +135,7 @@ source_set("signin") {
      ]
    }
  
@@ -16134,7 +16365,7 @@ index ce56524a99..4370fcfe34 100644
      sources += [
        "history_sync_optin/history_sync_optin_handler.h",
        "history_sync_optin/history_sync_optin_ui.h",
-@@ -245,7 +245,7 @@ source_set("signin_impl") {
+@@ -229,7 +229,7 @@ source_set("signin_impl") {
      ]
    }
  
@@ -16378,7 +16609,7 @@ index 309c0b3433..5eae0f912f 100644
             base::BindOnce(&OnVersionReleasesFetched).Then(std::move(callback)));
  }
 diff --git a/chrome/browser/web_applications/BUILD.gn b/chrome/browser/web_applications/BUILD.gn
-index 404922df4b..2d08c4d0f2 100644
+index 7799e77862..9d51e3ae9b 100644
 --- a/chrome/browser/web_applications/BUILD.gn
 +++ b/chrome/browser/web_applications/BUILD.gn
 @@ -453,6 +453,10 @@ source_set("web_applications") {
@@ -16723,10 +16954,10 @@ index b0d7706507..4ce35ce14d 100644
  
  }  // namespace web_app
 diff --git a/chrome/browser/web_applications/web_app.cc b/chrome/browser/web_applications/web_app.cc
-index f132624b65..af223efcea 100644
+index 7a5f8721b5..74de8c3ab6 100644
 --- a/chrome/browser/web_applications/web_app.cc
 +++ b/chrome/browser/web_applications/web_app.cc
-@@ -727,10 +727,10 @@ void WebApp::SetIsolationData(IsolationData isolation_data) {
+@@ -729,10 +729,10 @@ void WebApp::SetIsolationData(IsolationData isolation_data) {
    CHECK(manifest_id_.is_valid()
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
      BUILDFLAG(IS_CHROMEOS)
@@ -16778,7 +17009,7 @@ index cbcde9c6e6..f8ccbf0591 100644
    if (transport_availability_.ble_status ==
        BleStatus::kPendingPermissionRequest) {
 diff --git a/chrome/browser/webauthn/chrome_authenticator_request_delegate.cc b/chrome/browser/webauthn/chrome_authenticator_request_delegate.cc
-index 6c8b888328..5f572bce46 100644
+index 6c8b888328..6bab1d04d7 100644
 --- a/chrome/browser/webauthn/chrome_authenticator_request_delegate.cc
 +++ b/chrome/browser/webauthn/chrome_authenticator_request_delegate.cc
 @@ -16,6 +16,13 @@
@@ -16795,12 +17026,18 @@ index 6c8b888328..5f572bce46 100644
  #include "base/check_op.h"
  #include "base/compiler_specific.h"
  #include "base/containers/span.h"
-@@ -130,6 +137,68 @@ using TransportAvailabilityInfo =
+@@ -130,6 +137,86 @@ using TransportAvailabilityInfo =
  
  namespace {
  
 +// The UI never receives the challenge, credential IDs or authenticator output.
 +// Keep the chooser scoped to this tab and dismiss it when the request ends.
++bool SkipGpmPasskeyCreationForOwnAccount(
++    device::FidoRequestType request_type,
++    const std::string& rp_id,
++    std::string_view user_name,
++    const CoreAccountInfo& primary_account_info);
++
 +class OhosPasskeyChooser final : public content::PhonePasskeyChooser {
 + public:
 +  void Notify(content::WebContents* tab, const char* event) override {
@@ -16810,6 +17047,7 @@ index 6c8b888328..5f572bce46 100644
 +  base::ScopedClosureRunner Choose(content::WebContents* tab,
 +                                   const std::string& rp_id,
 +                                   bool create,
++                                   std::string_view user_name,
 +                                   bool system,
 +                                   bool google,
 +                                   bool external,
@@ -16820,6 +17058,17 @@ index 6c8b888328..5f572bce46 100644
 +          password_manager::prefs::kCredentialsEnableService) &&
 +          profile->GetPrefs()->GetBoolean(
 +              password_manager::prefs::kCredentialsEnablePasskeys);
++      // Apply the same eligibility check as ConfigureDiscoveries before
++      // offering Google in the platform picker.
++      if (google) {
++        auto* identity = IdentityManagerFactory::GetForProfile(
++            profile->GetOriginalProfile());
++        const auto consent = signin::ConsentLevel::kSignin;
++        google = identity && identity->HasPrimaryAccount(consent) &&
++                 !SkipGpmPasskeyCreationForOwnAccount(
++                     device::FidoRequestType::kMakeCredential, rp_id,
++                     user_name, identity->GetPrimaryAccountInfo(consent));
++      }
 +    } else if (google) {
 +      auto* model = PasskeyModelFactory::GetForProfile(profile);
 +      if (model && model->IsReady()) {
@@ -16864,7 +17113,7 @@ index 6c8b888328..5f572bce46 100644
  ChromeAuthenticatorRequestDelegate::TestObserver* g_observer = nullptr;
  
  static constexpr char kGoogleRpId[] = "google.com";
-@@ -434,6 +503,11 @@ ChromeAuthenticatorRequestDelegate::ChromeAuthenticatorRequestDelegate(
+@@ -434,6 +521,11 @@ ChromeAuthenticatorRequestDelegate::ChromeAuthenticatorRequestDelegate(
            GetRenderFrameHost())),
        barrier_(
            std::make_unique<UiReadinessBarrier>(this, dialog_model_.get())) {
@@ -16876,7 +17125,7 @@ index 6c8b888328..5f572bce46 100644
    dialog_model_->observers.AddObserver(this);
    if (g_observer) {
      g_observer->Created(this);
-@@ -710,6 +784,7 @@ void ChromeAuthenticatorRequestDelegate::ConfigureDiscoveries(
+@@ -710,6 +802,7 @@ void ChromeAuthenticatorRequestDelegate::ConfigureDiscoveries(
      // Creating credentials in GPM can be disabled by policy, but get() is
      // always allowed.
      const bool enclave_create_enabled =
@@ -17248,10 +17497,10 @@ index 918f760012..3fe5498fed 100644
  
      if (is_win || is_mac || is_linux || is_chromeos) {
 diff --git a/chrome/common/BUILD.gn b/chrome/common/BUILD.gn
-index 59bf31b925..00b6255538 100644
+index e153e9539f..7dde246650 100644
 --- a/chrome/common/BUILD.gn
 +++ b/chrome/common/BUILD.gn
-@@ -438,6 +438,21 @@ static_library("common_lib") {
+@@ -439,6 +439,21 @@ static_library("common_lib") {
    if (enable_bound_session_credentials) {
      sources += [ "bound_session_request_throttled_handler.h" ]
    }
@@ -17273,7 +17522,7 @@ index 59bf31b925..00b6255538 100644
  }
  
  process_version("version_header") {
-@@ -626,6 +641,15 @@ static_library("constants") {
+@@ -627,6 +642,15 @@ static_library("constants") {
        "//third_party/widevine/cdm:headers",
      ]
    }
@@ -17332,7 +17581,7 @@ index 9368c47297..d7ed6c385e 100644
        scoped_refptr<base::SequencedTaskRunner> io_task_runner,
        mojo::BinderMap* binders) override;
 diff --git a/chrome/common/chrome_features.cc b/chrome/common/chrome_features.cc
-index 4630b4bb1d..7f4218ba46 100644
+index 4e871ad71e..a377034eb2 100644
 --- a/chrome/common/chrome_features.cc
 +++ b/chrome/common/chrome_features.cc
 @@ -17,6 +17,10 @@
@@ -17355,7 +17604,7 @@ index 4630b4bb1d..7f4218ba46 100644
      BUILDFLAG(IS_CHROMEOS)
  // Enables or disables the Autofill survey triggered by opening a prompt to
  // save address info.
-@@ -253,12 +257,12 @@ BASE_FEATURE(kEnableFullscreenToAnyScreenAndroid,
+@@ -227,12 +231,12 @@ BASE_FEATURE(kEnableFullscreenToAnyScreenAndroid,
               base::FEATURE_DISABLED_BY_DEFAULT);
  #endif
  
@@ -17370,7 +17619,7 @@ index 4630b4bb1d..7f4218ba46 100644
  
  #if BUILDFLAG(IS_CHROMEOS)
  
-@@ -1385,7 +1389,7 @@ BASE_FEATURE(kIsolatedWebAppUnmanagedInstall,
+@@ -1366,7 +1370,7 @@ BASE_FEATURE(kIsolatedWebAppUnmanagedInstall,
  BASE_FEATURE(kIsolatedWebAppBundleCache, base::FEATURE_ENABLED_BY_DEFAULT);
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
@@ -17379,7 +17628,7 @@ index 4630b4bb1d..7f4218ba46 100644
  // Controls whether Chromium requests a delay shutdown inhibitor and listens
  // for session end events via D-Bus on Linux to allow flushing state cleanly.
  BASE_FEATURE(kLinuxLogindShutdownInhibitor, base::FEATURE_ENABLED_BY_DEFAULT);
-@@ -1398,9 +1402,9 @@ constexpr base::FeatureParam<int> kLinuxLowMemoryMonitorModerateLevel{
+@@ -1379,9 +1383,9 @@ constexpr base::FeatureParam<int> kLinuxLowMemoryMonitorModerateLevel{
      &kLinuxLowMemoryMonitor, "moderate_level", 50};
  constexpr base::FeatureParam<int> kLinuxLowMemoryMonitorCriticalLevel{
      &kLinuxLowMemoryMonitor, "critical_level", 255};
@@ -17588,7 +17837,7 @@ index 1937f983b7..6338b72101 100644
    // the special cache directory.
    base::FilePath non_special_profile_dir =
 diff --git a/chrome/common/chrome_switches.h b/chrome/common/chrome_switches.h
-index 3d0b8dfcaf..bae39f2da3 100644
+index 685e98db40..eacdde497d 100644
 --- a/chrome/common/chrome_switches.h
 +++ b/chrome/common/chrome_switches.h
 @@ -1052,7 +1052,7 @@ inline constexpr char kDebugPrint[] = "debug-print";
@@ -17600,7 +17849,7 @@ index 3d0b8dfcaf..bae39f2da3 100644
      BUILDFLAG(IS_WIN)
  // Causes the browser to launch directly in guest mode.
  inline constexpr char kGuest[] = "guest";
-@@ -1120,7 +1120,7 @@ inline constexpr char kGlicGuestUrlPresetPreprod[] =
+@@ -1127,7 +1127,7 @@ inline constexpr char kGlicGuestUrlPresetPreprod[] =
  
  inline constexpr char kGlicGuestUrlPresetProd[] = "glic-guest-url-preset-prod";
  
@@ -17610,7 +17859,7 @@ index 3d0b8dfcaf..bae39f2da3 100644
  // without launching a new browser window or tab. Pass a absolute file path
  // to specify where to output the information. Can be used together with
 diff --git a/chrome/common/extensions/api/_api_features.json b/chrome/common/extensions/api/_api_features.json
-index e060ba3ace..8dfcb59de7 100644
+index e80973400f..1d5641913d 100644
 --- a/chrome/common/extensions/api/_api_features.json
 +++ b/chrome/common/extensions/api/_api_features.json
 @@ -120,7 +120,7 @@
@@ -17800,7 +18049,7 @@ index d897655aac..539a4ff21c 100644
        // Hangouts test extension
        "80B9DC58E5210749F052F5B4DB239C50CF72AEB6",
 diff --git a/chrome/common/extensions/api/api_sources.gni b/chrome/common/extensions/api/api_sources.gni
-index c8a2525e1b..7aa2a6451a 100644
+index d4d6caaa4c..dc4e2c4eaf 100644
 --- a/chrome/common/extensions/api/api_sources.gni
 +++ b/chrome/common/extensions/api/api_sources.gni
 @@ -103,7 +103,7 @@ if (enable_extensions) {
@@ -18079,10 +18328,10 @@ index 0000000000..1f47444943
 +#endif  // OHOS_CHROME_MEDIA_DRM_BRIDGE_CLIENT_H
 \ No newline at end of file
 diff --git a/chrome/common/pref_names.h b/chrome/common/pref_names.h
-index a3e2ce06da..60b955c6ac 100644
+index 980cb7353f..c468906fd4 100644
 --- a/chrome/common/pref_names.h
 +++ b/chrome/common/pref_names.h
-@@ -1485,6 +1485,11 @@ inline constexpr char kTaskManagerEndProcessEnabled[] =
+@@ -1455,6 +1455,11 @@ inline constexpr char kTaskManagerEndProcessEnabled[] =
  // restore on startup.
  inline constexpr char kAppWindowPlacement[] = "browser.app_window_placement";
  
@@ -18094,7 +18343,7 @@ index a3e2ce06da..60b955c6ac 100644
  // String which specifies where to download files to by default.
  inline constexpr char kDownloadDefaultDirectory[] =
      "download.default_directory";
-@@ -1498,7 +1503,7 @@ static_assert(std::string_view(kDownloadDefaultDirectory) ==
+@@ -1468,7 +1473,7 @@ static_assert(std::string_view(kDownloadDefaultDirectory) ==
  inline constexpr char kDownloadDirUpgraded[] = "download.directory_upgrade";
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
@@ -18103,7 +18352,7 @@ index a3e2ce06da..60b955c6ac 100644
  inline constexpr char kOpenPdfDownloadInSystemReader[] =
      "download.open_pdf_in_system_reader";
  #endif
-@@ -1589,7 +1594,8 @@ inline constexpr char kRestartLastSessionOnShutdown[] =
+@@ -1559,7 +1564,8 @@ inline constexpr char kRestartLastSessionOnShutdown[] =
  inline constexpr char kRestartInBackgroundOnShutdown[] =
      "restart.in.background.on.shutdown";
  
@@ -18113,7 +18362,7 @@ index a3e2ce06da..60b955c6ac 100644
  // Timestamp of when the scheduled restart nudge dialog was last shown
  // to the user, used for nudge cooldown calculations.
  inline constexpr char kScheduledRestartLastNudgeTime[] =
-@@ -1600,7 +1606,7 @@ inline constexpr char kScheduledRestartLastNudgeTime[] =
+@@ -1570,7 +1576,7 @@ inline constexpr char kScheduledRestartLastNudgeTime[] =
  // Cleared as soon as it is read after session restore.
  inline constexpr char kScheduledRestartHatsPendingSurvey[] =
      "restart.scheduled_restart_hats_pending_survey";
@@ -18123,10 +18372,10 @@ index a3e2ce06da..60b955c6ac 100644
  // Pref name for controlling presentation of promotions, including full-tab
  // promotional and/or educational content.
 diff --git a/chrome/common/url_constants.h b/chrome/common/url_constants.h
-index 1bbf3afad9..909c0dea0f 100644
+index da1d67be3d..0cc2400046 100644
 --- a/chrome/common/url_constants.h
 +++ b/chrome/common/url_constants.h
-@@ -725,7 +725,8 @@ inline constexpr char kProcessIsolationLearnMoreUrl[] =
+@@ -717,7 +717,8 @@ inline constexpr char kProcessIsolationLearnMoreUrl[] =
      "https://support.google.com/chrome?p=process_isolation";
  #endif
  
@@ -18171,7 +18420,7 @@ index 6c6f8ffdf7..dba7274caa 100644
        kChromeUISandboxHost,
  #endif
 diff --git a/chrome/common/webui_url_constants.h b/chrome/common/webui_url_constants.h
-index e2a5ad676e..40b0a6bb43 100644
+index 889032faee..a3e711771a 100644
 --- a/chrome/common/webui_url_constants.h
 +++ b/chrome/common/webui_url_constants.h
 @@ -455,13 +455,13 @@ inline constexpr char kChromeUIWebUIJsErrorURL[] = "chrome://webuijserror/";
@@ -18206,10 +18455,10 @@ index e2a5ad676e..40b0a6bb43 100644
  inline constexpr char kChromeUIBrowserSwitchURL[] = "chrome://browser-switch/";
  inline constexpr char kChromeUIIntroDefaultBrowserSubPage[] = "default-browser";
 diff --git a/chrome/renderer/BUILD.gn b/chrome/renderer/BUILD.gn
-index a28d0ae008..5f5005ca54 100644
+index dab2e49bb9..ab9ee6c67d 100644
 --- a/chrome/renderer/BUILD.gn
 +++ b/chrome/renderer/BUILD.gn
-@@ -280,7 +280,7 @@ static_library("renderer") {
+@@ -281,7 +281,7 @@ static_library("renderer") {
      deps += [ "//third_party/widevine/cdm:headers" ]
    }
  
@@ -18219,7 +18468,7 @@ index a28d0ae008..5f5005ca54 100644
        "media/chrome_key_systems.cc",
        "media/chrome_key_systems.h",
 diff --git a/chrome/renderer/chrome_content_renderer_client.cc b/chrome/renderer/chrome_content_renderer_client.cc
-index aa5782f9af..32e281ecc7 100644
+index 792412915d..29be5ae1ec 100644
 --- a/chrome/renderer/chrome_content_renderer_client.cc
 +++ b/chrome/renderer/chrome_content_renderer_client.cc
 @@ -272,7 +272,7 @@
@@ -18439,10 +18688,10 @@ index 5f8f27c70b..20afc52157 100644
        return new FirefoxImporter();
  #endif
 diff --git a/chrome/utility/services.cc b/chrome/utility/services.cc
-index 14cdd3f487..3d076c3698 100644
+index 2dfe79c92d..52a4180119 100644
 --- a/chrome/utility/services.cc
 +++ b/chrome/utility/services.cc
-@@ -32,6 +32,7 @@
+@@ -33,6 +33,7 @@
  #include "pdf/buildflags.h"
  #include "printing/buildflags/buildflags.h"
  #include "services/passage_embeddings/passage_embeddings_service.h"
@@ -18450,7 +18699,7 @@ index 14cdd3f487..3d076c3698 100644
  #include "ui/accessibility/accessibility_features.h"
  
  #if BUILDFLAG(IS_ANDROID)
-@@ -70,9 +71,12 @@
+@@ -71,9 +72,12 @@
  #include "components/mirroring/service/mirroring_service.h"
  #include "services/proxy_resolver/proxy_resolver_factory_impl.h"  // nogncheck
  #include "services/proxy_resolver/public/mojom/proxy_resolver.mojom.h"
@@ -18464,7 +18713,7 @@ index 14cdd3f487..3d076c3698 100644
  
  #if BUILDFLAG(ENABLE_MEDIA_REMOTING_REDIRECTION)
  #include "chrome/services/redirection/redirection_service.h"
-@@ -301,11 +305,13 @@ auto RunReadingModeMetricsService(
+@@ -308,11 +312,13 @@ auto RunReadingModeMetricsService(
        std::move(receiver));
  }
  
@@ -18478,7 +18727,7 @@ index 14cdd3f487..3d076c3698 100644
  
  #if (BUILDFLAG(SAFE_BROWSING_DOWNLOAD_PROTECTION) && \
       !BUILDFLAG(IS_ANDROID)) ||                      \
-@@ -512,9 +518,12 @@ void RegisterMainThreadServices(mojo::ServiceFactory& services) {
+@@ -520,9 +526,12 @@ void RegisterMainThreadServices(mojo::ServiceFactory& services) {
    services.Add(RunProfileImporter);
    services.Add(RunMirroringService);
    services.Add(RunReadingModeMetricsService);
@@ -18726,7 +18975,7 @@ index 2db770cbfe..9f6af2147b 100644
  
  void PdfPrinterHandler::OnGotUniqueFileName(const base::FilePath& path) {
 diff --git a/chrome/browser/ui/views/tabs/tab_container.cc b/chrome/browser/ui/views/tabs/tab_container.cc
-index 77a9f492c7e996e0081e98e49c0998d66f67331c..8fc0f5860d2d0e506d2f96eb478f6f81a9a0ffbb 100644
+index 77a9f492c7..8fc0f5860d 100644
 --- a/chrome/browser/ui/views/tabs/tab_container.cc
 +++ b/chrome/browser/ui/views/tabs/tab_container.cc
 @@ -176,7 +176,8 @@ std::vector<Tab*> TabContainer::AddTabs(
@@ -18805,7 +19054,7 @@ index 77a9f492c7e996e0081e98e49c0998d66f67331c..8fc0f5860d2d0e506d2f96eb478f6f81
  
  gfx::Size TabContainer::GetMinimumSize() const {
 diff --git a/chrome/browser/ui/views/tabs/tab_container.h b/chrome/browser/ui/views/tabs/tab_container.h
-index 0cb7bd56fd4dd42849a50ee738d4ba3490bc8362..755872001bf38479b162675d99c453d8f54da72d 100644
+index 0cb7bd56fd..755872001b 100644
 --- a/chrome/browser/ui/views/tabs/tab_container.h
 +++ b/chrome/browser/ui/views/tabs/tab_container.h
 @@ -7,6 +7,8 @@

@@ -1,5 +1,5 @@
 diff --git a/base/BUILD.gn b/base/BUILD.gn
-index ce307f24f3..2cddfcab59 100644
+index c71d7a6434..d1e4b56e86 100644
 --- a/base/BUILD.gn
 +++ b/base/BUILD.gn
 @@ -29,6 +29,7 @@ import("//build/config/compiler/compiler.gni")
@@ -49,7 +49,7 @@ index ce307f24f3..2cddfcab59 100644
  
  generate_allowlist_from_histograms_file("memory_dump_provider_name_variants") {
    namespace = "trace_event_metrics"
-@@ -1091,7 +1109,13 @@ component("base") {
+@@ -1096,7 +1114,13 @@ component("base") {
      ]
    }
  
@@ -64,7 +64,7 @@ index ce307f24f3..2cddfcab59 100644
      sources += [
        "debug/proc_maps_linux.cc",
        "debug/proc_maps_linux.h",
-@@ -1120,7 +1144,7 @@ component("base") {
+@@ -1125,7 +1149,7 @@ component("base") {
      ]
    }
  
@@ -73,7 +73,7 @@ index ce307f24f3..2cddfcab59 100644
      sources += [
        "files/file_path_watcher_inotify.cc",
        "files/file_path_watcher_inotify.h",
-@@ -1134,6 +1158,12 @@ component("base") {
+@@ -1139,6 +1163,12 @@ component("base") {
    libs = []
    frameworks = []
  
@@ -86,7 +86,7 @@ index ce307f24f3..2cddfcab59 100644
    configs += [
      "//build/config:precompiled_headers",
      "//build/config/compiler:prevent_unsafe_narrowing",
-@@ -1235,10 +1265,31 @@ component("base") {
+@@ -1239,10 +1269,31 @@ component("base") {
  
    # Allow more direct string conversions on platforms with native utf8
    # strings
@@ -119,7 +119,7 @@ index ce307f24f3..2cddfcab59 100644
    # Android.
    if (is_android) {
      sources += [
-@@ -1772,7 +1823,7 @@ component("base") {
+@@ -1776,7 +1827,7 @@ component("base") {
      ]
    }
  
@@ -128,7 +128,7 @@ index ce307f24f3..2cddfcab59 100644
      sources += [ "debug/stack_trace_posix.cc" ]
    }
  
-@@ -1819,6 +1870,13 @@ component("base") {
+@@ -1823,6 +1874,13 @@ component("base") {
        "stack_canary_linux.h",
      ]
    }
@@ -142,7 +142,7 @@ index ce307f24f3..2cddfcab59 100644
    if (use_partition_alloc) {
      sources += [
        "allocator/dispatcher/memory_tagging.cc",
-@@ -2428,7 +2486,7 @@ component("base") {
+@@ -2432,7 +2490,7 @@ component("base") {
        ]
      }
    } else {
@@ -151,7 +151,7 @@ index ce307f24f3..2cddfcab59 100644
        sources -= [
          "linux_util.cc",
          "linux_util.h",
-@@ -2454,7 +2512,7 @@ component("base") {
+@@ -2458,7 +2516,7 @@ component("base") {
  
    # Android and MacOS have their own custom shared memory handle
    # implementations. e.g. due to supporting both POSIX and native handles.
@@ -160,7 +160,7 @@ index ce307f24f3..2cddfcab59 100644
      sources += [
        "memory/platform_shared_memory_mapper_posix.cc",
        "memory/platform_shared_memory_region_posix.cc",
-@@ -2507,10 +2565,15 @@ component("base") {
+@@ -2511,10 +2569,15 @@ component("base") {
      ]
    }
  
@@ -177,7 +177,7 @@ index ce307f24f3..2cddfcab59 100644
    # On ARC++-enabled ChromeOS system, we need TimeTicks::FromUptimeMillis to
    # interpret time values sent from Android container.
    if (is_android || is_chromeos) {
-@@ -2625,6 +2688,17 @@ component("base") {
+@@ -2629,6 +2692,17 @@ component("base") {
      ]
    }
  
@@ -195,7 +195,7 @@ index ce307f24f3..2cddfcab59 100644
    if (use_partition_alloc_as_malloc) {
      sources += [
        "trace_event/address_space_dump_provider.cc",
-@@ -4495,7 +4569,8 @@ test("base_unittests") {
+@@ -4498,7 +4572,8 @@ test("base_unittests") {
  
    # Allow more direct string conversions on platforms with native utf8
    # strings
@@ -206,10 +206,10 @@ index ce307f24f3..2cddfcab59 100644
    }
  
 diff --git a/base/allocator/partition_allocator/src/partition_alloc/BUILD.gn b/base/allocator/partition_allocator/src/partition_alloc/BUILD.gn
-index 9e9f063efe..e593b13d4b 100644
+index f99309cc2e..c95e29fbbe 100644
 --- a/base/allocator/partition_allocator/src/partition_alloc/BUILD.gn
 +++ b/base/allocator/partition_allocator/src/partition_alloc/BUILD.gn
-@@ -784,7 +784,7 @@ if (is_clang_or_gcc) {
+@@ -787,7 +787,7 @@ if (is_clang_or_gcc) {
          "partition_alloc_base/time/time_conversion_posix.cc",
        ]
  
@@ -874,7 +874,7 @@ index cf9c820cbc..2189b312b2 100644
      // the watched path supplied as |path| when Watch is called.
      // So the full path can be different from the watched path when a folder is
 diff --git a/base/files/file_path_watcher_unittest.cc b/base/files/file_path_watcher_unittest.cc
-index 567d676fd6..feb275e7de 100644
+index afa5ab1cef..8a7f2a9e5b 100644
 --- a/base/files/file_path_watcher_unittest.cc
 +++ b/base/files/file_path_watcher_unittest.cc
 @@ -62,7 +62,7 @@ namespace {
@@ -939,7 +939,7 @@ index 567d676fd6..feb275e7de 100644
    delegate.RunUntilEventsMatch(event_expecter);
  
  // Mac and Win don't generate events for Touch.
-@@ -2065,7 +2068,8 @@ TEST_F(FilePathWatcherTest, TrivialDirMove) {
+@@ -2225,7 +2228,8 @@ TEST_F(FilePathWatcherTest, TrivialDirMove) {
  
  #endif  // BUILDFLAG(IS_APPLE)
  
@@ -949,7 +949,7 @@ index 567d676fd6..feb275e7de 100644
  // TODO(crbug.com/40263777): Ideally most all of the tests above would be
  // parameterized in this way.
  // TODO(crbug.com/40260973): ChangeInfo is currently only supported by
-@@ -3067,6 +3071,6 @@ TEST_F(FilePathWatcherTest, UseDummyChangeInfoIfNotSupported) {
+@@ -3227,6 +3231,6 @@ TEST_F(FilePathWatcherTest, UseDummyChangeInfoIfNotSupported) {
  }
  
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) ||
@@ -1204,10 +1204,10 @@ index a6b4fce5d4..dfd03842a0 100644
  
  namespace {
 diff --git a/base/logging.cc b/base/logging.cc
-index 7beceac45c..04ee9ca662 100644
+index f95b6d372f..65a95610b9 100644
 --- a/base/logging.cc
 +++ b/base/logging.cc
-@@ -106,6 +106,10 @@ typedef FILE* FileHandle;
+@@ -109,6 +109,10 @@ typedef FILE* FileHandle;
  #include "base/android/jni_android.h"
  #endif
  
@@ -1218,7 +1218,7 @@ index 7beceac45c..04ee9ca662 100644
  #if BUILDFLAG(IS_CHROMEOS)
  #include "base/files/scoped_file.h"
  #endif
-@@ -840,6 +844,25 @@ void LogMessage::Flush() {
+@@ -844,6 +848,25 @@ void LogMessage::Flush() {
      // The Android system may truncate the string if it's too long.
      __android_log_write(priority, kAndroidLogTag, str_newline.c_str());
  #endif
@@ -2642,7 +2642,7 @@ index fd523a88bf..37c82267ab 100644
    VmStatInfo vmstat_info_;
    SystemDiskInfo disk_info_;
 diff --git a/base/process/process_metrics_linux.cc b/base/process/process_metrics_linux.cc
-index 69adf1bef5..5d9390d182 100644
+index 463ddbbc3b..8900b667f7 100644
 --- a/base/process/process_metrics_linux.cc
 +++ b/base/process/process_metrics_linux.cc
 @@ -146,7 +146,7 @@ bool ProcessMetrics::GetCumulativeCPUUsagePerThread(
@@ -2654,7 +2654,7 @@ index 69adf1bef5..5d9390d182 100644
  base::expected<ProcessMemoryInfo, ProcessUsageError>
  ProcessMetrics::GetMemoryInfo() const {
    std::string buffer;
-@@ -1037,7 +1037,8 @@ bool GetGraphicsMemoryInfo(GraphicsMemoryInfoKB* gpu_meminfo) {
+@@ -1036,7 +1036,8 @@ bool GetGraphicsMemoryInfo(GraphicsMemoryInfoKB* gpu_meminfo) {
  
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
@@ -3021,7 +3021,7 @@ index 5595dc92ec..c6f1b5e29e 100644
  constexpr EnvironmentParams kUtilityPoolEnvironmentParams{
      "Utility", base::ThreadType::kUtility};
 diff --git a/base/test/BUILD.gn b/base/test/BUILD.gn
-index 6ed929b534..dbe0eab09f 100644
+index 1f60e21b6d..f9795a0412 100644
 --- a/base/test/BUILD.gn
 +++ b/base/test/BUILD.gn
 @@ -383,6 +383,13 @@ static_library("test_support") {
@@ -3582,7 +3582,7 @@ index a4248a906e..73dc818066 100644
    // Android (as above). The reasons are:
    // - thread_local is slow on Android (goes through emutls)
 diff --git a/base/threading/thread_restrictions.h b/base/threading/thread_restrictions.h
-index cc087c7376..c6c77a4b2a 100644
+index 95bafac63e..69c718ae37 100644
 --- a/base/threading/thread_restrictions.h
 +++ b/base/threading/thread_restrictions.h
 @@ -447,6 +447,9 @@ class DrmThreadProxy;

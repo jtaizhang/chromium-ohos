@@ -1,8 +1,8 @@
 diff --git a/include/dawn/native/DawnNative.h b/include/dawn/native/DawnNative.h
-index 3b12d481a..9610ead11 100644
+index 55fa50a53..b3771618e 100644
 --- a/include/dawn/native/DawnNative.h
 +++ b/include/dawn/native/DawnNative.h
-@@ -250,7 +250,8 @@ enum ExternalImageType : uint16_t {
+@@ -257,7 +257,8 @@ enum ExternalImageType : uint16_t {
      EGLImage,
      GLTexture,
      AHardwareBuffer,
@@ -74,10 +74,10 @@ index 6669c9ea2..b872bba53 100644
      sources = [
        "Algebra.h",
 diff --git a/src/dawn/native/BUILD.gn b/src/dawn/native/BUILD.gn
-index 2cfaa98d3..c519ff080 100644
+index cd4558a6a..3cc129120 100644
 --- a/src/dawn/native/BUILD.gn
 +++ b/src/dawn/native/BUILD.gn
-@@ -1007,18 +1007,24 @@ source_set("sources") {
+@@ -1009,18 +1009,24 @@ source_set("sources") {
        "vulkan/external_semaphore/SemaphoreServiceImplementation.h",
      ]
  

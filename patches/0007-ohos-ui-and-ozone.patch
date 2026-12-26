@@ -94,7 +94,7 @@ index 9b879a7e4c..18f4be3a37 100644
    use_glib = is_linux && !is_castos &&
               # Avoid the need for glib when Android is building things via
 diff --git a/ui/accessibility/BUILD.gn b/ui/accessibility/BUILD.gn
-index b52c9aa0d3..5344d6b677 100644
+index 5e9cdd3c76..8f4b78a251 100644
 --- a/ui/accessibility/BUILD.gn
 +++ b/ui/accessibility/BUILD.gn
 @@ -240,7 +240,7 @@ component("accessibility_internal") {
@@ -107,7 +107,7 @@ index b52c9aa0d3..5344d6b677 100644
      sources = [
        "ax_assistant_structure.cc",
 diff --git a/ui/accessibility/accessibility_features.cc b/ui/accessibility/accessibility_features.cc
-index 99e68ffba7..2fc10a2c08 100644
+index 16c9b83bee..fee6811678 100644
 --- a/ui/accessibility/accessibility_features.cc
 +++ b/ui/accessibility/accessibility_features.cc
 @@ -19,6 +19,10 @@
@@ -121,7 +121,7 @@ index 99e68ffba7..2fc10a2c08 100644
  BASE_FEATURE(kAccessibilityPdfOcrForSelectToSpeak,
               "kAccessibilityPdfOcrForSelectToSpeak",
  #if BUILDFLAG(IS_CHROMEOS)
-@@ -499,13 +503,13 @@ bool IsMacAccessibilityTextOperationEnabled() {
+@@ -467,13 +471,13 @@ bool IsMacAccessibilityTextOperationEnabled() {
  }
  #endif  // BUILDFLAG(IS_MAC)
  
@@ -138,7 +138,7 @@ index 99e68ffba7..2fc10a2c08 100644
  
  }  // namespace features
 diff --git a/ui/accessibility/accessibility_features.h b/ui/accessibility/accessibility_features.h
-index 2b8283b2ff..623a53a6d0 100644
+index 0ac2fa0ae5..f22588776f 100644
 --- a/ui/accessibility/accessibility_features.h
 +++ b/ui/accessibility/accessibility_features.h
 @@ -42,6 +42,10 @@
@@ -152,7 +152,7 @@ index 2b8283b2ff..623a53a6d0 100644
  // Enable PDF OCR for Select-to-Speak. It will be disabled by default on
  // platforms other than ChromeOS as STS is available only on ChromeOS.
  AX_BASE_EXPORT BASE_DECLARE_FEATURE(kAccessibilityPdfOcrForSelectToSpeak);
-@@ -399,12 +403,12 @@ AX_BASE_EXPORT BASE_DECLARE_FEATURE(kMacAccessibilityTextOperation);
+@@ -391,12 +395,12 @@ AX_BASE_EXPORT BASE_DECLARE_FEATURE(kMacAccessibilityTextOperation);
  AX_BASE_EXPORT bool IsMacAccessibilityTextOperationEnabled();
  #endif  // BUILDFLAG(IS_MAC)
  
@@ -541,7 +541,7 @@ index bd9a999238..fb1a767507 100644
  std::unique_ptr<BrowserAccessibility> BrowserAccessibility::Create(
      BrowserAccessibilityManager* manager,
 diff --git a/ui/accessibility/platform/browser_accessibility_manager.cc b/ui/accessibility/platform/browser_accessibility_manager.cc
-index 76b037a7db..42ecd6ffa5 100644
+index 3ab1173714..cbf005f678 100644
 --- a/ui/accessibility/platform/browser_accessibility_manager.cc
 +++ b/ui/accessibility/platform/browser_accessibility_manager.cc
 @@ -127,7 +127,7 @@ BrowserAccessibilityFindInPageInfo::BrowserAccessibilityFindInPageInfo()
@@ -1455,10 +1455,10 @@ index 57f335dd44..e4374faed6 100644
            features::kApplyNativeOcclusionToCompositor) ||
        !IsNativeWindowOcclusionEnabled()) {
 diff --git a/ui/aura/window_tree_host.h b/ui/aura/window_tree_host.h
-index e859d77fe1..45b82ef1ce 100644
+index 526fe3f771..0845adf476 100644
 --- a/ui/aura/window_tree_host.h
 +++ b/ui/aura/window_tree_host.h
-@@ -401,6 +401,10 @@ class AURA_EXPORT WindowTreeHost : public ui::ImeKeyEventDispatcher,
+@@ -400,6 +400,10 @@ class AURA_EXPORT WindowTreeHost : public ui::ImeKeyEventDispatcher,
    // Calculates the root window bounds to be used by UpdateRootwindowSize().
    virtual gfx::Rect CalculateRootWindowBounds() const;
  
@@ -1469,7 +1469,7 @@ index e859d77fe1..45b82ef1ce 100644
    virtual void OnVideoCaptureLockCreated();
    virtual void OnVideoCaptureLockDestroyed();
  
-@@ -513,6 +517,11 @@ class AURA_EXPORT WindowTreeHost : public ui::ImeKeyEventDispatcher,
+@@ -512,6 +516,11 @@ class AURA_EXPORT WindowTreeHost : public ui::ImeKeyEventDispatcher,
    int video_capture_count_for_occlusion_tracking_ = 0;
  
    base::WeakPtrFactory<WindowTreeHost> weak_factory_{this};
@@ -1482,7 +1482,7 @@ index e859d77fe1..45b82ef1ce 100644
  
  }  // namespace aura
 diff --git a/ui/aura/window_tree_host_platform.cc b/ui/aura/window_tree_host_platform.cc
-index 639d93efbb..bb0ab36181 100644
+index 02398ea8e9..a97c11de69 100644
 --- a/ui/aura/window_tree_host_platform.cc
 +++ b/ui/aura/window_tree_host_platform.cc
 @@ -342,6 +342,12 @@ void WindowTreeHostPlatform::OnAcceleratedWidgetDestroyed() {
@@ -1514,7 +1514,7 @@ index 20b1f3b112..06c3824090 100644
    void OnVideoCaptureLockDestroyed() override;
  
 diff --git a/ui/base/BUILD.gn b/ui/base/BUILD.gn
-index bf24872b50..b89b6915b9 100644
+index e0fcd30792..65c728f421 100644
 --- a/ui/base/BUILD.gn
 +++ b/ui/base/BUILD.gn
 @@ -452,6 +452,8 @@ component("base") {
@@ -1526,7 +1526,7 @@ index bf24872b50..b89b6915b9 100644
      } else {
        # Empty implementation for all other cases.
        sources += [ "pointer/pointer_device_default.cc" ]
-@@ -524,6 +526,11 @@ component("base") {
+@@ -525,6 +527,11 @@ component("base") {
      deps += [ "//third_party/re2" ]
    }
  
@@ -1538,7 +1538,7 @@ index bf24872b50..b89b6915b9 100644
    if (use_blink) {
      public_deps += [
        "//ui/base/clipboard:file_info",
-@@ -574,7 +581,7 @@ component("base") {
+@@ -575,7 +582,7 @@ component("base") {
      deps += [ "//ui/events" ]
    }
  
@@ -1547,7 +1547,7 @@ index bf24872b50..b89b6915b9 100644
      sources += [ "resource/resource_bundle_auralinux.cc" ]
    }
  
-@@ -586,7 +593,7 @@ component("base") {
+@@ -587,7 +594,7 @@ component("base") {
      public_deps += [ "//ui/base/glib" ]
    }
  
@@ -1556,7 +1556,7 @@ index bf24872b50..b89b6915b9 100644
      sources += [
        "dragdrop/os_exchange_data_provider_non_backed.cc",
        "dragdrop/os_exchange_data_provider_non_backed.h",
-@@ -709,7 +716,7 @@ component("features") {
+@@ -710,7 +717,7 @@ component("features") {
    ]
  }
  
@@ -1565,7 +1565,7 @@ index bf24872b50..b89b6915b9 100644
    static_library("pixel_diff_test_support") {
      testonly = true
      sources = [
-@@ -1099,7 +1106,7 @@ test("ui_base_unittests") {
+@@ -1100,7 +1107,7 @@ test("ui_base_unittests") {
      "//url",
    ]
  
@@ -1574,7 +1574,7 @@ index bf24872b50..b89b6915b9 100644
      sources += [ "accelerators/global_accelerator_listener/global_accelerator_listener_unittest.cc" ]
      deps += [
        "//ui/base/accelerators/global_accelerator_listener",
-@@ -1111,7 +1118,7 @@ test("ui_base_unittests") {
+@@ -1112,7 +1119,7 @@ test("ui_base_unittests") {
      sources += [ "accelerators/global_accelerator_listener/global_accelerator_listener_chromeos_unittest.cc" ]
    }
  
@@ -1583,7 +1583,7 @@ index bf24872b50..b89b6915b9 100644
      deps += [ "//ui/base/unowned_user_data:unit_tests" ]
    }
  
-@@ -1181,7 +1188,7 @@ test("ui_base_unittests") {
+@@ -1182,7 +1189,7 @@ test("ui_base_unittests") {
    }
  
    # TODO(crbug.com/40134424): Support CrOS.
@@ -1592,7 +1592,7 @@ index bf24872b50..b89b6915b9 100644
      sources += [
        "test/skia_gold_matching_algorithm_unittest.cc",
        "test/skia_gold_pixel_diff_unittest.cc",
-@@ -1322,7 +1329,7 @@ test("ui_base_unittests") {
+@@ -1323,7 +1330,7 @@ test("ui_base_unittests") {
      deps += [ "//ui/events:dom_keycode_converter" ]
    }
  
@@ -1651,7 +1651,7 @@ index 94acc1dc03..e67d76173d 100644
  }
  
 diff --git a/ui/base/clipboard/BUILD.gn b/ui/base/clipboard/BUILD.gn
-index d5af286731..378dad017a 100644
+index e03d40280d..69ab819b16 100644
 --- a/ui/base/clipboard/BUILD.gn
 +++ b/ui/base/clipboard/BUILD.gn
 @@ -45,10 +45,14 @@ component("clipboard_types") {
@@ -6493,10 +6493,10 @@ index fd1a3dfec2..7628561e98 100644
        "external_begin_frame_adapter.cc",
        "external_begin_frame_adapter.h",
 diff --git a/ui/compositor/compositor.cc b/ui/compositor/compositor.cc
-index 9849318dc2..f8315297f0 100644
+index 2f07d24490..bed2423bab 100644
 --- a/ui/compositor/compositor.cc
 +++ b/ui/compositor/compositor.cc
-@@ -676,6 +676,12 @@ void Compositor::SetMaxVSyncAndVrr(
+@@ -674,6 +674,12 @@ void Compositor::SetMaxVSyncAndVrr(
    }
  }
  
@@ -6510,10 +6510,10 @@ index 9849318dc2..f8315297f0 100644
    // This function should only get called once.
    DCHECK(!widget_valid_);
 diff --git a/ui/compositor/compositor.h b/ui/compositor/compositor.h
-index 8a8a9d14d5..3ee7153c4d 100644
+index 74d6ed4535..65ffcfeaad 100644
 --- a/ui/compositor/compositor.h
 +++ b/ui/compositor/compositor.h
-@@ -304,6 +304,10 @@ class COMPOSITOR_EXPORT Compositor
+@@ -303,6 +303,10 @@ class COMPOSITOR_EXPORT Compositor
        const std::optional<base::TimeDelta>& max_vsync_interval,
        display::VariableRefreshRateState vrr_state);
  
@@ -6524,7 +6524,7 @@ index 8a8a9d14d5..3ee7153c4d 100644
    // Sets the widget for the compositor to render into.
    void SetAcceleratedWidget(gfx::AcceleratedWidget widget);
    // Releases the widget previously set through SetAcceleratedWidget().
-@@ -738,6 +742,11 @@ class COMPOSITOR_EXPORT Compositor
+@@ -728,6 +732,11 @@ class COMPOSITOR_EXPORT Compositor
  
    base::WeakPtrFactory<Compositor> context_creation_weak_ptr_factory_{this};
    base::WeakPtrFactory<Compositor> weak_ptr_factory_{this};
@@ -6863,7 +6863,7 @@ index bff4e171cf..d3f6cfe221 100644
    gfx::Point cursor_screen_point_;
    bool register_screen_ = false;
 diff --git a/ui/events/BUILD.gn b/ui/events/BUILD.gn
-index 528fad30f5..2a89d4b79b 100644
+index 010f38b632..1be75cbe36 100644
 --- a/ui/events/BUILD.gn
 +++ b/ui/events/BUILD.gn
 @@ -18,6 +18,10 @@ if (is_ios) {
@@ -7082,6 +7082,33 @@ index bb71013006..2a436383d3 100644
      set_swipe_enabled(true);
      set_two_finger_tap_enabled(true);
      set_fling_touchpad_tap_suppression_enabled(true);
+diff --git a/ui/events/gesture_detection/gesture_detector.cc b/ui/events/gesture_detection/gesture_detector.cc
+index dd6a293e61..d7b53adc1e 100644
+--- a/ui/events/gesture_detection/gesture_detector.cc
++++ b/ui/events/gesture_detection/gesture_detector.cc
+@@ -654,10 +654,18 @@ bool GestureDetector::IsWithinSlopForTap(const MotionEvent& ev) const {
+     float dx = source_pointer_down_event->GetX(source_index) - ev.GetX(i);
+     float dy = source_pointer_down_event->GetY(source_index) - ev.GetY(i);
+ 
+-    float expand_slop_factor =
+-        source_pointer_down_event->HasNativeTouchMajor(source_index)
+-            ? 1.f
+-            : kExpandSlopFactorForZeroTouchMajor;
++    bool expand_slop =
++        !source_pointer_down_event->HasNativeTouchMajor(source_index);
++#if BUILDFLAG(IS_OHOS)
++    // OHOS can omit contact dimensions even on accurate touchscreens.
++    // Keep the normal finger threshold without inventing a contact radius.
++    if (source_pointer_down_event->GetToolType(source_index) ==
++        MotionEvent::ToolType::FINGER) {
++      expand_slop = false;
++    }
++#endif
++    const float expand_slop_factor =
++        expand_slop ? kExpandSlopFactorForZeroTouchMajor : 1.f;
+ 
+     bool is_stylus_slop_effective =
+         ev.GetToolType(i) == MotionEvent::ToolType::STYLUS;
 diff --git a/ui/events/gesture_detection/gesture_event_data.cc b/ui/events/gesture_detection/gesture_event_data.cc
 index 7673bfbb20..99410fe136 100644
 --- a/ui/events/gesture_detection/gesture_event_data.cc
@@ -7248,6 +7275,53 @@ index f27fa309e6..8f27b0945a 100644
    }
  
    GestureEventData CreateTapGesture(EventType type,
+diff --git a/ui/events/gesture_detection/gesture_provider_unittest.cc b/ui/events/gesture_detection/gesture_provider_unittest.cc
+index 7bbb69dbd8..43ec6a6dfa 100644
+--- a/ui/events/gesture_detection/gesture_provider_unittest.cc
++++ b/ui/events/gesture_detection/gesture_provider_unittest.cc
+@@ -1335,6 +1335,42 @@ TEST_F(GestureProviderTest, ScrollBeginValues) {
+             scroll_begin_gesture->details.primary_unique_touch_event_id());
+ }
+ 
++#if BUILDFLAG(IS_OHOS)
++TEST_F(GestureProviderTest, FingerWithoutContactSizeUsesNormalSlop) {
++  const float slop = GetTapSlop();
++  base::TimeTicks time = base::TimeTicks::Now();
++  auto send = [&](MotionEvent::Action action, float y) {
++    auto event = ObtainMotionEvent(time += kOneMicrosecond, action, 0, y);
++    event.SetToolType(0, MotionEvent::ToolType::FINGER);
++    event.pointer(0).has_native_touch_major = false;
++    EXPECT_TRUE(gesture_provider_->OnTouchEvent(event));
++  };
++
++  send(MotionEvent::Action::DOWN, 0);
++  send(MotionEvent::Action::MOVE, slop / 2);
++  EXPECT_FALSE(HasReceivedGesture(EventType::kGestureScrollBegin));
++  send(MotionEvent::Action::MOVE, slop * 1.5f);
++  EXPECT_TRUE(HasReceivedGesture(EventType::kGestureScrollBegin));
++}
++
++TEST_F(GestureProviderTest, StylusWithoutContactSizeKeepsExpandedSlop) {
++  const float slop = GetTapSlop(MotionEvent::ToolType::STYLUS);
++  base::TimeTicks time = base::TimeTicks::Now();
++  auto send = [&](MotionEvent::Action action, float y) {
++    auto event = ObtainMotionEvent(time += kOneMicrosecond, action, 0, y);
++    event.SetToolType(0, MotionEvent::ToolType::STYLUS);
++    event.pointer(0).has_native_touch_major = false;
++    EXPECT_TRUE(gesture_provider_->OnTouchEvent(event));
++  };
++
++  send(MotionEvent::Action::DOWN, 0);
++  send(MotionEvent::Action::MOVE, slop * 1.5f);
++  EXPECT_FALSE(HasReceivedGesture(EventType::kGestureScrollBegin));
++  send(MotionEvent::Action::MOVE, slop * 2.5f);
++  EXPECT_TRUE(HasReceivedGesture(EventType::kGestureScrollBegin));
++}
++#endif  // BUILDFLAG(IS_OHOS)
++
+ // The following three tests verify that slop regions are checked for
+ // one and two finger scrolls. Three-finger tap doesn't exist, so,
+ // no slop region check is needed for three-finger scrolls.
 diff --git a/ui/events/gestures/blink/BUILD.gn b/ui/events/gestures/blink/BUILD.gn
 index 0c392bb569..31cdeaf206 100644
 --- a/ui/events/gestures/blink/BUILD.gn
@@ -8588,10 +8662,10 @@ index 85a7b592f4..e70a98d2dc 100644
    size_t PushPointer(const PointerProperties& pointer);
  
 diff --git a/ui/gfx/BUILD.gn b/ui/gfx/BUILD.gn
-index c50d748fb8..b452ada480 100644
+index 24bc26eb55..fcb5cc7707 100644
 --- a/ui/gfx/BUILD.gn
 +++ b/ui/gfx/BUILD.gn
-@@ -398,14 +398,14 @@ component("gfx") {
+@@ -399,14 +399,14 @@ component("gfx") {
      public_deps += [ "//cc/paint" ]
      deps += [ "//third_party/harfbuzz" ]
  
@@ -8608,7 +8682,7 @@ index c50d748fb8..b452ada480 100644
        sources += [
          "font_fallback_skia_impl.cc",
          "font_fallback_skia_impl.h",
-@@ -634,7 +634,7 @@ source_set("memory_buffer_sources") {
+@@ -635,7 +635,7 @@ source_set("memory_buffer_sources") {
      deps += [ "//build/config/linux/libdrm" ]
    }
  
@@ -8617,7 +8691,7 @@ index c50d748fb8..b452ada480 100644
      deps += [ "//third_party/libsync" ]
    }
  
-@@ -874,7 +874,7 @@ test("gfx_unittests") {
+@@ -875,7 +875,7 @@ test("gfx_unittests") {
      sources += [ "system_fonts_win_unittest.cc" ]
    }
  
@@ -8764,7 +8838,7 @@ index d4bdac3034..7d7c4fa36b 100644
    FenceStatus status = GetStatusChangeTime(fence_handle_.Peek(), &timestamp);
    DCHECK_EQ(status, FenceStatus::kSignaled);
 diff --git a/ui/gfx/native_pixmap_handle.cc b/ui/gfx/native_pixmap_handle.cc
-index 283d48686a..861fe0fa6c 100644
+index 15b41379c4..d6304551c2 100644
 --- a/ui/gfx/native_pixmap_handle.cc
 +++ b/ui/gfx/native_pixmap_handle.cc
 @@ -18,6 +18,12 @@
@@ -8780,7 +8854,7 @@ index 283d48686a..861fe0fa6c 100644
  #if BUILDFLAG(IS_FUCHSIA)
  #include <lib/zx/vmo.h>
  #include "base/fuchsia/fuchsia_logging.h"
-@@ -36,7 +42,7 @@ NativePixmapPlane::NativePixmapPlane() : stride(0), offset(0), size(0) {}
+@@ -40,7 +46,7 @@ NativePixmapPlane::NativePixmapPlane() : stride(0), offset(0), size(0) {}
  NativePixmapPlane::NativePixmapPlane(uint32_t stride,
                                       uint64_t offset,
                                       uint64_t size
@@ -8789,7 +8863,7 @@ index 283d48686a..861fe0fa6c 100644
                                       ,
                                       base::ScopedFD fd
  #elif BUILDFLAG(IS_FUCHSIA)
-@@ -47,7 +53,7 @@ NativePixmapPlane::NativePixmapPlane(uint32_t stride,
+@@ -51,7 +57,7 @@ NativePixmapPlane::NativePixmapPlane(uint32_t stride,
      : stride(stride),
        offset(offset),
        size(size)
@@ -8798,7 +8872,7 @@ index 283d48686a..861fe0fa6c 100644
        ,
        fd(std::move(fd))
  #elif BUILDFLAG(IS_FUCHSIA)
-@@ -75,7 +81,7 @@ NativePixmapHandle& NativePixmapHandle::operator=(NativePixmapHandle&& other) =
+@@ -79,7 +85,7 @@ NativePixmapHandle& NativePixmapHandle::operator=(NativePixmapHandle&& other) =
  NativePixmapHandle CloneHandleForIPC(const NativePixmapHandle& handle) {
    NativePixmapHandle clone;
    for (auto& plane : handle.planes) {
@@ -8807,7 +8881,7 @@ index 283d48686a..861fe0fa6c 100644
      DCHECK(plane.fd.is_valid());
      // Combining the HANDLE_EINTR and ScopedFD's constructor causes the compiler
      // to emit some very strange assembly that tends to cause FD ownership
-@@ -113,7 +119,7 @@ NativePixmapHandle CloneHandleForIPC(const NativePixmapHandle& handle) {
+@@ -117,7 +123,7 @@ NativePixmapHandle CloneHandleForIPC(const NativePixmapHandle& handle) {
  #endif
    }
  
@@ -8817,7 +8891,7 @@ index 283d48686a..861fe0fa6c 100644
    clone.supports_zero_copy_webgpu_import =
        handle.supports_zero_copy_webgpu_import;
 diff --git a/ui/gfx/native_pixmap_handle.h b/ui/gfx/native_pixmap_handle.h
-index a0f06338cd..db40922707 100644
+index 8c8457b928..c6b60de320 100644
 --- a/ui/gfx/native_pixmap_handle.h
 +++ b/ui/gfx/native_pixmap_handle.h
 @@ -14,7 +14,7 @@
@@ -8847,7 +8921,7 @@ index a0f06338cd..db40922707 100644
    // File descriptor for the underlying memory object (usually dmabuf).
    base::ScopedFD fd;
  #elif BUILDFLAG(IS_FUCHSIA)
-@@ -78,7 +78,7 @@ struct COMPONENT_EXPORT(GFX) NativePixmapHandle {
+@@ -79,7 +79,7 @@ struct COMPONENT_EXPORT(GFX) NativePixmapHandle {
  
    std::vector<NativePixmapPlane> planes;
  
@@ -8883,10 +8957,10 @@ index 8c3e860d16..32266266f3 100644
  // Android, Chrome OS, etc.
  using UnimplementedNativeViewAccessible =
 diff --git a/ui/gfx/render_text_harfbuzz.cc b/ui/gfx/render_text_harfbuzz.cc
-index 403e38d9bf..21a865241e 100644
+index 8a6d4e8209..2953cca39a 100644
 --- a/ui/gfx/render_text_harfbuzz.cc
 +++ b/ui/gfx/render_text_harfbuzz.cc
-@@ -1809,7 +1809,7 @@ SelectionModel RenderTextHarfBuzz::AdjacentWordSelectionModel(
+@@ -1814,7 +1814,7 @@ SelectionModel RenderTextHarfBuzz::AdjacentWordSelectionModel(
      if (run == run_list->size())
        break;
      size_t cursor = current.caret_pos();
@@ -9015,7 +9089,7 @@ index 7eaceadc0b..57e99740f8 100644
  #else
    EXPECT_EQ(11U, render_text->cursor_position());
 diff --git a/ui/gl/BUILD.gn b/ui/gl/BUILD.gn
-index d66189f72b..07cae53a28 100644
+index 8961545876..8ce400586b 100644
 --- a/ui/gl/BUILD.gn
 +++ b/ui/gl/BUILD.gn
 @@ -403,6 +403,15 @@ component("gl") {
@@ -9070,7 +9144,7 @@ index 7a788bdb77..e63fa6b9d3 100644
         target_cpu == "arm64" || target_cpu == "mipsel" ||
         target_cpu == "mips64el" || target_cpu == "riscv64")
 diff --git a/ui/gl/gl_features.cc b/ui/gl/gl_features.cc
-index dd50ad07e1..62719755f5 100644
+index d35e3fcf5f..6ff45ec15c 100644
 --- a/ui/gl/gl_features.cc
 +++ b/ui/gl/gl_features.cc
 @@ -106,7 +106,13 @@ BASE_FEATURE(kGpuVsync, base::FEATURE_ENABLED_BY_DEFAULT);
@@ -9647,6 +9721,33 @@ index dbf5936ff2..19eceb6c81 100644
  
  component("menus") {
    sources = [
+diff --git a/ui/native_theme/features/native_theme_features.cc b/ui/native_theme/features/native_theme_features.cc
+index 13c7661b42..d254bceb3a 100644
+--- a/ui/native_theme/features/native_theme_features.cc
++++ b/ui/native_theme/features/native_theme_features.cc
+@@ -8,6 +8,10 @@
+ #include "base/metrics/field_trial_params.h"
+ #include "build/build_config.h"
+ 
++#if BUILDFLAG(IS_OHOS)
++#include "base/command_line.h"
++#endif
++
+ namespace features {
+ 
+ constexpr base::FeatureParam<ScrollbarMode>::Option kScrollbarModeOptions[] = {
+@@ -64,6 +68,11 @@ bool IsFluentScrollbarEnabled() {
+ // Fluent scrollbars are only used for some OSes due to UI design guidelines.
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
+   return true;
++#elif BUILDFLAG(IS_OHOS)
++  // Use Fluent in every desktop window mode. The phone shell uses mobile
++  // overlay scrollbars even when it runs on a tablet.
++  return !base::CommandLine::InitializedForCurrentProcess() ||
++         !base::CommandLine::ForCurrentProcess()->HasSwitch("ohos-phone-ui");
+ #else
+   return false;
+ #endif
 diff --git a/ui/ozone/BUILD.gn b/ui/ozone/BUILD.gn
 index 4a3e48570c..95a6c835cc 100644
 --- a/ui/ozone/BUILD.gn
@@ -13040,10 +13141,10 @@ index 0000000000..d87f9367be
 +#endif  // UI_OZONE_PLATFORM_OHOS_HOST_OHOS_EVENT_FILTER_H_
 diff --git a/ui/ozone/platform/ohos/host/ohos_event_source.cc b/ui/ozone/platform/ohos/host/ohos_event_source.cc
 new file mode 100644
-index 0000000000..a52ac30aa4
+index 0000000000..bc7526e3f3
 --- /dev/null
 +++ b/ui/ozone/platform/ohos/host/ohos_event_source.cc
-@@ -0,0 +1,988 @@
+@@ -0,0 +1,990 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -13303,6 +13404,8 @@ index 0000000000..a52ac30aa4
 +  EventPointerType pointer_type =
 +      ConvertOHToolTypeToEventPointerType(ohos_touch_point_tool_type);
 +
++  // Legacy XComponent size is a normalized area, not a pixel radius.
++  // Leave the axes unknown. OHOS finger gestures still use normal tap slop.
 +  PointerDetails pointer_details(pointer_type, ohos_touch_event.id, 0.0, 0.0,
 +                                 ohos_touch_event.force, 0.0, coordinate.tilt_x,
 +                                 coordinate.tilt_y);
@@ -14565,10 +14668,10 @@ index 0000000000..77067a15c3
 +#endif  // UI_OZONE_PLATFORM_OHOS_HOST_OHOS_EVENT_SOURCE_BASE_H_
 diff --git a/ui/ozone/platform/ohos/host/ohos_event_source_node_handle.cc b/ui/ozone/platform/ohos/host/ohos_event_source_node_handle.cc
 new file mode 100644
-index 0000000000..26de384466
+index 0000000000..4d4af539d8
 --- /dev/null
 +++ b/ui/ozone/platform/ohos/host/ohos_event_source_node_handle.cc
-@@ -0,0 +1,902 @@
+@@ -0,0 +1,920 @@
 +/*
 + * Copyright (c) 2023-2025 Huawei Device Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without
@@ -14603,6 +14706,8 @@ index 0000000000..26de384466
 +#include <ace/xcomponent/native_xcomponent_key_event.h>
 +#include <arkui/native_key_event.h>
 +#include <arkui/ui_input_event.h>
++
++#include <cmath>
 +
 +#include "base/functional/callback_forward.h"
 +#include "base/functional/callback_helpers.h"
@@ -14742,7 +14847,8 @@ index 0000000000..26de384466
 +                                touch_event_data.display_y);
 +  EventPointerType pointer_type = GetPointType(touch_event_data.tool_type);
 +  PointerDetails pointer_details(
-+      pointer_type, touch_event_data.id, 0.0, 0.0, touch_event_data.force, 0.0,
++      pointer_type, touch_event_data.id, touch_event_data.radius_x,
++      touch_event_data.radius_y, touch_event_data.force, 0.0,
 +      touch_event_data.tilt_x, touch_event_data.tilt_y);
 +  TouchEvent event(type, touch_location, EventTimeForNow(), pointer_details);
 +  if (type != EventType::kTouchMoved) {
@@ -14920,6 +15026,21 @@ index 0000000000..26de384466
 +  for (int index = 0; index < point_num; index++) {
 +    NodeHandleTouchEventData input_touch_event;
 +    InitInputTouchEvent(touch_event, input_touch_event, index);
++    // ArkUI reports a circular contact radius in pixels on OHOS. Some
++    // versions return the last contact for every index on multi-touch.
++    // Leave those axes unknown rather than copying one finger to another.
++    if (point_num == 1 &&
++        input_touch_event.tool_type == UI_INPUT_EVENT_TOOL_TYPE_FINGER) {
++      const float radius_x =
++          OH_ArkUI_PointerEvent_GetTouchAreaWidth(touch_event, index);
++      const float radius_y =
++          OH_ArkUI_PointerEvent_GetTouchAreaHeight(touch_event, index);
++      if (std::isfinite(radius_x) && std::isfinite(radius_y) && radius_x > 0 &&
++          radius_y > 0) {
++        input_touch_event.radius_x = radius_x;
++        input_touch_event.radius_y = radius_y;
++      }
++    }
 +    int32_t display_id = OH_ArkUI_UIInputEvent_GetTargetDisplayId(touch_event);
 +    auto task = base::BindOnce(
 +        [](const int32_t widget_id,
@@ -21062,7 +21183,7 @@ index 264fadd94e..0ce772ecfd 100644
      base::OnceCallback<void()> shutdown_cb,
      scoped_refptr<base::SingleThreadTaskRunner> input_event_task_runner) {}
 diff --git a/ui/ozone/public/ozone_platform.h b/ui/ozone/public/ozone_platform.h
-index 4537244c51..dc37c5cf4e 100644
+index 723691aa9c..0d8fc11862 100644
 --- a/ui/ozone/public/ozone_platform.h
 +++ b/ui/ozone/public/ozone_platform.h
 @@ -53,6 +53,10 @@ class PlatformUtils;
@@ -21076,7 +21197,7 @@ index 4537244c51..dc37c5cf4e 100644
  struct PlatformWindowInitProperties;
  
  // Base class for Ozone platform implementations.
-@@ -377,6 +381,10 @@ class COMPONENT_EXPORT(OZONE) OzonePlatform {
+@@ -382,6 +386,10 @@ class COMPONENT_EXPORT(OZONE) OzonePlatform {
  
    virtual void DumpState(std::ostream& out) const {}
  
@@ -22277,10 +22398,10 @@ index 0000000000..921a56f4fd
 +
 +}  // namespace views
 diff --git a/ui/views/controls/menu/menu_controller.cc b/ui/views/controls/menu/menu_controller.cc
-index 7fda897b7b..770c914af5 100644
+index 2bd32053f5..8f9af8ba54 100644
 --- a/ui/views/controls/menu/menu_controller.cc
 +++ b/ui/views/controls/menu/menu_controller.cc
-@@ -4396,4 +4396,14 @@ void MenuController::SetMenuRoundedCorners(
+@@ -4413,4 +4413,14 @@ void MenuController::SetMenuRoundedCorners(
    rounded_corners_ = corners;
  }
  
@@ -22296,7 +22417,7 @@ index 7fda897b7b..770c914af5 100644
 +
  }  // namespace views
 diff --git a/ui/views/controls/menu/menu_controller.h b/ui/views/controls/menu/menu_controller.h
-index ccdb48fc12..50c12bca02 100644
+index 655814df01..b76ddada11 100644
 --- a/ui/views/controls/menu/menu_controller.h
 +++ b/ui/views/controls/menu/menu_controller.h
 @@ -268,6 +268,10 @@ class VIEWS_EXPORT MenuController final : public gfx::AnimationDelegate,
@@ -22411,10 +22532,10 @@ index eff544952a..4adb0cb4d8 100644
    std::optional<size_t> password_char_reveal_index_;
  
 diff --git a/ui/views/controls/webview/BUILD.gn b/ui/views/controls/webview/BUILD.gn
-index f9d0756f80..cddbaab78a 100644
+index 56bc81e2f5..d0a90c0318 100644
 --- a/ui/views/controls/webview/BUILD.gn
 +++ b/ui/views/controls/webview/BUILD.gn
-@@ -59,7 +59,7 @@ component("webview") {
+@@ -61,7 +61,7 @@ component("webview") {
      "//ui/views",
    ]
  
@@ -22539,10 +22660,10 @@ index 0000000000..d0c4497866
 \ No newline at end of file
 diff --git a/ui/views/widget/desktop_aura/desktop_window_tree_host_ohos.cc b/ui/views/widget/desktop_aura/desktop_window_tree_host_ohos.cc
 new file mode 100644
-index 0000000000..fa04142349
+index 0000000000..10673de0fb
 --- /dev/null
 +++ b/ui/views/widget/desktop_aura/desktop_window_tree_host_ohos.cc
-@@ -0,0 +1,311 @@
+@@ -0,0 +1,315 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -22576,6 +22697,7 @@ index 0000000000..fa04142349
 +
 +#include "base/logging.h"
 +#include "ohos/adapter/cursor/cursor.h"
++#include "ohos/adapter/window/app_window_adapter.h"
 +#include "ohos/adapter/xcomponent/adapter/window_adapter.h"
 +#include "ohos/adapter/task_runner/main_thread_task_runner.h"
 +#include "ohos/adapter/xcomponent/xcomponent_manager.h"
@@ -22640,6 +22762,9 @@ index 0000000000..fa04142349
 +  }
 +  surface_finalized_ = true;
 +  const std::string window_id = window->GetWindowUniqueId();
++  // The ArkUI host may draw well before the first browser buffer is ready.
++  ohos::adapter::window::AppWindowAdapter::GetInstance()
++      .NotifyFirstPresentation(window_id);
 +  auto cancelled = surface_background_cancelled_;
 +  ohos::adapter::taskRunner::MainThreadTaskRunner::GetInstance().PostTask(
 +      [window_id, cancelled]() {
@@ -22966,10 +23091,10 @@ index 0000000000..3ce4e66e42
 +
 +#endif  // UI_VIEWS_WIDGET_DESKTOP_AURA_DESKTOP_WINDOW_TREE_HOST_OHOS_H_
 diff --git a/ui/views/widget/desktop_aura/desktop_window_tree_host_platform.cc b/ui/views/widget/desktop_aura/desktop_window_tree_host_platform.cc
-index ca669e3c43..e17d7b5f9a 100644
+index 01f1b39556..69e975383f 100644
 --- a/ui/views/widget/desktop_aura/desktop_window_tree_host_platform.cc
 +++ b/ui/views/widget/desktop_aura/desktop_window_tree_host_platform.cc
-@@ -1083,6 +1083,13 @@ void DesktopWindowTreeHostPlatform::OnClosed() {
+@@ -1079,6 +1079,13 @@ void DesktopWindowTreeHostPlatform::OnClosed() {
  void DesktopWindowTreeHostPlatform::OnWindowStateChanged(
      ui::PlatformWindowState old_state,
      ui::PlatformWindowState new_state) {
@@ -22983,7 +23108,7 @@ index ca669e3c43..e17d7b5f9a 100644
    window_state_ = new_state;
  
    bool was_minimized = old_state == ui::PlatformWindowState::kMinimized;
-@@ -1113,11 +1120,15 @@ void DesktopWindowTreeHostPlatform::OnWindowStateChanged(
+@@ -1109,11 +1116,15 @@ void DesktopWindowTreeHostPlatform::OnWindowStateChanged(
    // window. (The windows code doesn't need this because their window change is
    // synchronous.)
    ScheduleRelayout();
@@ -23001,7 +23126,7 @@ index ca669e3c43..e17d7b5f9a 100644
  }
  
  void DesktopWindowTreeHostPlatform::OnAcceleratedWidgetAvailable(
-@@ -1138,6 +1149,33 @@ bool DesktopWindowTreeHostPlatform::OnRotateFocus(
+@@ -1134,6 +1145,33 @@ bool DesktopWindowTreeHostPlatform::OnRotateFocus(
                                                               direction, reset);
  }
  
@@ -23035,7 +23160,7 @@ index ca669e3c43..e17d7b5f9a 100644
  void DesktopWindowTreeHostPlatform::OnActivationChanged(bool active) {
    if (WidgetActivationDelegate::Get()) {
      return;
-@@ -1346,7 +1384,7 @@ bool DesktopWindowTreeHostPlatform::RotateFocusForWidget(
+@@ -1342,7 +1380,7 @@ bool DesktopWindowTreeHostPlatform::RotateFocusForWidget(
  // DesktopWindowTreeHost:
  
  // Linux subclasses this host and adds some Linux specific bits.
@@ -23467,7 +23592,7 @@ index 898dbcfedd..8abac442c0 100644
      return target_view_;
    }
 diff --git a/ui/views/widget/widget.cc b/ui/views/widget/widget.cc
-index eb2f39791d..ac4c452014 100644
+index c47643982f..537164b54e 100644
 --- a/ui/views/widget/widget.cc
 +++ b/ui/views/widget/widget.cc
 @@ -76,7 +76,7 @@
@@ -23628,10 +23753,10 @@ index 70ba89cb3c..40e22dff7c 100644
  }
  
 diff --git a/ui/webui/webui_features.gni b/ui/webui/webui_features.gni
-index a176f6a77d..342ac5d01c 100644
+index 9bf007ffcf..d4005a9174 100644
 --- a/ui/webui/webui_features.gni
 +++ b/ui/webui/webui_features.gni
-@@ -49,12 +49,12 @@ if (enable_cast_receiver || is_cast_android || is_castos) {
+@@ -55,12 +55,12 @@ if (enable_cast_receiver || is_cast_android || is_castos) {
      # Enable the WebUI version of the History page.
      enable_webui_history =
          target_os == "win" || target_os == "mac" || target_os == "linux" ||
@@ -23660,7 +23785,7 @@ index d0e1386043..e6ff4cdab8 100644
  #else
    // Linux Aura does not hide the cursor on touch by default.
 diff --git a/ui/views/controls/resize_area.cc b/ui/views/controls/resize_area.cc
-index c8f514d..972400a 100644
+index c8f514d22d..972400ad19 100644
 --- a/ui/views/controls/resize_area.cc
 +++ b/ui/views/controls/resize_area.cc
 @@ -70,7 +70,12 @@ void ResizeArea::OnMouseReleased(const ui::MouseEvent& event) {
@@ -23678,7 +23803,7 @@ index c8f514d..972400a 100644
  
  void ResizeArea::ReportResizeAmount(int resize_amount, bool last_update) {
 diff --git a/ui/views/controls/resize_area_unittest.cc b/ui/views/controls/resize_area_unittest.cc
-index cc74c02..9bb7b32 100644
+index cc74c02f46..9bb7b32ef8 100644
 --- a/ui/views/controls/resize_area_unittest.cc
 +++ b/ui/views/controls/resize_area_unittest.cc
 @@ -180,6 +180,30 @@ TEST_F(ResizeAreaTest, SuccessfulMouseDrag) {

@@ -1,5 +1,5 @@
 diff --git a/BUILD.gn b/BUILD.gn
-index 71e67a1..4f0cfad 100644
+index acf6c14..cc02028 100644
 --- a/BUILD.gn
 +++ b/BUILD.gn
 @@ -271,6 +271,9 @@ config("common_inherited_config") {
@@ -538,7 +538,7 @@ index 20bf4af..5dd04ec 100644
  #elif defined(WEBRTC_MAC) || defined(WEBRTC_IOS)
    pthread_setname_np(name);
 diff --git a/webrtc.gni b/webrtc.gni
-index 42c6a4a..d6160e5 100644
+index 50b527d..7ef6b80 100644
 --- a/webrtc.gni
 +++ b/webrtc.gni
 @@ -342,7 +342,7 @@ rtc_opus_dir = "//third_party/opus"

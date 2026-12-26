@@ -1,5 +1,5 @@
 diff --git a/core/fxge/BUILD.gn b/core/fxge/BUILD.gn
-index 296e7ab..37ab633 100644
+index 274b04b..928cf3c 100644
 --- a/core/fxge/BUILD.gn
 +++ b/core/fxge/BUILD.gn
 @@ -132,7 +132,7 @@ source_set("fxge") {

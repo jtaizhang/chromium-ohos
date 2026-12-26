@@ -1,7 +1,7 @@
 {
   "chromium": {
-    "version": "158.0.8127.107",
-    "revision": "03768130ff041b65ae5b9ec12e4f1902756ffb44",
+    "version": "158.0.8127.138",
+    "revision": "7a5a35ef9c36f9bcc0b01ee4e1539cd3dc441851",
     "url": "https://chromium.googlesource.com/chromium/src.git",
     "mirror": "https://github.com/chromium/chromium.git"
   },
@@ -45,8 +45,8 @@
   },
   "hap": {
     "url": "https://github.com/jtaizhang/chromium-desktop-ohos.git",
-    "revision": "dde40e37e1e9095ab2df317461488c424f77274f",
+    "revision": "82767beeefb460380f03db72edf73ee9753dddac",
     "bundle_name": "com.example.ohos.chromium",
-    "version_name": "1.1.1"
+    "version_name": "1.1.3"
   }
 }

@@ -1,5 +1,5 @@
 diff --git a/BUILD.gn b/BUILD.gn
-index 6714556..cc28a35 100644
+index f38d9e8..1b122a2 100644
 --- a/BUILD.gn
 +++ b/BUILD.gn
 @@ -751,7 +751,7 @@ angle_static_library("angle_gpu_info_util") {
@@ -12,7 +12,7 @@ index 6714556..cc28a35 100644
  
      if (angle_use_x11 && angle_has_build) {
 diff --git a/gni/angle.gni b/gni/angle.gni
-index a63962d..63ea972 100644
+index a34718d..f611a9a 100644
 --- a/gni/angle.gni
 +++ b/gni/angle.gni
 @@ -245,7 +245,7 @@ declare_args() {
@@ -41,7 +41,7 @@ index cae59a1..a40d597 100644
  #    define ANGLE_PLATFORM_WINDOWS 1
  #elif defined(__Fuchsia__)
 diff --git a/src/libANGLE/Display.cpp b/src/libANGLE/Display.cpp
-index 64071b7..4edeb8e 100644
+index 3e63b2e..125672b 100644
 --- a/src/libANGLE/Display.cpp
 +++ b/src/libANGLE/Display.cpp
 @@ -674,6 +674,8 @@ rx::DisplayImpl *CreateDisplayFromAttribs(EGLAttrib displayType,
@@ -54,10 +54,10 @@ index 64071b7..4edeb8e 100644
  #        if defined(ANGLE_USE_GBM) || defined(ANGLE_USE_WAYLAND)
              if (platformType == 0)
 diff --git a/src/libANGLE/renderer/driver_utils.cpp b/src/libANGLE/renderer/driver_utils.cpp
-index e676a41..e1dc281 100644
+index 19f36c1..0bcd4bc 100644
 --- a/src/libANGLE/renderer/driver_utils.cpp
 +++ b/src/libANGLE/renderer/driver_utils.cpp
-@@ -395,7 +395,7 @@ OSVersion GetLinuxOSVersion()
+@@ -439,7 +439,7 @@ OSVersion GetLinuxOSVersion()
  
  bool IsXWayland()
  {

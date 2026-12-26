@@ -1,6 +1,6 @@
 {
-  "revision": "03768130ff041b65ae5b9ec12e4f1902756ffb44",
-  "modified_files": 1157,
+  "revision": "7a5a35ef9c36f9bcc0b01ee4e1539cd3dc441851",
+  "modified_files": 1166,
   "added_files": 879,
   "deleted_files": 0,
   "replay_restores_baseline": true,
@@ -8,7 +8,7 @@
     {
       "name": "0001-ohos-arm64-build-support.patch",
       "files": 15,
-      "sha256": "80f82417dbca855d648fe92176b34aeba78433d1b2e2507b268c95022bf8a7d7"
+      "sha256": "a5ee58a77bfb1f78e32fda49e5eb00c9c7cb5a5ebf7ac42aab5c4b60daa30798"
     },
     {
       "name": "0002-ohos-sdk-abi-probe.patch",
@@ -23,37 +23,37 @@
     {
       "name": "0004-ohos-rust-target.patch",
       "files": 2,
-      "sha256": "a5253a16a5d7a362497304e6eda40088fb0d092ad9b646e98d40b54f5909fcf1"
+      "sha256": "3fd021d1807d8afd06300be07d57b0e08c5486575203d7ab3cb75ae4896779dc"
     },
     {
       "name": "0005-ohos-base-platform.patch",
       "files": 95,
-      "sha256": "1998c9e3b290081ac3f0a1563d267549a2a3950f486ad33fb09c6dbdb0084031"
+      "sha256": "f52255e1a677e48cdf099fbb66233b412be7330e7e42a11922f87b9be4b78a7b"
     },
     {
       "name": "0006-ohos-native-adapter.patch",
       "files": 413,
-      "sha256": "14a5d1b9c3044b27a6dedaee0f14bd4ae5089edf0bbf8e2c6849bbfce4be8573"
+      "sha256": "43099de51265e3cb78cb82a0e214a22bc5f8aacca994ce33a42532923ae20eb6"
     },
     {
       "name": "0007-ohos-ui-and-ozone.patch",
-      "files": 229,
-      "sha256": "b51298fe6a6881d76293a9b45e1d96225963b301e0597b325e33f5e5ca7bf0f7"
+      "files": 232,
+      "sha256": "265f554b7a65e73fc056cd14f14717e00f9a55f7c3ee829a206a8379447eb2b4"
     },
     {
       "name": "0008-ohos-third-party-platforms.patch",
       "files": 72,
-      "sha256": "0426c5be3f6fbb13835e4337138e198895a3133f29f4f8cad7311aaec508e762"
+      "sha256": "4658d6a6c8efd2426dea57901b5452d188e0ec6930224fe212286f40bc87f3bc"
     },
     {
       "name": "0009-ohos-chrome-platform.patch",
-      "files": 469,
-      "sha256": "966bfd9ab100653d471a58a9562adf17e9093cb9d11bb95a4c334b030d2294e4"
+      "files": 471,
+      "sha256": "f84af816fd40be9b3129d30d82bbbd85bcb860b7441018ef604069e6170adc16"
     },
     {
       "name": "0010-ohos-shared-components.patch",
-      "files": 736,
-      "sha256": "3994d5b663f2d38691b1a567ec74255e3e85d96d97b3c4d519ffacc394ca6c23"
+      "files": 740,
+      "sha256": "556774cd1316724c3982715da066c697cf167db5613802dc4422bd89e1a32d1f"
     }
   ]
 }

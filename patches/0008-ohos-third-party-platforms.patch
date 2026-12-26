@@ -169,10 +169,10 @@ index ef7f6241bb..06e4d65ae0 100644
   public:
    void SetUp() override {
 diff --git a/third_party/blink/renderer/core/layout/build.gni b/third_party/blink/renderer/core/layout/build.gni
-index 674a5e013a..a284e099ab 100644
+index fbe40bc5e1..dc9d4fcf30 100644
 --- a/third_party/blink/renderer/core/layout/build.gni
 +++ b/third_party/blink/renderer/core/layout/build.gni
-@@ -861,3 +861,10 @@ blink_core_tests_layout = [
+@@ -860,3 +860,10 @@ blink_core_tests_layout = [
    "table/table_layout_utils_test.cc",
    "visual_rect_mapping_test.cc",
  ]
@@ -362,7 +362,7 @@ index 74daeb175a..b795fde03e 100644
    // See anglebug.com/40644739
    return wgpu::TextureFormat::RGBA8Unorm;
 diff --git a/third_party/blink/renderer/platform/BUILD.gn b/third_party/blink/renderer/platform/BUILD.gn
-index da36201679..4d1c3a05b9 100644
+index 8926666f9d..43b81b1f17 100644
 --- a/third_party/blink/renderer/platform/BUILD.gn
 +++ b/third_party/blink/renderer/platform/BUILD.gn
 @@ -332,7 +332,7 @@ group("blink_platform_public_deps") {
@@ -374,7 +374,7 @@ index da36201679..4d1c3a05b9 100644
      public_deps +=
          [ "//third_party/blink/public/common:font_unique_name_table_proto" ]
    }
-@@ -2055,6 +2055,14 @@ component("platform") {
+@@ -2048,6 +2048,14 @@ component("platform") {
  
    configs -= [ "//build/config/compiler:default_symbols" ]
    configs += blink_symbols_config
@@ -390,10 +390,10 @@ index da36201679..4d1c3a05b9 100644
  
  static_library("test_support") {
 diff --git a/third_party/blink/renderer/platform/fonts/font_platform_data.cc b/third_party/blink/renderer/platform/fonts/font_platform_data.cc
-index a1db0415e0..7eacfa37fd 100644
+index 0e169232a1..bcce171744 100644
 --- a/third_party/blink/renderer/platform/fonts/font_platform_data.cc
 +++ b/third_party/blink/renderer/platform/fonts/font_platform_data.cc
-@@ -226,7 +226,7 @@ WebFontRenderStyle FontPlatformData::QuerySystemRenderStyle(
+@@ -229,7 +229,7 @@ WebFontRenderStyle FontPlatformData::QuerySystemRenderStyle(
      TextRenderingMode text_rendering) {
    WebFontRenderStyle result;
  
@@ -2250,7 +2250,7 @@ index 2d6f5529ab..caeae7f61d 100644
          'win': 'Feature::WIN_PLATFORM',
        }
 diff --git a/tools/metrics/histograms/metadata/password/histograms.xml b/tools/metrics/histograms/metadata/password/histograms.xml
-index cd8329138f..68c3e9aabd 100644
+index 1ce377216f..d8e30dd409 100644
 --- a/tools/metrics/histograms/metadata/password/histograms.xml
 +++ b/tools/metrics/histograms/metadata/password/histograms.xml
 @@ -1166,6 +1166,15 @@ chromium-metrics-reviews@google.com.
@@ -2270,7 +2270,7 @@ index cd8329138f..68c3e9aabd 100644
      expires_after="2027-02-07">
    <owner>vsemeniuk@google.com</owner>
 diff --git a/tools/perf/chrome_telemetry_build/BUILD.gn b/tools/perf/chrome_telemetry_build/BUILD.gn
-index d321f7a258..7e8132c017 100644
+index bac2af6555..a33d82821a 100644
 --- a/tools/perf/chrome_telemetry_build/BUILD.gn
 +++ b/tools/perf/chrome_telemetry_build/BUILD.gn
 @@ -192,7 +192,7 @@ group("telemetry_chrome_test_without_chrome") {

@@ -1,5 +1,5 @@
 diff --git a/build/config/rust.gni b/build/config/rust.gni
-index b8f36c7f81..9ef74a9473 100644
+index 086239e745..814c4a5601 100644
 --- a/build/config/rust.gni
 +++ b/build/config/rust.gni
 @@ -228,7 +228,10 @@ rust_crubit_root_missing_message =

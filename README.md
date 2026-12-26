@@ -1,12 +1,14 @@
 # Chromium for OHOS
 
-将 **Chromium 158.0.8127.107** 移植到 **OHOS / HarmonyOS arm64** 的社区项目，面向平板与 2in1 设备，当前使用 **API 26** SDK 构建。
+将 **Chromium 158.0.8127.138** 移植到 **OHOS / HarmonyOS arm64** 的社区项目，面向平板与 2in1 设备，当前使用 **API 26** SDK 构建。
 
 本 fork 基于 [nimmi114514/chromium-ohos](https://github.com/nimmi114514/chromium-ohos)。仓库保存 Chromium 内核、依赖和配套应用的适配补丁，以及构建工具和验证记录。完整 Chromium 源码与第三方依赖按固定版本另行获取。
 
-合入 v1.0.7 之前，2026 年 12 月 3 日已从 `158.0.8127.107` 全量编译鸿蒙 ARM64 内核。主库 `libchrome_main_web.so` 的 Build ID 为 `13bb3836af61eecc1f7fad8fb03a320e09d48ff3`，适配库为 `0ff2034f80640d7f62f6c0a02a21d58353aa4310`。228 个运行目标全部生成，其中含 220 个语言包。2026 年 10 月的实测范围见 [历史交付记录](docs/delivery-2026-10-28.md)。
+本分支配套桌面壳 1.1.3。冷启动时在浏览器首次呈现后撤下开屏，后台复核只报告结果的偏好设置并预加载字体。保留资料目录互斥、历史分组、固定垂直标签栏的内容避让、内存压力响应、[视频遮挡节流和 NV12 输出选择](docs/desktop-video.md)。网页接续、状态栏回顶和显式打开新窗口使用各自的命令，内核与桌面壳须配套更新。
 
-上游的[快速构建指南](https://github.com/nimmi114514/chromium-ohos/blob/f5f6f98dc19f7c5e54a2bc0c97eaa931e794a51e/README.md)介绍通用的工具链和构建步骤。构建本 fork 时使用下文固定的稳定版源码和配套应用提交。
+当前 Chromium 源码来自 [158.0.8127.138 标签](https://chromium.googlesource.com/chromium/src/+/refs/tags/158.0.8127.138)。Google 在 [ChromeOS / ChromeOS Flex 发布公告](https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-chromeos_0949362430.html)中使用该版本。鸿蒙由本项目单独适配和验证。历史版本的测试记录仅适用于记录中列出的设备和版本。
+
+上游的[快速构建指南](https://github.com/nimmi114514/chromium-ohos/blob/5c8db604f8afe3b0fa1766d346e5cebf386d1e15/README.md)介绍通用的工具链和构建步骤。构建本 fork 时使用下文固定的稳定版源码和配套应用提交。
 
 ## 两个仓库如何配合
 
@@ -23,8 +25,8 @@
 
 | 项目 | 当前配置 |
 | --- | --- |
-| Chromium | `158.0.8127.107` |
-| 上游固定提交 | `03768130ff041b65ae5b9ec12e4f1902756ffb44` |
+| Chromium | `158.0.8127.138` |
+| 上游固定提交 | `7a5a35ef9c36f9bcc0b01ee4e1539cd3dc441851` |
 | 目标 ABI | `arm64-v8a` |
 | SDK | API 26，已使用 `26.0.0.105` 构建 |
 | 原生工具链 | Chromium 固定版本的 Google Clang 24、Rust 与 libc++ |
@@ -58,7 +60,7 @@
 | 系统截屏 | 已修正受保护媒体结束后窗口隐私状态未释放的路径；最新修改通过主机生命周期检查 |
 | DRM | 受保护内容端到端播放尚未完成，不作为当前已支持功能；相关工作暂停 |
 
-配套应用基于 `1.1.1`，本分支采用 2026 年 12 月 1 日发布的桌面稳定版内核 `158.0.8127.107`。BGRA/高位深画布呈现及不支持共享的驱动保留兼容拷贝路径，普通网页图块仍为 One-copy。 [Google 稳定版公告](https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html)
+BGRA 和高位深画布仍为不支持共享的驱动保留兼容拷贝路径，普通网页图块使用 One-copy。
 
 JIT保留132的系统权限与安全模式门控；满足条件时使用V8 JIT，OHOS启动路径跳过内嵌builtins页重映射优化。未引入JITFort依赖，也不承诺任意固件、签名或系统安全配置下均可启用JIT。
 
@@ -75,7 +77,7 @@ scripts/                 源码获取、补丁、构建、打包与检查工具
 references/              132 平台适配参考及调查记录
 tests/                   本地回归页面、探针与测试素材
 reports/                 已整理的验证摘要；更多报告在本地生成
-artifacts/manifest.json  已构建产物的哈希与元数据
+artifacts/manifest.json  上游归档产物的哈希与元数据，核对版本后使用
 src/                     本地 Chromium 源码工作区，不提交
 ```
 
@@ -103,8 +105,8 @@ git clone https://github.com/jtaizhang/chromium-ohos.git chromium158-ohos
 git clone https://github.com/jtaizhang/chromium-desktop-ohos.git chromium-2in1-hap
 cd chromium158-ohos
 mkdir -p logs reports artifacts toolchain-resources
-mkdir -p "$HOME/chromium-build/158.0.8127.107"
-ln -s "$HOME/chromium-build/158.0.8127.107/src" src
+mkdir -p "$HOME/chromium-build/158.0.8127.138"
+ln -s "$HOME/chromium-build/158.0.8127.138/src" src
 ```
 
 上面的 `ln -s` 只用于首次准备；不要覆盖已有 `src` 或已有源码改动。D盘路径可以自行调整，两项目建议保持同级，后续命令均在内核适配仓库运行。
@@ -138,13 +140,17 @@ python3 scripts/apply_port.py --check
 python3 scripts/apply_port.py
 ```
 
-补丁基线固定为 `03768130ff041b65ae5b9ec12e4f1902756ffb44`，依赖基线见 `dependency-patches/series.json`。
+补丁基线固定为 `7a5a35ef9c36f9bcc0b01ee4e1539cd3dc441851`，依赖基线见 `dependency-patches/series.json`。
 检查不通过应停止，不要跳过失败的补丁继续编译。已完整应用时脚本会识别并跳过。
 **应用补丁后不要再次执行gclient sync覆盖依赖改动**；日常增量编译从第4步继续。
-配套应用 1.1.1 已包含启动保护和显式 HTTP(S) 新窗口支持，无需再应用历史补丁 0042、0043。新克隆的配套应用可用以下命令固定版本。
+配套应用 1.1.3 已包含启动保护和显式 HTTP(S) 新窗口支持，无需再应用历史补丁 0042、0043。新克隆的配套应用可用以下命令固定版本。
 
 ```sh
-git -C ../chromium-2in1-hap checkout --detach dde40e37e1e9095ab2df317461488c424f77274f
+git -C ../chromium-2in1-hap checkout --detach 82767beeefb460380f03db72edf73ee9753dddac
+python3 scripts/test_ohos_window_commands.py --shell ../chromium-2in1-hap
+python3 tests/profile_guard/run.py
+python3 scripts/test_hwc_window_lifecycle.py
+python3 scripts/test_ohos_video_upload.py
 ```
 
 桌面通行密钥需要 HarmonyOS SDK 的 Online Authentication Kit。DevEco Studio 安装在非默认路径时，向 `build_native.py` 传入 `--deveco` 参数。桌面签名 Profile 的 `allowed-acls` 需包含 `ohos.permission.ACCESS_FIDO2_ONLINEAUTH`。
@@ -200,7 +206,7 @@ python3 scripts/build_hap.py --stage hap --build-mode release
 生成位置：
 
 - HAP工程：`../chromium-2in1-hap/chromium/build/default/outputs/default/chromium-default-signed.hap`
-- 通过内核与内容校验后，本版本的签名包归档到 `artifacts/chromium-158.0.8127.107-ohos-api26-arm64-release-signed.hap`。
+- 通过内核与内容校验后，本版本的签名包归档到 `artifacts/chromium-158.0.8127.138-ohos-api26-arm64-release-signed.hap`。
 - 上游的历史产物清单（内核 158.0.8116.0）：`artifacts/manifest.json`（由每次构建重新生成，历史清单不是附带安装包）。
 
 在Windows终端使用DevEco SDK的hdc覆盖安装：
