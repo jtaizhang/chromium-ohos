@@ -4,7 +4,7 @@
 
 本 fork 基于 [nimmi114514/chromium-ohos](https://github.com/nimmi114514/chromium-ohos)。仓库保存 Chromium 内核、依赖和配套应用的适配补丁，以及构建工具和验证记录。完整 Chromium 源码与第三方依赖按固定版本另行获取。
 
-本分支配套桌面壳 1.1.3。冷启动时在浏览器首次呈现后撤下开屏，后台复核只报告结果的偏好设置并预加载字体。保留资料目录互斥、历史分组、固定垂直标签栏的内容避让、内存压力响应、[视频遮挡节流和 NV12 输出选择](docs/desktop-video.md)。网页接续、状态栏回顶和显式打开新窗口使用各自的命令，内核与桌面壳须配套更新。
+本分支配套桌面壳 1.1.3。冷启动时在浏览器首次呈现后撤下开屏，后台复核只报告结果的偏好设置并预加载字体。保留资料目录互斥、历史分组、固定垂直标签栏的内容避让、内存压力响应、[视频遮挡节流和 NV12 输出选择](docs/desktop-video.md)。同一窗口里的视频播放和网页常亮请求分别计数，最后一个请求释放时才取消该窗口的亮屏保护。网页接续、状态栏回顶和显式打开新窗口使用各自的命令，内核与桌面壳须配套更新。
 
 当前 Chromium 源码来自 [158.0.8127.138 标签](https://chromium.googlesource.com/chromium/src/+/refs/tags/158.0.8127.138)。Google 在 [ChromeOS / ChromeOS Flex 发布公告](https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-chromeos_0949362430.html)中使用该版本。鸿蒙由本项目单独适配和验证。历史版本的测试记录仅适用于记录中列出的设备和版本。
 
@@ -146,8 +146,9 @@ python3 scripts/apply_port.py
 配套应用 1.1.3 已包含启动保护和显式 HTTP(S) 新窗口支持，无需再应用历史补丁 0042、0043。新克隆的配套应用可用以下命令固定版本。
 
 ```sh
-git -C ../chromium-2in1-hap checkout --detach 82767beeefb460380f03db72edf73ee9753dddac
+git -C ../chromium-2in1-hap checkout --detach 0e264842f768988690ea0b4b8527a81103fcf4ab
 python3 scripts/test_ohos_window_commands.py --shell ../chromium-2in1-hap
+(cd ../chromium-2in1-hap && node --test tests/desktop-wake-lock.mjs)
 python3 tests/profile_guard/run.py
 python3 scripts/test_hwc_window_lifecycle.py
 python3 scripts/test_ohos_video_upload.py

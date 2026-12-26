@@ -45,7 +45,7 @@
   },
   "hap": {
     "url": "https://github.com/jtaizhang/chromium-desktop-ohos.git",
-    "revision": "82767beeefb460380f03db72edf73ee9753dddac",
+    "revision": "0e264842f768988690ea0b4b8527a81103fcf4ab",
     "bundle_name": "com.example.ohos.chromium",
     "version_name": "1.1.3"
   }

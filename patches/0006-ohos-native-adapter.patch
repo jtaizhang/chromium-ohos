@@ -23399,10 +23399,10 @@ index 0000000000..a7f401272f
 +}
 diff --git a/ohos/adapter/runninglock/runninglock_adapter.cc b/ohos/adapter/runninglock/runninglock_adapter.cc
 new file mode 100644
-index 0000000000..47557bdbcf
+index 0000000000..759a9da72c
 --- /dev/null
 +++ b/ohos/adapter/runninglock/runninglock_adapter.cc
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,54 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -23444,29 +23444,25 @@ index 0000000000..47557bdbcf
 +  return instance;
 +}
 +
-+void RunningLockAdapter::Start() {
-+  auto js_func =
-+      ohos::adapter::GetJSFunction("RunningLock.Start");
-+   if (js_func) {
-+    js_func->InvokeAsync<void>();
-+  }
++int32_t RunningLockAdapter::Acquire() {
++  const auto* acquire = ohos::adapter::GetJSFunction("RunningLock.Acquire");
++  return acquire ? acquire->Invoke<int32_t>() : -1;
 +}
 +
-+void RunningLockAdapter::Stop() {
-+  auto js_func =
-+      ohos::adapter::GetJSFunction("RunningLock.Stop");
-+  if (js_func) {
-+    js_func->Invoke<void>();
++void RunningLockAdapter::Release(int32_t window_id) {
++  const auto* release = ohos::adapter::GetJSFunction("RunningLock.Release");
++  if (release) {
++    release->Invoke<void>(window_id);
 +  }
 +}
 +
 +}  // namespace ohos::adapter::runninglock
 diff --git a/ohos/adapter/runninglock/runninglock_adapter.h b/ohos/adapter/runninglock/runninglock_adapter.h
 new file mode 100644
-index 0000000000..ca52eac0fe
+index 0000000000..4eed6cbb22
 --- /dev/null
 +++ b/ohos/adapter/runninglock/runninglock_adapter.h
-@@ -0,0 +1,53 @@
+@@ -0,0 +1,55 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -23500,6 +23496,8 @@ index 0000000000..ca52eac0fe
 +#define OHOS_ADAPTER_RUNNINGLOCK_RUNNINGLOCK_ADAPTER_H_
 +
 +
++#include <cstdint>
++
 +#include "ohos/adapter/export.h"
 +
 +namespace ohos::adapter::runninglock {
@@ -23514,8 +23512,8 @@ index 0000000000..ca52eac0fe
 + public:
 +  static RunningLockAdapter& GetInstance();
 +
-+  void Start();
-+  void Stop();
++  int32_t Acquire();
++  void Release(int32_t window_id);
 +};
 +
 +}  // namespace ohos::adapter::runningLock

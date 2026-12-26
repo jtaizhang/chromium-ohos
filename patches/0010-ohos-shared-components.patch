@@ -164820,10 +164820,10 @@ index 07210b4e9a..254787e075 100644
      sources += [ "power_save_blocker_stub.cc" ]
 diff --git a/services/device/wake_lock/power_save_blocker/power_save_blocker_ohos.cc b/services/device/wake_lock/power_save_blocker/power_save_blocker_ohos.cc
 new file mode 100644
-index 0000000000..bbeea7afe1
+index 0000000000..7c21064193
 --- /dev/null
 +++ b/services/device/wake_lock/power_save_blocker/power_save_blocker_ohos.cc
-@@ -0,0 +1,78 @@
+@@ -0,0 +1,81 @@
 +/*
 + * Copyright (c) 2023-2025 Haitai FangYuan Co., Ltd.
 + * Redistribution and use in source and binary forms, with or without modification,
@@ -164874,20 +164874,23 @@ index 0000000000..bbeea7afe1
 +
 + private:
 +  mojom::WakeLockType type_;
++  int32_t window_id_ = -1;
 +};
 +
 +void PowerSaveBlocker::Delegate::ApplyBlock() {
 +  if (type_ != mojom::WakeLockType::kPreventDisplaySleep) {
 +    return;
 +  }
-+  ohos::adapter::runninglock::RunningLockAdapter::GetInstance().Start();
++  window_id_ = ohos::adapter::runninglock::RunningLockAdapter::GetInstance()
++                   .Acquire();
 +}
 +
 +void PowerSaveBlocker::Delegate::RemoveBlock() {
-+  if (type_ != mojom::WakeLockType::kPreventDisplaySleep) {
-+    return;
++  if (window_id_ >= 0) {
++    ohos::adapter::runninglock::RunningLockAdapter::GetInstance().Release(
++        window_id_);
++    window_id_ = -1;
 +  }
-+  ohos::adapter::runninglock::RunningLockAdapter::GetInstance().Stop();
 +}
 +
 +PowerSaveBlocker::PowerSaveBlocker(
